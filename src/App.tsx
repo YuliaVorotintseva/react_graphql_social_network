@@ -1,5 +1,5 @@
-import "./App.css";
+import { Router } from "./app/Router";
 
-const App = () => <></>;
+const App = () => <Router />;
 
 export default App;
