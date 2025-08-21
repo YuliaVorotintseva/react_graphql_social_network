@@ -1,5 +1,18 @@
-import { Router } from "./app/Router";
+import { ApolloProvider } from "@apollo/client";
 
-const App = () => <Router />;
+import { AuthProvider } from "./app/contexts/AuthContext/AuthProvider";
+import { ThemeProvider } from "./app/contexts/ThemeContext/ThemeProvider";
+import { Router } from "./app/Router";
+import { client } from "./app/apollo/ApolloClient";
+
+const App = () => (
+  <ApolloProvider client={client}>
+    <AuthProvider>
+      <ThemeProvider>
+        <Router />
+      </ThemeProvider>
+    </AuthProvider>
+  </ApolloProvider>
+);
 
 export default App;

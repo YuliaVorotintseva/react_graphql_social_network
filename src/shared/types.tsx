@@ -2,7 +2,8 @@ export interface UserProps {
   id: string;
   name: string;
   email: string;
-  about: string;
+  password: string;
+  about?: string;
   createdAt: string;
 }
 
@@ -30,6 +31,7 @@ export interface RegistrationData {
   name: string;
   email: string;
   password: string;
+  confirmPassword: string;
 }
 
 export interface LoginData {
@@ -37,14 +39,21 @@ export interface LoginData {
   password: string;
 }
 
-export interface AuthContext {
+export interface UpdateUserData {
+  name: string;
+  email: string;
+  about: string;
+}
+
+export interface AuthContextProps {
   user: UserProps | null;
   login: (data: LoginData) => void;
   logup: (data: RegistrationData) => void;
+  update: (data: UpdateUserData) => void;
   logout: () => void;
 }
 
-export interface ThemeContext {
+export interface ThemeContextProps {
   theme: "light" | "dark";
   switchTheme: () => void;
 }
