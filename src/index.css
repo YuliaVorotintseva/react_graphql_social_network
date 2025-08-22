@@ -1,0 +1,64 @@
+:root {
+  --light-background-primary-color: #fcfcfc;
+  --light-background-secondary-color: #f2f2f2;
+  --light-background-control-selected-color: #ffd1c3;
+  --light-background-control-primary-color: #ee683e;
+  --light-font-primary-color: #212121;
+  --light-font-secondary-color: #bdbdbd;
+  --light-progressbar-primary-color: #f2f2f2;
+  --light-progressbar-background-color: #fcfcfc;
+  --light-cell-background-hover-color: #f6f6f6;
+  --dark-background-primary-color: #303030;
+  --dark-background-secondary-color: #212121;
+  --dark-background-control-selected-color: #fd825d;
+  --dark-background-control-primary-color: #cd4e27;
+  --dark-theme-font-primary-color: #f6f6f6;
+  --dark-theme-font-inactive-color: #686868;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src:
+    url("../public/fonts/PlayfairDisplay/PlayfairDisplay-Bold.woff2")
+      format("woff2"),
+    url("../public/fonts/PlayfairDisplay/PlayfairDisplay-Bold.ttf")
+      format("ttf");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src:
+    url("../public/fonts/Gilroy/Gilroy-Bold.woff2") format("woff2"),
+    url("../public/fonts/Gilroy/Gilroy-Bold.ttf") format("ttf");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src:
+    url("../public/fonts/Gilroy/Gilroy-Semibold.woff2") format("woff2"),
+    url("../public/fonts/Gilroy/Gilroy-Semibold.ttf") format("ttf");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src:
+    url("../public/fonts/Gilroy/Gilroy-Medium.woff2") format("woff2"),
+    url("../public/fonts/Gilroy/Gilroy-Medium.ttf") format("ttf");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src:
+    url("../public/fonts/Gilroy/Gilroy-Regular.woff2") format("woff2"),
+    url("../public/fonts/Gilroy/Gilroy-Regular.ttf") format("ttf");
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
