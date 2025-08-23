@@ -9,21 +9,22 @@ import { FavoritesPostsList } from "../pages/post/ui/FavoritesPosts/FavoritesPos
 import { MyPostsList } from "../pages/post/ui/MyPosts/MyPostsList";
 import { PostCreator } from "../pages/post/ui/PostCreator/PostCreator";
 import { ProfileEditor } from "../pages/profile/ui/ProfileEditor/ProfileEditorPage";
+import { ROUTES } from "../shared/routes";
 
 export const Router = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<MainLayout />}>
+        <Route path={ROUTES.HOME} element={<MainLayout />}>
           <Route index element={<LogInPage />} />
-          <Route path="/login" element={<LogInPage />} />
-          <Route path="/logup" element={<LogUpPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/profile/edit" element={<ProfileEditor />} />
-          <Route path="/posts" element={<PostsPage />} />
-          <Route path="/posts/create" element={<PostCreator />} />
-          <Route path="/favorites" element={<FavoritesPostsList />} />
-          <Route path="/myposts" element={<MyPostsList />} />
+          <Route path={ROUTES.LOGIN} element={<LogInPage />} />
+          <Route path={ROUTES.LOGUP} element={<LogUpPage />} />
+          <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+          <Route path={ROUTES.PROFILE_EDIT} element={<ProfileEditor />} />
+          <Route path={ROUTES.POSTS} element={<PostsPage />} />
+          <Route path={ROUTES.POSTS_CREATE} element={<PostCreator />} />
+          <Route path={ROUTES.FAVORITES} element={<FavoritesPostsList />} />
+          <Route path={ROUTES.MY_POSTS} element={<MyPostsList />} />
         </Route>
       </Routes>
     </BrowserRouter>
