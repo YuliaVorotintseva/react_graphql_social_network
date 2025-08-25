@@ -1,8 +1,6 @@
-import { useMutation } from "@apollo/client";
 import { Controller, useForm } from "react-hook-form";
 
-import { CreatePost } from "../../../../app/apollo/mutations";
-import { PostFragment } from "../../../../app/apollo/fragments";
+import { useCreatePost } from "../../api/hooks";
 
 import styles from "./PostCreator.module.scss";
 
@@ -18,28 +16,11 @@ export const PostCreator = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<CreatePostFormData>();
-
-  const [createPostMutation, { loading }] = useMutation(CreatePost, {
-    update: (cache, { data }) => {
-      if (data.createPost) {
-        cache.modify({
-          fields: {
-            posts: (existingPosts = []) => {
-              const newPostRef = cache.writeFragment({
-                data: data.createPost,
-                fragment: PostFragment,
-              });
-              return [newPostRef, ...existingPosts];
-            },
-          },
-        });
-      }
-    },
-  });
+  const { createPost, loading } = useCreatePost();
 
   const onSubmit = async (data: CreatePostFormData) => {
     try {
-      await createPostMutation({
+      await createPost({
         variables: {
           input: data,
         },
