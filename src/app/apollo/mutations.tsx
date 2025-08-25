@@ -3,7 +3,7 @@ import { gql } from "@apollo/client";
 import { PostFragment, UserFragment } from "./fragments";
 
 export const LogUpUser = gql`
-  mutation LogUpUser($registrationData: RegistrationData!) {
+  mutation LogUpUser($registrationData: RegistrationInput!) {
     logup(registrationData: $registrationData) {
       user {
         ...UserFragment
@@ -15,7 +15,7 @@ export const LogUpUser = gql`
 `;
 
 export const LogInUser = gql`
-  mutation LogInUser($loginData: LoginData!) {
+  mutation LogInUser($loginData: LoginInput!) {
     login(loginData: $loginData) {
       user {
         ...UserFragment
@@ -27,7 +27,7 @@ export const LogInUser = gql`
 `;
 
 export const UpdateUser = gql`
-  mutation UpdateUser($updateData: UpdateUserData!) {
+  mutation UpdateUser($updateData: UpdateUserInput!) {
     update(updateData: $updateData) {
       user {
         ...UserFragment
@@ -38,7 +38,7 @@ export const UpdateUser = gql`
 `;
 
 export const CreatePost = gql`
-  mutation CreatePost($postData: PostProps!) {
+  mutation CreatePost($postData: PostInput!) {
     create(postData: $postData) {
       post {
         ...PostFragment
@@ -49,7 +49,7 @@ export const CreatePost = gql`
 `;
 
 export const DeletePost = gql`
-  mutation DeletePost($id: Int) {
+  mutation DeletePost($id: ID!) {
     delete(id: $id)
   }
 `;

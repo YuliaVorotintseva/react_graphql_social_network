@@ -12,17 +12,17 @@ export const UserFragment = gql`
 `;
 
 export const PostFragment = gql`
-    fragment PostFragment on PostProps{
-        id
-        title
-        content
-        author:{
-            ...UserFragment
-        }
-        likes
-        comments
-        createdAt
-        updatedAt
+  fragment PostFragment on PostProps {
+    id
+    title
+    content
+    author {
+      ...UserFragment
     }
-    ${UserFragment}
+    likes
+    comments
+    createdAt
+    updatedAt
+  }
+  ${UserFragment}
 `;

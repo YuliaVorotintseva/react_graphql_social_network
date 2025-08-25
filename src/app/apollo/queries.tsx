@@ -3,7 +3,7 @@ import { gql } from "@apollo/client";
 import { PostFragment, UserFragment } from "./fragments";
 
 export const GetUserById = gql`
-  query GetUserById($id: String) {
+  query GetUserById($id: ID!) {
     user(id: $id) {
       ...UserFragment
     }
@@ -12,7 +12,7 @@ export const GetUserById = gql`
 `;
 
 export const GetPosts = gql`
-  query GetPosts($page: Int, $limit: Int) {
+  query GetPosts($page: Int!, $limit: Int!) {
     posts(page: $page, limit: $limit) {
       ...PostFragment
     }
@@ -21,7 +21,7 @@ export const GetPosts = gql`
 `;
 
 export const GetPostById = gql`
-  query GetPostById($id: String) {
+  query GetPostById($id: ID!) {
     post(id: $id) {
       ...PostFragment
     }
@@ -31,7 +31,7 @@ export const GetPostById = gql`
 
 export const GetMyPosts = gql`
   query GetMyPosts {
-    posts {
+    myPosts {
       ...PostFragment
     }
   }
@@ -40,7 +40,7 @@ export const GetMyPosts = gql`
 
 export const GetFavoritesPosts = gql`
   query GetFavoritesPosts {
-    posts {
+    favoritesPosts {
       ...PostFragment
     }
   }
