@@ -1,0 +1,9 @@
+.logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-family-logo);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+}

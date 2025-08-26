@@ -2,20 +2,10 @@
   display: flex;
   flex-direction: row;
   align-items: center;
-  margin: 0 3.3vw;
+  padding: 0 3.3vw;
   height: 64px;
   font-family: var(--font-family-main);
-}
-
-.header__logo {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 4px;
-  margin-right: 22.2vw;
-  font-family: var(--font-family-logo);
-  font-size: var(--font-size-3xl);
-  font-weight: 700;
+  background-color: var(--light-background-primary-color);
 }
 
 .header__menu {
@@ -24,6 +14,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 93px;
+  margin-left: 22.2vw;
 }
 
 .header__menu_a {

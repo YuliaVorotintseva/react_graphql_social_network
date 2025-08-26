@@ -14,7 +14,8 @@
   --dark-background-control-primary-color: #cd4e27;
   --dark-theme-font-primary-color: #f6f6f6;
   --dark-theme-font-inactive-color: #686868;
-  --font-family-main: Gilroy, Helvetica, sans-serif;
+  --font-color-negative: #f03e3e;
+  --font-family-main: Gilroy, Arial, Helvetica, sans-serif;
   --font-family-logo: "Playfair Display", Helvetica, sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
@@ -75,6 +76,26 @@
   box-sizing: border-box;
 }
 
+body {
+  background-color: var(--light-background-secondary-color);
+}
+
 a {
   text-decoration: none;
+}
+
+input {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 16px 11px;
+  font-size: var(--font-size-base);
+  background-color: var(--light-cell-background-hover-color);
+}
+
+input:active {
+  border: 1px solid var(--light-background-control-primary-color);
+}
+
+input::placeholder {
+  color: var(--light-font-secondary-color);
 }
