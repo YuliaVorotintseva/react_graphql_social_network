@@ -28,10 +28,23 @@ export interface PostProps {
 }
 
 export interface RegistrationData {
-  name: string;
+  firstName: string;
+  lastName: string;
+  patronymic?: string;
+  email: string;
+  password: string;
+}
+
+export interface RegistrationFirstStepData {
   email: string;
   password: string;
   confirmPassword: string;
+}
+
+export interface RegistrationSecondStepFormData {
+  firstName: string;
+  lastName: string;
+  patronymic?: string;
 }
 
 export interface LoginData {

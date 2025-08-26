@@ -41,7 +41,7 @@ export const useDeletePost = () => {
   return deletePostMutation;
 };
 
-export const getAllPosts = () =>
+export const useGetAllPosts = () =>
   useQuery(GetPosts, {
     fetchPolicy: "cache-and-network",
   });
