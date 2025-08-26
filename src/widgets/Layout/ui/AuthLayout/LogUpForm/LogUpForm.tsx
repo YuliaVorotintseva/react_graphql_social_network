@@ -1,9 +1,9 @@
 import { Controller, useForm } from "react-hook-form";
 
-import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
-import type { RegistrationData } from "../../../../shared/types";
+import { useAuth } from "../../../../../app/contexts/AuthContext/useAuth";
+import type { RegistrationData } from "../../../../../shared/types";
 
-import styles from "./Logup.module.scss";
+import styles from "../AuthForm.module.scss";
 
 type LogupFormData = {
   name: string;
@@ -12,7 +12,7 @@ type LogupFormData = {
   confirmPassword: string;
 };
 
-export const LogUpPage = () => {
+export const LogUpForm = () => {
   const {
     control,
     watch,
@@ -30,25 +30,10 @@ export const LogUpPage = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className={styles.logup}>
-      <Controller
-        name="name"
-        control={control}
-        rules={{
-          required: "Name is required",
-          minLength: 4,
-        }}
-        render={({ field }) => (
-          <>
-            <input {...field} placeholder="Write your name here" type="text" />
-            {errors.name && (
-              <span className={styles.form__error_msg}>
-                {errors.name.message}
-              </span>
-            )}
-          </>
-        )}
-      />
+    <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+      <p className={styles.info}>
+        Чтобы создать аккаунт введите Ваш Email и придумайте пароль.
+      </p>
       <Controller
         name="email"
         control={control}
@@ -60,7 +45,8 @@ export const LogUpPage = () => {
           },
         }}
         render={({ field }) => (
-          <>
+          <label htmlFor="email" className={styles.form__label}>
+            Email
             <input
               {...field}
               placeholder="Write your email here"
@@ -71,7 +57,7 @@ export const LogUpPage = () => {
                 {errors.email.message}
               </span>
             )}
-          </>
+          </label>
         )}
       />
       <Controller
@@ -82,7 +68,8 @@ export const LogUpPage = () => {
           minLength: 4,
         }}
         render={({ field }) => (
-          <>
+          <label htmlFor="password" className={styles.form__label}>
+            Пароль
             <input
               {...field}
               placeholder="Write your password here"
@@ -93,7 +80,7 @@ export const LogUpPage = () => {
                 {errors.password.message}
               </span>
             )}
-          </>
+          </label>
         )}
       />
       <Controller
@@ -106,7 +93,8 @@ export const LogUpPage = () => {
           minLength: 4,
         }}
         render={({ field }) => (
-          <>
+          <label htmlFor="password" className={styles.form__label}>
+            Введите пароль еще раз
             <input
               {...field}
               placeholder="Write your password again"
@@ -117,7 +105,7 @@ export const LogUpPage = () => {
                 {errors.confirmPassword.message}
               </span>
             )}
-          </>
+          </label>
         )}
       />
       <button type="submit" className={styles.form__btn_submit}>

@@ -1,0 +1,51 @@
+.auth {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 2.5vw;
+  font-family: var(--font-family-main);
+  width: 29vw;
+  border-radius: 16px;
+  background-color: var(--light-background-primary-color);
+  font-family: var(--font-family-main);
+  margin: 187px auto;
+}
+
+.auth__btns {
+  width: 100%;
+}
+
+.auth__btn_login,
+.auth__btn_logup {
+  background-color: inherit;
+  color: var(--light-background-control-primary-color);
+  border: 1px solid var(--light-background-control-primary-color);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  margin: 32px 0;
+  padding: 5px;
+  width: 50%;
+}
+
+.auth__btn_login:active,
+.auth__btn_logup:active {
+  background-color: var(--light-background-control-primary-color);
+  color: var(--light-background-primary-color);
+}
+
+.auth__btn_login {
+  border-radius: 6px 0 0 6px;
+}
+
+.auth__btn_logup {
+  border-radius: 0 6px 6px 0;
+}
+
+@media screen and (max-width: 1080px) {
+  .auth {
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+  }
+}
