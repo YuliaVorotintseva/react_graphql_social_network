@@ -1,7 +1,38 @@
 .header {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
   align-items: center;
   margin: 0 3.3vw;
+  height: 64px;
+  font-family: var(--font-family-main);
+}
+
+.header__logo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  margin-right: 22.2vw;
+  font-family: var(--font-family-logo);
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+}
+
+.header__menu {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 93px;
+}
+
+.header__menu_a {
+  font-size: var(--font-size-base);
+  color: var(--light-font-secondary-color);
+  font-weight: 400;
+}
+
+.header__menu_a:active {
+  color: var(--light-font-primary-color);
+  font-weight: 600;
 }

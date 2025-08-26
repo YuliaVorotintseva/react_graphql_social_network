@@ -18,7 +18,7 @@ export const Header = () => {
             fill="#EE683E"
           />
         </svg>
-        <h1 className={styles.header__logo_h1}>MyFeed</h1>
+        <p className={styles.header__logo_h1}>MyFeed</p>
       </div>
       <div className={styles.header__menu}>
         <a href="#" className={styles.header__menu_a}>
@@ -31,6 +31,7 @@ export const Header = () => {
           Избранное
         </a>
       </div>
+      <div className={styles.header__profile}></div>
     </header>
   );
 };
