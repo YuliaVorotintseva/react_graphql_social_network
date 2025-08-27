@@ -2,7 +2,7 @@ import { type CodegenConfig } from "@graphql-codegen/cli";
 
 const config: CodegenConfig = {
   schema: "https://internship-social-media.purrweb.net/graphql",
-  documents: ["src/**/*.tsx"],
+  documents: ["src/**/*.gql"],
   generates: {
     "./src/__generated__/": {
       preset: "client",
@@ -11,9 +11,14 @@ const config: CodegenConfig = {
       },
     },
     "./src/__generated__/types.ts": {
-      plugins: ["typescript", "typescript-operations"],
+      plugins: [
+        "typescript",
+        "typescript-operations",
+        "typescript-react-apollo",
+      ],
     },
   },
+  overwrite: true,
   ignoreNoDocuments: true,
 };
 

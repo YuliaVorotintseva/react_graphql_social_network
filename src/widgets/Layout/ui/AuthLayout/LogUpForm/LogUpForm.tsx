@@ -9,10 +9,12 @@ import type {
   RegistrationSecondStepFormData,
 } from "../../../../../shared/types";
 
+import styles from "../AuthForm.module.scss";
+
 export const LogUpForm = () => {
   const [firstStepData, setFirstStepData] =
     useState<RegistrationFirstStepData | null>(null);
-  const [currentStep, setCurrentStep] = useState(1);
+  const [currentStep, setCurrentStep] = useState<1 | 2>(1);
   const { logup } = useAuth();
 
   const onContinue = (data: RegistrationFirstStepData) => {
@@ -27,11 +29,9 @@ export const LogUpForm = () => {
 
     try {
       const userData: RegistrationData = {
-        firstName: secondStepData.firstName,
-        lastName: secondStepData.lastName,
-        patronymic: secondStepData.patronymic || "",
         password: firstStepData.password,
         email: firstStepData.email,
+        passwordConfirm: firstStepData.confirmPassword,
       };
       await logup({ ...userData });
     } catch (error) {
@@ -40,7 +40,8 @@ export const LogUpForm = () => {
   };
 
   return (
-    <div>
+    <div className={styles.logup}>
+      <p className={styles.logup__info}>Шаг {currentStep} из 2</p>
       {currentStep === 1 ? (
         <LogUpFirstStepForm onContinue={onContinue} />
       ) : (

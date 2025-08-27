@@ -4,6 +4,7 @@ logs
 yarn-debug.log*
 yarn-error.log*
 
+src/__generated__
 node_modules
 dist
 dist-ssr

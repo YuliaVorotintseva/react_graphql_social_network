@@ -1,5 +1,4 @@
 import { useEffect, useState, type FC, type ReactNode } from "react";
-import { gql, useMutation } from "@apollo/client";
 
 import type {
   LoginData,
@@ -8,16 +7,21 @@ import type {
   UserProps,
 } from "../../../shared/types";
 import { AuthContext } from "./AuthContext";
+import {
+  useLogInUserMutation,
+  useLogUpUserMutation,
+  useUpdateUserMutation,
+} from "../../../__generated__/types";
 
-type AuthProviderProps = {
+export type AuthProviderProps = {
   children: ReactNode;
 };
 
 export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [currentUser, setcurrentUser] = useState<UserProps | null>(null);
-  const [logInUserMutation] = useMutation();
-  const [logUpUserMutation] = useMutation(LogUpUser);
-  const [updateUserMutation] = useMutation(UpdateUser);
+  const [logInUserMutation] = useLogInUserMutation();
+  const [logUpUserMutation] = useLogUpUserMutation();
+  const [updateUserMutation] = useUpdateUserMutation();
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
@@ -34,11 +38,17 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         input: { ...loginData },
       },
     });
+
+    if (!data || !data.userSignIn) {
+      return;
+    }
     const { user, token } = data.userSignIn;
 
-    localStorage.setItem("user", JSON.stringify(user));
-    localStorage.setItem("token", token);
-    setcurrentUser(user);
+    if (typeof user !== "undefined" && token != null) {
+      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("token", token);
+      setcurrentUser(user as UserProps);
+    }
   };
 
   const logup = async (registrationData: RegistrationData) => {
@@ -47,11 +57,16 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         input: { ...registrationData },
       },
     });
+    if (!data || !data.userSignUp) {
+      return;
+    }
     const { user, token } = data.userSignUp;
 
-    localStorage.setItem("user", JSON.stringify(user));
-    localStorage.setItem("token", token);
-    setcurrentUser(user);
+    if (typeof user !== "undefined" && token != null) {
+      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("token", token);
+      setcurrentUser(user as UserProps);
+    }
   };
 
   const update = async (updateData: UpdateUserData) => {
@@ -60,10 +75,14 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
         input: { ...updateData },
       },
     });
+
+    if (!data || !data.userEditProfile) {
+      return;
+    }
     const { user } = data.userEditProfile;
 
     localStorage.setItem("user", JSON.stringify(user));
-    setcurrentUser(user);
+    setcurrentUser(user as UserProps);
   };
 
   const logout = () => {

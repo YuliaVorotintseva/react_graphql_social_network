@@ -1,12 +1,15 @@
 import { Controller, useForm } from "react-hook-form";
 
-import { useCreatePost } from "../../api/hooks";
-
 import styles from "./PostCreator.module.scss";
+import {
+  useCreatePostMutation,
+  type CreatePostRequest,
+} from "../../../../__generated__/types";
 
 type CreatePostFormData = {
   title: string;
-  content: string;
+  description: string;
+  mediaUrl: string | "";
 };
 
 export const PostCreator = () => {
@@ -16,9 +19,9 @@ export const PostCreator = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<CreatePostFormData>();
-  const { createPost, loading } = useCreatePost();
+  const [createPost] = useCreatePostMutation();
 
-  const onSubmit = async (data: CreatePostFormData) => {
+  const onSubmit = async (data: CreatePostRequest) => {
     try {
       await createPost({
         variables: {
@@ -44,11 +47,7 @@ export const PostCreator = () => {
           }}
           render={({ field }) => (
             <>
-              <input
-                {...field}
-                placeholder="Write title here"
-                disabled={loading}
-              />
+              <input {...field} placeholder="Write title here" />
               {errors.title && (
                 <span className={styles.form__error_msg}>
                   {errors.title.message}
@@ -58,7 +57,7 @@ export const PostCreator = () => {
           )}
         />
         <Controller
-          name="content"
+          name="description"
           control={control}
           rules={{
             required: "Content is required",
@@ -68,25 +67,16 @@ export const PostCreator = () => {
           }}
           render={({ field }) => (
             <>
-              <textarea
-                {...field}
-                placeholder="Write content here"
-                rows={5}
-                disabled={loading}
-              />
-              {errors.content && (
+              <textarea {...field} placeholder="Write content here" rows={5} />
+              {errors.description && (
                 <span className={styles.form__error_msg}>
-                  {errors.content.message}
+                  {errors.description.message}
                 </span>
               )}
             </>
           )}
         />
-        <button
-          type="submit"
-          disabled={loading}
-          className={styles.form__btn_submit}
-        >
+        <button type="submit" className={styles.form__btn_submit}>
           Save post
         </button>
       </form>

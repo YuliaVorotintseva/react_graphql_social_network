@@ -1,13 +1,13 @@
+import type { FC } from "react";
 import { Controller, useForm } from "react-hook-form";
 
 import type { RegistrationSecondStepFormData } from "../../../../../shared/types";
 
 import styles from "../AuthForm.module.scss";
-import type { FC } from "react";
 
 type LogupSecondStepFormData = {
-  firstName: string;
-  lastName: string;
+  firstname: string;
+  lastname: string;
   patronymic: string;
 };
 
@@ -22,52 +22,56 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm<LogupSecondStepFormData>();
+  } = useForm<LogupSecondStepFormData>({
+    defaultValues: {
+      firstname: "",
+      lastname: "",
+      patronymic: "",
+    },
+  });
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-      <p className={styles.info}>
-        Чтобы создать аккаунт введите Ваш Email и придумайте пароль.
-      </p>
+      <p className={styles.info}>Дополните свой профиль личной информацией.</p>
       <Controller
-        name="firstName"
+        name="firstname"
         control={control}
         rules={{
           required: "Firstname is required",
         }}
         render={({ field }) => (
-          <label htmlFor="email" className={styles.form__label}>
-            Email
+          <label htmlFor="firstname" className={styles.form__label}>
+            Имя
             <input
               {...field}
-              placeholder="Write your email here"
-              type="email"
+              placeholder="Write your firstname here"
+              type="text"
             />
-            {errors.firstName && (
+            {errors.firstname && (
               <span className={styles.form__error_msg}>
-                {errors.firstName.message}
+                {errors.firstname.message}
               </span>
             )}
           </label>
         )}
       />
       <Controller
-        name="lastName"
+        name="lastname"
         control={control}
         rules={{
           required: "Lastname is required",
         }}
         render={({ field }) => (
-          <label htmlFor="password" className={styles.form__label}>
-            Пароль
+          <label htmlFor="lastname" className={styles.form__label}>
+            Фамилия
             <input
               {...field}
-              placeholder="Write your password here"
-              type="password"
+              placeholder="Write your lastname here"
+              type="text"
             />
-            {errors.lastName && (
+            {errors.lastname && (
               <span className={styles.form__error_msg}>
-                {errors.lastName.message}
+                {errors.lastname.message}
               </span>
             )}
           </label>
@@ -77,18 +81,18 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
         name="patronymic"
         control={control}
         render={({ field }) => (
-          <label htmlFor="password" className={styles.form__label}>
-            Введите пароль еще раз
+          <label htmlFor="patronymic" className={styles.form__label}>
+            Отчество
             <input
               {...field}
-              placeholder="Write your password again"
-              type="password"
+              placeholder="Write your patronymic here"
+              type="text"
             />
           </label>
         )}
       />
       <button type="submit" className={styles.form__btn_submit}>
-        Logup
+        Создать аккаунт
       </button>
     </form>
   );

@@ -23,7 +23,13 @@ export const LogUpFirstStepForm: FC<LogUpFirstStepFormProps> = ({
     watch,
     handleSubmit,
     formState: { errors },
-  } = useForm<LogupFirstStepFormData>();
+  } = useForm<LogupFirstStepFormData>({
+    defaultValues: {
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
+  });
 
   const onSubmit = (data: RegistrationFirstStepData) => {
     onContinue(data);

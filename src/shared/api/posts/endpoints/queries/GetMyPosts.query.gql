@@ -1,5 +1,0 @@
-query GetMyPosts($input: FindMyPostsRequest!) {
-  myPosts(input: $input) {
-    ...data
-  }
-}

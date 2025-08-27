@@ -21,11 +21,10 @@
   },
   "graphql": {
     "schema": "https://internship-social-media.purrweb.net/graphql",
-    "documents": "**/*.{graphql,js,ts,jsx,tsx}"
+    "documents": "**/*.{graphql,gql,js,ts,jsx,tsx}"
   },
   "dependencies": {
     "@apollo/client": "^3.13.9",
-    "@rollup/plugin-graphql": "^2.0.5",
     "graphql": "^16.11.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
@@ -39,6 +38,7 @@
     "@graphql-codegen/client-preset": "^4.8.3",
     "@graphql-codegen/typescript": "^4.1.6",
     "@graphql-codegen/typescript-operations": "^4.6.1",
+    "@graphql-codegen/typescript-react-apollo": "^4.3.3",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^5.0.0",
