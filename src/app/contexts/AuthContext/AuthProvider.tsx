@@ -1,7 +1,6 @@
 import { useEffect, useState, type FC, type ReactNode } from "react";
-import { useMutation } from "@apollo/client";
+import { gql, useMutation } from "@apollo/client";
 
-import { LogInUser, LogUpUser, UpdateUser } from "../../apollo/mutations";
 import type {
   LoginData,
   RegistrationData,
@@ -16,7 +15,7 @@ type AuthProviderProps = {
 
 export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const [currentUser, setcurrentUser] = useState<UserProps | null>(null);
-  const [logInUserMutation] = useMutation(LogInUser);
+  const [logInUserMutation] = useMutation();
   const [logUpUserMutation] = useMutation(LogUpUser);
   const [updateUserMutation] = useMutation(UpdateUser);
 
@@ -32,10 +31,10 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const login = async (loginData: LoginData) => {
     const { data } = await logInUserMutation({
       variables: {
-        loginData: { ...loginData },
+        input: { ...loginData },
       },
     });
-    const { user, token } = data.login;
+    const { user, token } = data.userSignIn;
 
     localStorage.setItem("user", JSON.stringify(user));
     localStorage.setItem("token", token);
@@ -45,10 +44,10 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const logup = async (registrationData: RegistrationData) => {
     const { data } = await logUpUserMutation({
       variables: {
-        registrationData: { ...registrationData },
+        input: { ...registrationData },
       },
     });
-    const { user, token } = data.logup;
+    const { user, token } = data.userSignUp;
 
     localStorage.setItem("user", JSON.stringify(user));
     localStorage.setItem("token", token);
@@ -58,10 +57,10 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   const update = async (updateData: UpdateUserData) => {
     const { data } = await updateUserMutation({
       variables: {
-        updateData: { ...updateData },
+        input: { ...updateData },
       },
     });
-    const { user } = data.update;
+    const { user } = data.userEditProfile;
 
     localStorage.setItem("user", JSON.stringify(user));
     setcurrentUser(user);

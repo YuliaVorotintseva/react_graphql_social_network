@@ -1,0 +1,5 @@
+query GetPostById($input: PostIdRequest!) {
+  post(input: $input) {
+    ...PostFragment
+  }
+}

@@ -28,11 +28,9 @@ export interface PostProps {
 }
 
 export interface RegistrationData {
-  firstName: string;
-  lastName: string;
-  patronymic?: string;
   email: string;
   password: string;
+  passwordConfirm: string;
 }
 
 export interface RegistrationFirstStepData {
@@ -42,8 +40,8 @@ export interface RegistrationFirstStepData {
 }
 
 export interface RegistrationSecondStepFormData {
-  firstName: string;
-  lastName: string;
+  firstname: string;
+  lastname: string;
   patronymic?: string;
 }
 

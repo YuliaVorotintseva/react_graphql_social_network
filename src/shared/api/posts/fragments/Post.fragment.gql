@@ -1,0 +1,11 @@
+fragment PostFragment on PostModel {
+  id
+  title
+  description
+  author {
+    ...UserFragment
+  }
+  authorId
+  createdAt
+  updatedAt
+}

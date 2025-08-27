@@ -1,0 +1,6 @@
+fragment UserFragment on UserModel {
+  firstName
+  middleName
+  lastName
+  email
+}

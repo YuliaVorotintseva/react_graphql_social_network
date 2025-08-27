@@ -1,0 +1,5 @@
+query GetFavouritesPosts($input: FindFavouritePostsRequest!) {
+  favouritePosts(input: $input) {
+    ...data
+  }
+}
