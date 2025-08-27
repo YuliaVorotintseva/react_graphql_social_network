@@ -11,6 +11,7 @@ import {
   useLogInUserMutation,
   useLogUpUserMutation,
   useUpdateUserMutation,
+  type SignUpRequest,
 } from "../../../__generated__/types";
 
 export type AuthProviderProps = {
@@ -44,7 +45,7 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     }
     const { user, token } = data.userSignIn;
 
-    if (typeof user !== "undefined" && token != null) {
+    if (token != null) {
       localStorage.setItem("user", JSON.stringify(user));
       localStorage.setItem("token", token);
       setcurrentUser(user as UserProps);
@@ -52,20 +53,34 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
   };
 
   const logup = async (registrationData: RegistrationData) => {
+    const input: SignUpRequest = {
+      email: registrationData.email,
+      password: registrationData.password,
+      passwordConfirm: registrationData.passwordConfirm,
+    };
     const { data } = await logUpUserMutation({
-      variables: {
-        input: { ...registrationData },
-      },
+      variables: { input },
     });
+
     if (!data || !data.userSignUp) {
       return;
     }
     const { user, token } = data.userSignUp;
 
-    if (typeof user !== "undefined" && token != null) {
+    if (user && token != null) {
       localStorage.setItem("user", JSON.stringify(user));
       localStorage.setItem("token", token);
-      setcurrentUser(user as UserProps);
+
+      const newUser: UserProps = {
+        id: crypto.randomUUID(),
+        firstName: user.firstName || "unknown",
+        lastName: user.lastName || "unknown",
+        middleName: user.middleName || "unknown",
+        email: user.email,
+        password: registrationData.password,
+        createdAt: Number.parseInt(Date.now().toString()).toString(),
+      };
+      setcurrentUser(newUser);
     }
   };
 

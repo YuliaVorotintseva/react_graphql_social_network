@@ -6,9 +6,9 @@ import type { RegistrationSecondStepFormData } from "../../../../../shared/types
 import styles from "../AuthForm.module.scss";
 
 type LogupSecondStepFormData = {
-  firstname: string;
-  lastname: string;
-  patronymic: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
 };
 
 export type LogUpSecondStepFormProps = {
@@ -24,9 +24,9 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
     formState: { errors },
   } = useForm<LogupSecondStepFormData>({
     defaultValues: {
-      firstname: "",
-      lastname: "",
-      patronymic: "",
+      firstName: "",
+      lastName: "",
+      middleName: "",
     },
   });
 
@@ -34,7 +34,7 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <p className={styles.info}>Дополните свой профиль личной информацией.</p>
       <Controller
-        name="firstname"
+        name="firstName"
         control={control}
         rules={{
           required: "Firstname is required",
@@ -47,16 +47,16 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
               placeholder="Write your firstname here"
               type="text"
             />
-            {errors.firstname && (
+            {errors.firstName && (
               <span className={styles.form__error_msg}>
-                {errors.firstname.message}
+                {errors.firstName.message}
               </span>
             )}
           </label>
         )}
       />
       <Controller
-        name="lastname"
+        name="lastName"
         control={control}
         rules={{
           required: "Lastname is required",
@@ -69,23 +69,23 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
               placeholder="Write your lastname here"
               type="text"
             />
-            {errors.lastname && (
+            {errors.lastName && (
               <span className={styles.form__error_msg}>
-                {errors.lastname.message}
+                {errors.lastName.message}
               </span>
             )}
           </label>
         )}
       />
       <Controller
-        name="patronymic"
+        name="middleName"
         control={control}
         render={({ field }) => (
-          <label htmlFor="patronymic" className={styles.form__label}>
+          <label htmlFor="middlename" className={styles.form__label}>
             Отчество
             <input
               {...field}
-              placeholder="Write your patronymic here"
+              placeholder="Write your middlename here"
               type="text"
             />
           </label>

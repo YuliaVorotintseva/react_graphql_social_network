@@ -31,9 +31,12 @@ export const LogUpForm = () => {
       const userData: RegistrationData = {
         password: firstStepData.password,
         email: firstStepData.email,
-        passwordConfirm: firstStepData.confirmPassword,
+        passwordConfirm: firstStepData.passwordConfirm,
+        firstName: secondStepData.firstName,
+        lastName: secondStepData.lastName,
+        middleName: secondStepData.middleName,
       };
-      await logup({ ...userData });
+      await logup(userData);
     } catch (error) {
       console.log(error);
     }

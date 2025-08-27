@@ -8,7 +8,7 @@ import styles from "../AuthForm.module.scss";
 type LogupFirstStepFormData = {
   email: string;
   password: string;
-  confirmPassword: string;
+  passwordConfirm: string;
 };
 
 export type LogUpFirstStepFormProps = {
@@ -27,7 +27,7 @@ export const LogUpFirstStepForm: FC<LogUpFirstStepFormProps> = ({
     defaultValues: {
       email: "",
       password: "",
-      confirmPassword: "",
+      passwordConfirm: "",
     },
   });
 
@@ -90,7 +90,7 @@ export const LogUpFirstStepForm: FC<LogUpFirstStepFormProps> = ({
         )}
       />
       <Controller
-        name="confirmPassword"
+        name="passwordConfirm"
         control={control}
         rules={{
           required: "Confirm passord is required",
@@ -106,9 +106,9 @@ export const LogUpFirstStepForm: FC<LogUpFirstStepFormProps> = ({
               placeholder="Write your password again"
               type="password"
             />
-            {errors.confirmPassword && (
+            {errors.passwordConfirm && (
               <span className={styles.form__error_msg}>
-                {errors.confirmPassword.message}
+                {errors.passwordConfirm.message}
               </span>
             )}
           </label>

@@ -1,9 +1,10 @@
 export interface UserProps {
   id: string;
-  name: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
   email: string;
   password: string;
-  about?: string;
   createdAt: string;
 }
 
@@ -31,18 +32,21 @@ export interface RegistrationData {
   email: string;
   password: string;
   passwordConfirm: string;
+  firstName: string;
+  lastName: string;
+  middleName: string;
 }
 
 export interface RegistrationFirstStepData {
   email: string;
   password: string;
-  confirmPassword: string;
+  passwordConfirm: string;
 }
 
 export interface RegistrationSecondStepFormData {
-  firstname: string;
-  lastname: string;
-  patronymic?: string;
+  firstName: string;
+  lastName: string;
+  middleName: string;
 }
 
 export interface LoginData {
