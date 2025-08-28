@@ -2,6 +2,7 @@ import { Controller, useForm } from "react-hook-form";
 
 import { useAuth } from "../../../../../app/contexts/AuthContext/useAuth";
 import type { LoginData } from "../../../../../shared/types";
+import type { SignInRequest } from "../../../../../__generated__/types";
 
 import styles from "../AuthForm.module.scss";
 
@@ -25,7 +26,11 @@ export const LogInForm = () => {
 
   const onSubmit = async (data: LoginData) => {
     try {
-      await login({ email: data.email, password: data.password });
+      const input: SignInRequest = {
+        email: data.email,
+        password: data.password,
+      };
+      await login(input);
     } catch (error) {
       console.log(error);
     }

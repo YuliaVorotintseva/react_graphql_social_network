@@ -1,7 +1,6 @@
 import { useEffect, useState, type FC, type ReactNode } from "react";
 
 import type {
-  LoginData,
   RegistrationData,
   UpdateUserData,
   UserProps,
@@ -11,6 +10,7 @@ import {
   useLogInUserMutation,
   useLogUpUserMutation,
   useUpdateUserMutation,
+  type SignInRequest,
   type SignUpRequest,
 } from "../../../__generated__/types";
 
@@ -33,11 +33,9 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     }
   }, []);
 
-  const login = async (loginData: LoginData) => {
+  const login = async (input: SignInRequest) => {
     const { data } = await logInUserMutation({
-      variables: {
-        input: { ...loginData },
-      },
+      variables: { input },
     });
 
     if (!data || !data.userSignIn) {
@@ -68,27 +66,25 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     const { user, token } = data.userSignUp;
 
     if (user && token != null) {
-      localStorage.setItem("user", JSON.stringify(user));
-      localStorage.setItem("token", token);
-
       const newUser: UserProps = {
         id: crypto.randomUUID(),
-        firstName: user.firstName || "unknown",
-        lastName: user.lastName || "unknown",
-        middleName: user.middleName || "unknown",
-        email: user.email,
+        firstName: registrationData.firstName,
+        lastName: registrationData.lastName,
+        middleName: registrationData.middleName,
+        email: registrationData.email,
         password: registrationData.password,
         createdAt: Number.parseInt(Date.now().toString()).toString(),
       };
+
+      localStorage.setItem("user", JSON.stringify(newUser));
+      localStorage.setItem("token", token);
       setcurrentUser(newUser);
     }
   };
 
-  const update = async (updateData: UpdateUserData) => {
+  const update = async (input: UpdateUserData) => {
     const { data } = await updateUserMutation({
-      variables: {
-        input: { ...updateData },
-      },
+      variables: { input },
     });
 
     if (!data || !data.userEditProfile) {
