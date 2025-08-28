@@ -1,6 +1,11 @@
 fragment UserFragment on UserModel {
+  avatarUrl
   firstName
-  middleName
   lastName
+  middleName
+  phone
+  gender
   email
+  birthDate
+  country
 }

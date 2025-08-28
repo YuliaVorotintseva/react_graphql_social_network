@@ -84,7 +84,14 @@ a {
   text-decoration: none;
 }
 
-input {
+button {
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="tel"] {
   border-radius: 8px;
   border: 1px solid transparent;
   padding: 16px 11px;
@@ -92,10 +99,16 @@ input {
   background-color: var(--light-cell-background-hover-color);
 }
 
-input:active {
+input[type="text"]:active,
+input[type="email"]:active,
+input[type="date"]:active,
+input[type="tel"]:active {
   border: 1px solid var(--light-background-control-primary-color);
 }
 
-input::placeholder {
+input[type="text"]::placeholder,
+input[type="email"]::placeholder,
+input[type="date"]::placeholder,
+input[type="tel"]::placeholder {
   color: var(--light-font-secondary-color);
 }

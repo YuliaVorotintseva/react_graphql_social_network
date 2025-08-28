@@ -10,6 +10,7 @@ import {
   useLogInUserMutation,
   useLogUpUserMutation,
   useUpdateUserMutation,
+  type EditProfileRequest,
   type SignInRequest,
   type SignUpRequest,
 } from "../../../__generated__/types";
@@ -82,7 +83,8 @@ export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
     }
   };
 
-  const update = async (input: UpdateUserData) => {
+  const update = async (updatedData: UpdateUserData) => {
+    const input: EditProfileRequest = { ...updatedData };
     const { data } = await updateUserMutation({
       variables: { input },
     });

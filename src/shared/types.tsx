@@ -1,3 +1,5 @@
+import type { GenderType } from "../__generated__/types";
+
 export interface UserProps {
   id: string;
   firstName: string;
@@ -5,6 +7,11 @@ export interface UserProps {
   lastName: string;
   email: string;
   password: string;
+  phone?: string;
+  gender?: GenderType;
+  birthDate?: string;
+  country?: string;
+  avatarUrl?: string;
   createdAt: string;
 }
 
@@ -55,9 +62,15 @@ export interface LoginData {
 }
 
 export interface UpdateUserData {
-  name: string;
+  firstName?: string;
+  middleName?: string;
+  lastName?: string;
   email: string;
-  about: string;
+  phone?: string;
+  gender?: GenderType;
+  birthDate?: string;
+  country?: string;
+  avatarUrl?: string;
 }
 
 export interface AuthContextProps {
