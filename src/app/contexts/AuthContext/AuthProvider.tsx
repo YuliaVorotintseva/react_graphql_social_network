@@ -4,7 +4,7 @@ import type {
   RegistrationData,
   UpdateUserData,
   UserProps,
-} from "../../../shared/types";
+} from "../../../shared/types/types";
 import { AuthContext } from "./AuthContext";
 import {
   useLogInUserMutation,

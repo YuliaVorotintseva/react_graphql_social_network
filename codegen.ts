@@ -1,7 +1,9 @@
 import { type CodegenConfig } from "@graphql-codegen/cli";
 
+import { URI } from "./src/shared/config/env";
+
 const config: CodegenConfig = {
-  schema: "https://internship-social-media.purrweb.net/graphql",
+  schema: URI,
   documents: ["src/**/*.gql"],
   generates: {
     "./src/__generated__/": {
@@ -10,7 +12,7 @@ const config: CodegenConfig = {
         gqlTagName: "gql",
       },
     },
-    "./src/__generated__/types.ts": {
+    "./src/shared/types/api-types.ts": {
       plugins: [
         "typescript",
         "typescript-operations",

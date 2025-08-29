@@ -3,7 +3,7 @@ import { Controller, FormProvider, useForm } from "react-hook-form";
 
 import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
 import { GenderType } from "../../../../__generated__/types";
-import type { UpdateUserData } from "../../../../shared/types";
+import type { UpdateUserData } from "../../../../shared/types/types";
 import { CloseAttentionModal } from "./CloseAttentionModal/CloseAttentionModal";
 
 import styles from "./ProfilePage.module.scss";

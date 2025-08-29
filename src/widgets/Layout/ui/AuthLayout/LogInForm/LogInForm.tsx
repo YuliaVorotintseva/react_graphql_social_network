@@ -1,7 +1,7 @@
 import { Controller, useForm } from "react-hook-form";
 
 import { useAuth } from "../../../../../app/contexts/AuthContext/useAuth";
-import type { LoginData } from "../../../../../shared/types";
+import type { LoginData } from "../../../../../shared/types/types";
 import type { SignInRequest } from "../../../../../__generated__/types";
 
 import styles from "../AuthForm.module.scss";

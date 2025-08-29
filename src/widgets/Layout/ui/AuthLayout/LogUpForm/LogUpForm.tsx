@@ -7,7 +7,7 @@ import type {
   RegistrationData,
   RegistrationFirstStepData,
   RegistrationSecondStepFormData,
-} from "../../../../../shared/types";
+} from "../../../../../shared/types/types";
 
 import styles from "../AuthForm.module.scss";
 

@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 
-import { Header } from "../../../../pages/header/ui/Header/Header";
+import { Header } from "./ui/header/ui/Header/Header";
 
 export const MainLayout = () => (
   <>

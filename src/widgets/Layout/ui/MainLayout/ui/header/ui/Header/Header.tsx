@@ -1,4 +1,4 @@
-import { Logo } from "../../../../shared/components/Logo/Logo";
+import { Logo } from "../../../../../../../../shared/ui/Logo/Logo";
 import styles from "./Header.module.scss";
 
 export const Header = () => {

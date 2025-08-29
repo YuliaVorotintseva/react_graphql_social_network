@@ -1,6 +1,6 @@
 import { Outlet, useNavigate } from "react-router-dom";
 
-import { Logo } from "../../../../shared/components/Logo/Logo";
+import { Logo } from "../../../../shared/ui/Logo/Logo";
 
 import styles from "./AuthLayout.module.scss";
 
