@@ -13,6 +13,7 @@
     "lint:fix": "yarn run lint:eslint:fix && yarn run lint:prettier:fix",
     "lint:eslint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "lint:prettier:fix": "prettier --write .",
+    "lint:stylelint:fix": "stylelint \"src/**/*.{css,scss}\" --fix",
     "prepare": "husky",
     "generate": "graphql-codegen",
     "typecheck": "tsc --noEmit"
@@ -23,7 +24,7 @@
       "yarn lint:fix"
     ],
     "*.{css,scss}": [
-      "yarn stylelint:fix"
+      "yarn lint:stylelint:fix"
     ]
   },
   "graphql": {
@@ -58,8 +59,11 @@
     "lint-staged": "^16.1.5",
     "prettier": "3.6.2",
     "stylelint": "^16.23.1",
+    "stylelint-config-prettier-scss": "^1.0.0",
     "stylelint-config-recess-order": "^7.2.0",
     "stylelint-config-standard": "^39.0.0",
+    "stylelint-config-standard-scss": "^15.0.1",
+    "stylelint-scss": "^6.12.1",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.39.1",
     "vite": "^7.1.2"

@@ -1,13 +1,13 @@
 import { useState } from "react";
 
-import { useAuth } from "../../../../../app/contexts/AuthContext/useAuth";
 import { LogUpFirstStepForm } from "./LogUpFirstStepForm";
 import { LogUpSecondStepForm } from "./LogUpSecondStepForm";
 import type {
   RegistrationData,
   RegistrationFirstStepData,
   RegistrationSecondStepFormData,
-} from "../../../../../shared/types/types";
+} from "../../../../shared/types/types";
+import { useLogup } from "../../api/useLogup";
 
 import styles from "../AuthForm.module.scss";
 
@@ -15,7 +15,7 @@ export const LogUpForm = () => {
   const [firstStepData, setFirstStepData] =
     useState<RegistrationFirstStepData | null>(null);
   const [currentStep, setCurrentStep] = useState<1 | 2>(1);
-  const { logup } = useAuth();
+  const logup = useLogup();
 
   const onContinue = (data: RegistrationFirstStepData) => {
     setFirstStepData(data);

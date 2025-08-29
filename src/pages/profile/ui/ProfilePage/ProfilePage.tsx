@@ -2,9 +2,10 @@ import { useState } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 
 import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
-import { GenderType } from "../../../../__generated__/types";
-import type { UpdateUserData } from "../../../../shared/types/types";
 import { CloseAttentionModal } from "./CloseAttentionModal/CloseAttentionModal";
+import { GenderType } from "../../../../shared/types/api-types";
+import { useUpdate } from "../../../../features/user/api/useUpdate";
+import type { EditProfileRequest } from "../../../../shared/types/api-types";
 
 import styles from "./ProfilePage.module.scss";
 
@@ -15,14 +16,15 @@ type ProfileEditorFormData = {
   middleName?: string;
   phone?: string;
   gender?: GenderType;
-  email: string;
+  email?: string;
   birthDate?: string;
   country?: string;
 };
 
 export const ProfilePage = () => {
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
-  const { update, user } = useAuth();
+  const { user } = useAuth();
+  const update = useUpdate();
 
   const defaultValues: ProfileEditorFormData = {
     avatarUrl: user?.avatarUrl || "public/person.svg",
@@ -30,10 +32,18 @@ export const ProfilePage = () => {
     lastName: user?.lastName || "",
     middleName: user?.middleName || "",
     phone: user?.phone || "",
-    gender: user?.gender,
+    gender:
+      user && user.gender
+        ? GenderType[
+            Object.keys(GenderType).find(
+              (key) =>
+                GenderType[key as keyof typeof GenderType] === user.gender,
+            ) as keyof typeof GenderType
+          ]
+        : GenderType.Female,
     email: user?.email || "",
-    birthDate: user?.birthDate,
-    country: user?.country,
+    birthDate: user?.birthDate || "",
+    country: user?.country || "",
   };
 
   const methods = useForm<ProfileEditorFormData>({ defaultValues });
@@ -54,9 +64,9 @@ export const ProfilePage = () => {
     setIsOpenAttentionModal(false);
   };
 
-  const onSubmit = async (input: UpdateUserData) => {
+  const onSubmit = async (input: ProfileEditorFormData) => {
     try {
-      await update(input);
+      await update(input as EditProfileRequest);
     } catch (error) {
       console.log(error);
     }
@@ -265,7 +275,7 @@ export const ProfilePage = () => {
           <div className={styles.edit__profile_btns}>
             <button
               type="button"
-              className={styles.edit__profile_cancel_btn}
+              className={styles.profile__cancel_btn}
               onClick={() => setIsOpenAttentionModal(true)}
               disabled={!isDirty}
             >
@@ -273,7 +283,7 @@ export const ProfilePage = () => {
             </button>
             <button
               type="submit"
-              className={styles.edit__profile_save_btn}
+              className={styles.profile__save_btn}
               disabled={!isDirty}
             >
               Сохранить

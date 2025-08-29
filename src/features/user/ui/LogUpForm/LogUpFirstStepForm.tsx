@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { Controller, useForm } from "react-hook-form";
 
-import type { RegistrationFirstStepData } from "../../../../../shared/types";
+import type { RegistrationFirstStepData } from "../../../../shared/types/types";
 
 import styles from "../AuthForm.module.scss";
 

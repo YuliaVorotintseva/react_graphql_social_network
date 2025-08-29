@@ -90,8 +90,8 @@
   margin-top: 8px;
 }
 
-.edit__profile_cancel_btn,
-.edit__profile_save_btn {
+.profile__cancel_btn,
+.profile__save_btn {
   border: none;
   border-radius: 8px;
   padding: 12px;
@@ -103,13 +103,13 @@
   height: 44px;
 }
 
-.edit__profile_cancel_btn {
+.profile__cancel_btn {
   color: var(--light-background-control-primary-color);
   background-color: var(--light-background-primary-color);
   border: 1px solid var(--light-background-control-primary-color);
 }
 
-.edit__profile_save_btn {
+.profile__save_btn {
   color: var(--light-background-primary-color);
   background-color: var(--light-background-control-primary-color);
 }

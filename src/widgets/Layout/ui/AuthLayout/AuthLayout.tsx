@@ -11,14 +11,14 @@ export const AuthLayout = () => {
       <Logo />
       <div className={styles.auth__btns}>
         <button
-          className={styles.auth__btn_login}
-          onClick={() => navigate("/login", { replace: true })}
+          className={styles.auth__btn_useLogin}
+          onClick={() => navigate("/useLogin", { replace: true })}
         >
           Авторизация
         </button>
         <button
-          className={styles.auth__btn_logup}
-          onClick={() => navigate("/logup", { replace: true })}
+          className={styles.auth__btn_useLogup}
+          onClick={() => navigate("/useLogup", { replace: true })}
         >
           Регистрация
         </button>

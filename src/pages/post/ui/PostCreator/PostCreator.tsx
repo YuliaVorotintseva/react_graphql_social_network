@@ -1,6 +1,5 @@
 import { Controller, useForm } from "react-hook-form";
 
-import styles from "./PostCreator.module.scss";
 import {
   useCreatePostMutation,
   type CreatePostRequest,
@@ -35,7 +34,7 @@ export const PostCreator = () => {
   };
 
   return (
-    <div className={styles.post__creator}>
+    <div>
       <form onSubmit={handleSubmit(onSubmit)}>
         <Controller
           name="title"
@@ -48,11 +47,7 @@ export const PostCreator = () => {
           render={({ field }) => (
             <>
               <input {...field} placeholder="Write title here" />
-              {errors.title && (
-                <span className={styles.form__error_msg}>
-                  {errors.title.message}
-                </span>
-              )}
+              {errors.title && <span>{errors.title.message}</span>}
             </>
           )}
         />
@@ -68,17 +63,11 @@ export const PostCreator = () => {
           render={({ field }) => (
             <>
               <textarea {...field} placeholder="Write content here" rows={5} />
-              {errors.description && (
-                <span className={styles.form__error_msg}>
-                  {errors.description.message}
-                </span>
-              )}
+              {errors.description && <span>{errors.description.message}</span>}
             </>
           )}
         />
-        <button type="submit" className={styles.form__btn_submit}>
-          Save post
-        </button>
+        <button type="submit">Save post</button>
       </form>
     </div>
   );

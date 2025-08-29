@@ -16,8 +16,8 @@
   --dark-theme-font-inactive-color: #686868;
   --icon-border-secondary-color: #beb9b4;
   --font-color-negative: #f03e3e;
-  --font-family-main: Gilroy, Arial, Helvetica, sans-serif;
-  --font-family-logo: "Playfair Display", Helvetica, sans-serif;
+  --font-family-main: gilroy, arial, helvetica, sans-serif;
+  --font-family-logo: "Playfair Display", helvetica, sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-xl: 1.25rem;
@@ -40,7 +40,7 @@
 }
 
 @font-face {
-  font-family: "Gilroy";
+  font-family: Gilroy;
   src:
     url("../fonts/Gilroy/Gilroy-Bold.woff2") format("woff2"),
     url("../fonts/Gilroy/Gilroy-Bold.ttf") format("ttf");
@@ -48,7 +48,7 @@
 }
 
 @font-face {
-  font-family: "Gilroy";
+  font-family: Gilroy;
   src:
     url("../fonts/Gilroy/Gilroy-Semibold.woff2") format("woff2"),
     url("../fonts/Gilroy/Gilroy-Semibold.ttf") format("ttf");
@@ -56,7 +56,7 @@
 }
 
 @font-face {
-  font-family: "Gilroy";
+  font-family: Gilroy;
   src:
     url("../fonts/Gilroy/Gilroy-Medium.woff2") format("woff2"),
     url("../fonts/Gilroy/Gilroy-Medium.ttf") format("ttf");
@@ -64,7 +64,7 @@
 }
 
 @font-face {
-  font-family: "Gilroy";
+  font-family: Gilroy;
   src:
     url("../fonts/Gilroy/Gilroy-Regular.woff2") format("woff2"),
     url("../fonts/Gilroy/Gilroy-Regular.ttf") format("ttf");

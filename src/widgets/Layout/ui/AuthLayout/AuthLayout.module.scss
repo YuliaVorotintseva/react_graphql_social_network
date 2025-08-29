@@ -4,7 +4,6 @@
   justify-content: space-between;
   align-items: center;
   padding: 40px 2.5vw;
-  font-family: var(--font-family-main);
   width: 29vw;
   border-radius: 16px;
   background-color: var(--light-background-primary-color);
@@ -28,12 +27,6 @@
   width: 50%;
 }
 
-.auth__btn_login:active,
-.auth__btn_logup:active {
-  background-color: var(--light-background-control-primary-color);
-  color: var(--light-background-primary-color);
-}
-
 .auth__btn_login {
   border-radius: 6px 0 0 6px;
 }
@@ -42,7 +35,13 @@
   border-radius: 0 6px 6px 0;
 }
 
-@media screen and (max-width: 1080px) {
+.auth__btn_login:active,
+.auth__btn_logup:active {
+  background-color: var(--light-background-control-primary-color);
+  color: var(--light-background-primary-color);
+}
+
+@media screen and (width <=1080px) {
   .auth {
     width: 100%;
     height: 100vh;
