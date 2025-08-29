@@ -92,7 +92,8 @@ button {
 input[type="text"],
 input[type="email"],
 input[type="date"],
-input[type="tel"] {
+input[type="tel"],
+input[type="password"] {
   border-radius: 8px;
   border: 1px solid transparent;
   padding: 16px 11px;
@@ -103,13 +104,15 @@ input[type="tel"] {
 input[type="text"]:active,
 input[type="email"]:active,
 input[type="date"]:active,
-input[type="tel"]:active {
+input[type="tel"]:active,
+input[type="password"]:active {
   border: 1px solid var(--light-background-control-primary-color);
 }
 
 input[type="text"]::placeholder,
 input[type="email"]::placeholder,
 input[type="date"]::placeholder,
-input[type="tel"]::placeholder {
+input[type="tel"]::placeholder,
+input[type="password"]::placeholder {
   color: var(--light-font-secondary-color);
 }
