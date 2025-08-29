@@ -18,6 +18,27 @@
   margin-bottom: 16px;
 }
 
+.profile__avatar {
+  position: relative;
+}
+
+.avatar__img {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background-color: var(--light-font-secondary-color);
+}
+
+.avatar__edit_btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--icon-border-secondary-color);
+  border-radius: 50%;
+}
+
 .profile__form {
   display: flex;
   flex-direction: column;

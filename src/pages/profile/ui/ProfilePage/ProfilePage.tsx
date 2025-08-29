@@ -25,7 +25,7 @@ export const ProfilePage = () => {
   const { update, user } = useAuth();
 
   const defaultValues: ProfileEditorFormData = {
-    avatarUrl: user?.avatarUrl || "",
+    avatarUrl: user?.avatarUrl || "public/person.svg",
     firstName: user?.firstName || "",
     lastName: user?.lastName || "",
     middleName: user?.middleName || "",
@@ -66,7 +66,11 @@ export const ProfilePage = () => {
     <div className={styles.profile}>
       <p className={styles.profile__info}>Мой профиль</p>
       <div className={styles.profile__avatar}>
-        <img src="/public" alt="avatar" className={styles.avatar__img} />
+        <img
+          src={user?.avatarUrl || "public/person.svg"}
+          alt="avatar"
+          className={styles.avatar__img}
+        />
         <button className={styles.avatar__edit_btn}>
           <svg
             width="20"
@@ -77,7 +81,7 @@ export const ProfilePage = () => {
           >
             <path
               d="M14.0514 4.36389L15.4576 2.95765C16.0678 2.34745 17.0572 2.34745 17.6674 2.95765C18.2775 3.56784 18.2775 4.55716 17.6674 5.16735L8.81849 14.0162C8.37792 14.4568 7.83453 14.7806 7.23741 14.9585L5 15.625L5.66648 13.3876C5.84435 12.7905 6.1682 12.2471 6.60877 11.8065L14.0514 4.36389ZM14.0514 4.36389L16.25 6.56249M15 12.2917V16.25C15 17.2855 14.1605 18.125 13.125 18.125H4.375C3.33947 18.125 2.5 17.2855 2.5 16.25V7.49999C2.5 6.46446 3.33947 5.62499 4.375 5.62499H8.33333"
-              stroke="#EE683E"
+              stroke="#BEB9B4"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
