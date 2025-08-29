@@ -1,4 +1,4 @@
-import type { GenderType } from "../__generated__/types";
+import type { GenderType } from "./api-types";
 
 export interface UserProps {
   id: string;

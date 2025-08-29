@@ -1,3 +1,6 @@
 # Ignore artifacts:
 build
 coverage
+**/__generated__
+**/api-types.ts
+node_modules

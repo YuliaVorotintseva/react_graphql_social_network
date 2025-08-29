@@ -6,10 +6,26 @@ const config: CodegenConfig = {
   schema: URI,
   documents: ["src/**/*.gql"],
   generates: {
-    "./src/__generated__/": {
-      preset: "client",
+    "src/": {
+      preset: "near-operation-file",
       presetConfig: {
-        gqlTagName: "gql",
+        folder: "__generated__",
+        extension: ".tsx",
+        baseTypesPath: "./src/shared/types/api-types.ts",
+      },
+      plugins: ["typescript-operations", "typescript-react-apollo"],
+      config: {
+        documentMode: "documentNodeImportFragments",
+        namingConvention: {
+          enumValues: "keep",
+        },
+        nonOptionalTypename: true,
+        dedupeOperationSuffix: true,
+        omitOperationSuffix: true,
+        withHooks: true,
+        withComponent: false,
+        withHOC: false,
+        reactApolloVersion: 3,
       },
     },
     "./src/shared/types/api-types.ts": {
@@ -22,6 +38,9 @@ const config: CodegenConfig = {
   },
   overwrite: true,
   ignoreNoDocuments: true,
+  hooks: {
+    afterAllFileWrite: ["prettier --write"],
+  },
 };
 
 export default config;
