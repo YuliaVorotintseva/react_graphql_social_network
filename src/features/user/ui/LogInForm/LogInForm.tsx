@@ -3,7 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 import type { SignInRequest } from "../../../../shared/types/api-types";
 import { useLogin } from "../../api/useLogin";
 
-import styles from "../AuthForm.module.scss";
+import styles from "../styles/AuthForm.module.scss";
 
 type LoginFormData = {
   email: string;

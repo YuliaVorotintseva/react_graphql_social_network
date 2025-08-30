@@ -9,7 +9,7 @@ import type {
 } from "../../../../shared/types/types";
 import { useLogup } from "../../api/useLogup";
 
-import styles from "../AuthForm.module.scss";
+import styles from "../styles/AuthForm.module.scss";
 
 export const LogUpForm = () => {
   const [firstStepData, setFirstStepData] =

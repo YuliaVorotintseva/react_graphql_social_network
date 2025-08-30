@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import { MainLayout } from "../widgets/Layout/ui/MainLayout/MainLayout";
-import { LogInForm } from "../widgets/Layout/ui/AuthLayout/LogInForm/LogInForm";
+import { LogInForm } from "../features/user/ui/LogInForm/LogInForm";
 import { LogUpForm } from "../features/user/ui/LogUpForm/LogUpForm";
 import { ProfilePage } from "../pages/profile/ui/ProfilePage/ProfilePage";
 import { PostsPage } from "../pages/post/ui/PostsPage/PostsPage";

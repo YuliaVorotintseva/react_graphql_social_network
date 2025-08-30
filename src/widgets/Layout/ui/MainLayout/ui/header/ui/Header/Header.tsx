@@ -1,4 +1,5 @@
 import { Logo } from "../../../../../../../../shared/ui/Logo/Logo";
+
 import styles from "./Header.module.scss";
 
 export const Header = () => {

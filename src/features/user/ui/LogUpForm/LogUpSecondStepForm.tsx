@@ -3,7 +3,7 @@ import { Controller, useForm } from "react-hook-form";
 
 import type { RegistrationSecondStepFormData } from "../../../../shared/types/types";
 
-import styles from "../AuthForm.module.scss";
+import styles from "../styles/AuthForm.module.scss";
 
 type LogupSecondStepFormData = {
   firstName: string;
