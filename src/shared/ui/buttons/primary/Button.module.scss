@@ -1,0 +1,81 @@
+$primary-bg: var(--light-btn-primary-background-color);
+$primary-selected-bg: var(--dark-btn-selected-background-color);
+$disabled-bg: var(--btn-disabled-background-color);
+$secondary-bg: var(--light-background-primary-color);
+
+@mixin button-base {
+  border: 1px solid $primary-bg;
+  border-radius: 8px;
+  padding: 12px;
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  height: 44px;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@mixin primary-button {
+  color: $secondary-bg;
+  background-color: $primary-bg;
+
+  &:hover {
+    border-color: $primary-selected-bg;
+    background-color: $primary-selected-bg;
+  }
+
+  &:focus {
+    border-color: $primary-selected-bg;
+    outline: none;
+  }
+
+  &:disabled {
+    background-color: $disabled-bg;
+    border-color: $disabled-bg;
+  }
+}
+
+@mixin secondary-button {
+  background-color: $secondary-bg;
+  color: $primary-bg;
+
+  &:hover {
+    border-color: $primary-selected-bg;
+    color: $primary-selected-bg;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($primary-bg, 0.2);
+    outline: none;
+  }
+
+  &:disabled {
+    border-color: $disabled-bg;
+    color: $disabled-bg;
+  }
+}
+
+.primary__btn,
+.secondary_btn {
+  @include button-base;
+}
+
+.primary__btn {
+  @include primary-button;
+}
+
+.secondary_btn {
+  @include secondary-button;
+}
+
+.small {
+  width: 164px;
+}
+
+.large {
+  width: 343px;
+}
