@@ -1,0 +1,7 @@
+.date::-webkit-calendar-picker-indicator {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  stroke: var(--btn-disabled-background-color);
+  background-image: url("src/shared/icons/date.svg");
+}

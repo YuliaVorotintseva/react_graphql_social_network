@@ -1,0 +1,28 @@
+.label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+
+.wrap__input {
+  position: relative;
+}
+
+.input {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 16px 11px;
+  font-size: var(--font-size-base);
+  background-color: var(--light-cell-background-hover-color);
+  width: 100%;
+}
+
+.input:active {
+  border: 1px solid var(--light-btn-primary-background-color);
+}
+
+.input::placeholder {
+  color: var(--light-font-secondary-color);
+}
