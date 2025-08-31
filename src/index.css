@@ -1,23 +1,23 @@
 :root {
   --light-background-primary-color: #fcfcfc;
   --light-background-secondary-color: #f2f2f2;
-  --light-background-control-selected-color: #ffd1c3;
-  --light-background-control-primary-color: #ee683e;
+  --dark-background-primary-color: #303030;
+  --dark-background-secondary-color: #212121;
+  --light-btn-selected-background-color: #ffd1c3;
+  --light-btn-primary-background-color: #ee683e;
+  --dark-btn-selected-background-color: #fd825d;
+  --dark-btn-primary-background-color: #cd4e27;
+  --btn-disabled-background-color: #beb9b4;
   --light-font-primary-color: #212121;
   --light-font-secondary-color: #bdbdbd;
   --light-progressbar-primary-color: #f2f2f2;
   --light-progressbar-background-color: #fcfcfc;
   --light-cell-background-hover-color: #f6f6f6;
-  --dark-background-primary-color: #303030;
-  --dark-background-secondary-color: #212121;
-  --dark-background-control-selected-color: #fd825d;
-  --dark-background-control-primary-color: #cd4e27;
   --dark-theme-font-primary-color: #f6f6f6;
   --dark-theme-font-inactive-color: #686868;
-  --icon-border-secondary-color: #beb9b4;
   --font-color-negative: #f03e3e;
   --font-family-main: gilroy, arial, helvetica, sans-serif;
-  --font-family-logo: "Playfair Display", helvetica, sans-serif;
+  --font-family-logo: "playfair display", helvetica, sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-xl: 1.25rem;
@@ -83,36 +83,4 @@ body {
 
 a {
   text-decoration: none;
-}
-
-button {
-  cursor: pointer;
-}
-
-input[type="text"],
-input[type="email"],
-input[type="date"],
-input[type="tel"],
-input[type="password"] {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 16px 11px;
-  font-size: var(--font-size-base);
-  background-color: var(--light-cell-background-hover-color);
-}
-
-input[type="text"]:active,
-input[type="email"]:active,
-input[type="date"]:active,
-input[type="tel"]:active,
-input[type="password"]:active {
-  border: 1px solid var(--light-background-control-primary-color);
-}
-
-input[type="text"]::placeholder,
-input[type="email"]::placeholder,
-input[type="date"]::placeholder,
-input[type="tel"]::placeholder,
-input[type="password"]::placeholder {
-  color: var(--light-font-secondary-color);
 }

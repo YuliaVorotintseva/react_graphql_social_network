@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { LogInForm } from "../../../../features/user/ui/LogInForm/LogInForm";
 import { LogUpForm } from "../../../../features/user/ui/LogUpForm/LogUpForm";
-import { Logo } from "../../../../shared/ui/Logo/Logo";
+import { Logo } from "../../../../shared/ui/logo/Logo";
 
 import styles from "./AuthLayout.module.scss";
 

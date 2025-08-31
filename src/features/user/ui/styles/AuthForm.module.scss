@@ -8,7 +8,7 @@
 
 .logup__info {
   font-size: var(--font-size-xl);
-  color: var(--light-background-control-primary-color);
+  color: var(--light-btn-primary-background-color);
   font-weight: 700;
   margin-bottom: 16px;
 }
@@ -35,17 +35,6 @@
 .info {
   color: var(--light-font-secondary-color);
   font-family: var(--font-family-main);
-}
-
-.form__btn_submit {
-  border: none;
-  border-radius: 8px;
-  padding: 12px;
-  font-size: var(--font-size-sm);
-  color: var(--light-background-primary-color);
-  background-color: var(--light-background-control-primary-color);
-  font-weight: 500;
-  width: 100%;
 }
 
 .form__error_msg {

@@ -1,3 +1,5 @@
+import { Button } from "../../../../../shared/ui/buttons/primary/Button";
+
 import styles from "./CloseAttentionModal.module.scss";
 
 type CloseAttentionModalProps = {
@@ -16,12 +18,13 @@ export const CloseAttentionModal: React.FC<CloseAttentionModalProps> = ({
         <p>Внесенные изменения не будут сохранены</p>
       </div>
       <div className={styles.modal__btns}>
-        <button className={styles.modal__reset_btn} onClick={onReset}>
-          Не сохранять
-        </button>
-        <button className={styles.modal__save_btn} onClick={onSave}>
-          Сохранить
-        </button>
+        <Button
+          type="button"
+          content="Не сохранять"
+          isPrimary={false}
+          onClick={onReset}
+        />
+        <Button type="button" content="Сохранить" onClick={onSave} />
       </div>
     </div>
   </div>

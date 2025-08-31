@@ -1,22 +1,23 @@
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
 
-import type { SignInRequest } from "../../../../shared/types/api-types";
+import { EmailController } from "../../../../shared/components/controllers/EmailController/EmailController";
+import { PasswordController } from "../../../../shared/components/controllers/PasswordController/PasswordController";
+import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { useLogin } from "../../api/useLogin";
+import type { SignInRequest } from "../../../../shared/types/api-types";
 
 import styles from "../styles/AuthForm.module.scss";
 
-type LoginFormData = {
+export type LoginFormData = {
   email: string;
   password: string;
 };
 
 export const LogInForm = () => {
+  const navigate = useNavigate();
   const login = useLogin();
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<LoginFormData>({
+  const { control, handleSubmit } = useForm<LoginFormData>({
     defaultValues: {
       email: "",
       password: "",
@@ -26,6 +27,7 @@ export const LogInForm = () => {
   const onSubmit = async (input: SignInRequest) => {
     try {
       await login(input);
+      navigate("/posts", { replace: true });
     } catch (error) {
       console.log(error);
     }
@@ -37,58 +39,17 @@ export const LogInForm = () => {
         <p className={styles.info}>
           Введите Ваш Email и пароль, чтобы войти в аккаунт.
         </p>
-        <Controller
+        <EmailController
           name="email"
           control={control}
-          rules={{
-            required: "Email is required",
-            pattern: {
-              value: /^\S+@\S+$/i,
-              message: "Invalid email address",
-            },
-          }}
-          render={({ field }) => (
-            <label htmlFor="email" className={styles.form__label}>
-              Email
-              <input
-                {...field}
-                placeholder="Write your email here"
-                type="email"
-              />
-              {errors.email && (
-                <span className={styles.form__error_msg}>
-                  {errors.email.message}
-                </span>
-              )}
-            </label>
-          )}
+          placeholder="Write your email here"
         />
-        <Controller
+        <PasswordController
           name="password"
           control={control}
-          rules={{
-            required: "Password is required",
-            minLength: 4,
-          }}
-          render={({ field }) => (
-            <label htmlFor="password" className={styles.form__label}>
-              Пароль
-              <input
-                {...field}
-                placeholder="Write your password here"
-                type="password"
-              />
-              {errors.password && (
-                <span className={styles.form__error_msg}>
-                  {errors.password.message}
-                </span>
-              )}
-            </label>
-          )}
+          placeholder="Write your password here"
         />
-        <button type="submit" className={styles.form__btn_submit}>
-          Войти
-        </button>
+        <Button content="Войти" classBtnWidth="large" />
       </form>
     </div>
   );

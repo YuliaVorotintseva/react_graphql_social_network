@@ -1,11 +1,13 @@
 import type { FC } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
+import { TextController } from "../../../../shared/components/controllers/TextController/TextController";
 import type { RegistrationSecondStepFormData } from "../../../../shared/types/types";
+import { Button } from "../../../../shared/ui/buttons/primary/Button";
 
 import styles from "../styles/AuthForm.module.scss";
 
-type LogupSecondStepFormData = {
+export type LogupSecondStepFormData = {
   firstName: string;
   middleName: string;
   lastName: string;
@@ -18,11 +20,7 @@ export type LogUpSecondStepFormProps = {
 export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
   onSubmit,
 }) => {
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<LogupSecondStepFormData>({
+  const { control, handleSubmit } = useForm<LogupSecondStepFormData>({
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -33,67 +31,25 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
       <p className={styles.info}>Дополните свой профиль личной информацией.</p>
-      <Controller
+      <TextController
         name="firstName"
         control={control}
-        rules={{
-          required: "Firstname is required",
-        }}
-        render={({ field }) => (
-          <label htmlFor="firstname" className={styles.form__label}>
-            Имя
-            <input
-              {...field}
-              placeholder="Write your firstname here"
-              type="text"
-            />
-            {errors.firstName && (
-              <span className={styles.form__error_msg}>
-                {errors.firstName.message}
-              </span>
-            )}
-          </label>
-        )}
+        description="Имя"
+        placeholder="Write your firstname here"
       />
-      <Controller
+      <TextController
         name="lastName"
         control={control}
-        rules={{
-          required: "Lastname is required",
-        }}
-        render={({ field }) => (
-          <label htmlFor="lastname" className={styles.form__label}>
-            Фамилия
-            <input
-              {...field}
-              placeholder="Write your lastname here"
-              type="text"
-            />
-            {errors.lastName && (
-              <span className={styles.form__error_msg}>
-                {errors.lastName.message}
-              </span>
-            )}
-          </label>
-        )}
+        description="Фамилия"
+        placeholder="Write your lastname here"
       />
-      <Controller
+      <TextController
         name="middleName"
         control={control}
-        render={({ field }) => (
-          <label htmlFor="middlename" className={styles.form__label}>
-            Отчество
-            <input
-              {...field}
-              placeholder="Write your middlename here"
-              type="text"
-            />
-          </label>
-        )}
+        description="Отчество"
+        placeholder="Write your middlename here"
       />
-      <button type="submit" className={styles.form__btn_submit}>
-        Создать аккаунт
-      </button>
+      <Button content="Создать аккаунт" />
     </form>
   );
 };
