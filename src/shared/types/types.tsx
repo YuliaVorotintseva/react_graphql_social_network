@@ -1,14 +1,5 @@
 import type { UserModel } from "./api-types";
 
-/**export interface RegistrationData {
-  email: string;
-  password: string;
-  passwordConfirm: string;
-  firstName: string;
-  lastName: string;
-  middleName: string;
-}**/
-
 export interface RegistrationFirstStepData {
   email: string;
   password: string;
