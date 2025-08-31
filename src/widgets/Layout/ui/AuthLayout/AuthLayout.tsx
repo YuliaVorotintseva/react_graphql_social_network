@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { LogInForm } from "../../../../features/user/ui/LogInForm/LogInForm";
 import { LogUpForm } from "../../../../features/user/ui/LogUpForm/LogUpForm";
+import { Tabs } from "../../../../shared/ui/tabs/Tabs/Tabs";
 import { Logo } from "../../../../shared/ui/logo/Logo";
 
 import styles from "./AuthLayout.module.scss";
@@ -12,20 +13,12 @@ export const AuthLayout = () => {
   return (
     <div className={styles.auth}>
       <Logo />
-      <div className={styles.auth__btns}>
-        <button
-          className={styles.auth__btn_login}
-          onClick={() => setIsLogin(true)}
-        >
-          Авторизация
-        </button>
-        <button
-          className={styles.auth__btn_logup}
-          onClick={() => setIsLogin(false)}
-        >
-          Регистрация
-        </button>
-      </div>
+      <Tabs
+        firstContent="Авторизация"
+        secondContent="Регистрация"
+        firstOnClick={setIsLogin}
+        secondOnClick={setIsLogin}
+      />
       {isLogin ? <LogInForm /> : <LogUpForm />}
     </div>
   );

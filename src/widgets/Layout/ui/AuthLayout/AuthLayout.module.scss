@@ -11,36 +11,6 @@
   margin: 187px auto;
 }
 
-.auth__btns {
-  width: 100%;
-}
-
-.auth__btn_login,
-.auth__btn_logup {
-  background-color: inherit;
-  color: var(--light-btn-primary-background-color);
-  border: 1px solid var(--light-btn-primary-background-color);
-  font-size: var(--font-size-base);
-  font-weight: 500;
-  margin-top: 32px;
-  padding: 5px;
-  width: 50%;
-}
-
-.auth__btn_login {
-  border-radius: 6px 0 0 6px;
-}
-
-.auth__btn_logup {
-  border-radius: 0 6px 6px 0;
-}
-
-.auth__btn_login:active,
-.auth__btn_logup:active {
-  background-color: var(--light-btn-primary-background-color);
-  color: var(--light-background-primary-color);
-}
-
 @media screen and (width <=1080px) {
   .auth {
     width: 100%;

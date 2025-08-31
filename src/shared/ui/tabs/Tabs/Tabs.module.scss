@@ -1,0 +1,30 @@
+.tabs__btns {
+  width: 100%;
+}
+
+.tabs__btn_first,
+.tabs__btn_second {
+  background-color: inherit;
+  color: var(--light-btn-primary-background-color);
+  border: 1px solid var(--light-btn-primary-background-color);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  margin-top: 32px;
+  padding: 5px;
+  width: 50%;
+  cursor: pointer;
+}
+
+.tabs__btn_first {
+  border-radius: 6px 0 0 6px;
+}
+
+.tabs__btn_second {
+  border-radius: 0 6px 6px 0;
+}
+
+.tabs__btn_first:active,
+.tabs__btn_second:active {
+  background-color: var(--light-btn-primary-background-color);
+  color: var(--light-background-primary-color);
+}
