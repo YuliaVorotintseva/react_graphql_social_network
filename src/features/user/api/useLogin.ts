@@ -15,13 +15,15 @@ export const useLogin = () => {
     });
 
     if (!data || !data.userSignIn) {
-      return;
+      throw new Error("Login failed: no data received");
     }
     const { user, token } = data.userSignIn;
 
-    if (token != null) {
-      setUser(user as UserModel);
-      setToken(token);
+    if (!token) {
+      throw new Error("Login failed: no token received");
     }
+
+    setUser(user as UserModel);
+    setToken(token);
   };
 };

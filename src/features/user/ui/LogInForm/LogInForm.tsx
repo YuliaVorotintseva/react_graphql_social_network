@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
@@ -15,6 +16,8 @@ export type LoginFormData = {
 };
 
 export const LogInForm = () => {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
   const navigate = useNavigate();
   const login = useLogin();
   const { control, handleSubmit } = useForm<LoginFormData>({
@@ -24,12 +27,21 @@ export const LogInForm = () => {
     },
   });
 
+  useEffect(() => {
+    if (isLoggedIn) {
+      navigate("/posts", { replace: true });
+    }
+  }, [isLoggedIn, navigate]);
+
   const onSubmit = async (input: SignInRequest) => {
     try {
+      setLoginError(null);
       await login(input);
-      navigate("/posts", { replace: true });
+      setIsLoggedIn(true);
     } catch (error) {
       console.log(error);
+      setLoginError(error instanceof Error ? error.message : "Login failed");
+      setIsLoggedIn(false);
     }
   };
 
@@ -49,6 +61,9 @@ export const LogInForm = () => {
           control={control}
           placeholder="Write your password here"
         />
+        {loginError && (
+          <span className={styles.form__error_msg}>{loginError}</span>
+        )}
         <Button content="Войти" classBtnWidth="large" />
       </form>
     </div>

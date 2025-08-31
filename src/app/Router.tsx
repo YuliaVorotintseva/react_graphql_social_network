@@ -22,13 +22,22 @@ export const Router = () => {
           path={ROUTES.HOME}
           element={user ? <MainLayout /> : <AuthLayout />}
         >
-          <Route path={ROUTES.LOGIN} element={<LogInForm />} />
-          <Route path={ROUTES.LOGUP} element={<LogUpForm />} />
-          <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
-          <Route path={ROUTES.POSTS} element={<PostsPage />} />
-          <Route path={ROUTES.POSTS_CREATE} element={<PostCreator />} />
-          <Route path={ROUTES.FAVORITES} element={<FavoritesPostsList />} />
-          <Route path={ROUTES.MY_POSTS} element={<MyPostsList />} />
+          {!user && (
+            <>
+              <Route path={ROUTES.LOGIN} element={<LogInForm />} />
+              <Route path={ROUTES.LOGUP} element={<LogUpForm />} />
+            </>
+          )}
+          {user && (
+            <>
+              <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+              <Route path={ROUTES.POSTS} element={<PostsPage />} />
+              <Route path={ROUTES.POSTS_CREATE} element={<PostCreator />} />
+              <Route path={ROUTES.FAVORITES} element={<FavoritesPostsList />} />
+              <Route path={ROUTES.MY_POSTS} element={<MyPostsList />} />
+            </>
+          )}
+          <Route path="*" element={user ? <PostsPage /> : <LogInForm />} />
         </Route>
       </Routes>
     </BrowserRouter>

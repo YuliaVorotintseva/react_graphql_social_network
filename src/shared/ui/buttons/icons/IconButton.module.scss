@@ -11,7 +11,7 @@ $focus-color: var(--light-btn-primary-background-color);
   border: none;
   stroke: $primary-color;
   background-color: transparent;
-  transition: all 0.2s ease-in-out;
+  transition: stroke 0.2s ease-in-out;
   transform: translateX(-50%) translateY(50%);
   cursor: pointer;
 }
