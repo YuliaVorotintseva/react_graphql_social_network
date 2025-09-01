@@ -13,11 +13,20 @@ export const PhoneNumberController = <T extends ControlType>({
     name={name}
     control={control}
     rules={{
-      required: "Phone number is required",
+      required: "Номер телефона обязателен",
+      validate: (value) => {
+        if (!value) return true;
+
+        if (!/^\+(?:[0-9]●?){6,14}[0-9]$/.test(value)) {
+          return "Номер телефона введен неверно";
+        }
+      },
     }}
-    render={({ field }) => (
+    render={({ field, fieldState: { error, isTouched } }) => (
       <Input
         type="tel"
+        error={error}
+        isTouched={isTouched}
         field={field}
         description={description}
         placeholder={placeholder}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { LogUpFirstStepForm } from "./LogUpFirstStepForm";
 import { LogUpSecondStepForm } from "./LogUpSecondStepForm";
@@ -10,12 +10,22 @@ import type {
 import { useLogup } from "../../api/useLogup";
 
 import styles from "../styles/AuthForm.module.scss";
+import { useNavigate } from "react-router-dom";
 
 export const LogUpForm = () => {
+  const navigate = useNavigate();
+  const [isLoggedUp, setIsLoggedUp] = useState(false);
+  const [logupError, setLogupError] = useState<string | null>(null);
   const [firstStepData, setFirstStepData] =
     useState<RegistrationFirstStepData | null>(null);
   const [currentStep, setCurrentStep] = useState<1 | 2>(1);
   const logup = useLogup();
+
+  useEffect(() => {
+    if (isLoggedUp) {
+      navigate("/posts", { replace: true });
+    }
+  }, [isLoggedUp, navigate]);
 
   const onContinue = (data: RegistrationFirstStepData) => {
     setFirstStepData(data);
@@ -36,9 +46,13 @@ export const LogUpForm = () => {
         lastName: secondStepData.lastName,
         middleName: secondStepData.middleName,
       };
+      setLogupError(null);
       await logup(userData);
+      setIsLoggedUp(true);
     } catch (error) {
       console.log(error);
+      setLogupError("Не удалось произвести регистрацию");
+      setIsLoggedUp(false);
     }
   };
 
@@ -49,6 +63,9 @@ export const LogUpForm = () => {
         <LogUpFirstStepForm onContinue={onContinue} />
       ) : (
         <LogUpSecondStepForm onSubmit={onSubmit} />
+      )}
+      {logupError && (
+        <span className={styles.form__error_msg}>{logupError}</span>
       )}
     </div>
   );

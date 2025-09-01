@@ -27,6 +27,7 @@ export const LogUpFirstStepForm: FC<LogUpFirstStepFormProps> = ({
       password: "",
       passwordConfirm: "",
     },
+    mode: "onChange",
   });
 
   const onSubmit = (data: RegistrationFirstStepData) => {

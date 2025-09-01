@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FieldPath } from "react-hook-form";
 
 import type { InputData, InputType } from "../InputType";
@@ -7,11 +7,17 @@ import { ShowPasswordButton } from "../../buttons/icons/show/ShowPasswordButton"
 import styles from "../Input.module.scss";
 
 export const PasswordInput = <T extends InputData, K extends FieldPath<T>>({
+  field,
+  error,
   description,
   placeholder,
-  field,
 }: InputType<T, K>) => {
   const [showPassword, setShowPassword] = useState(false);
+  const [isValid, setIsValid] = useState(true);
+
+  useEffect(() => {
+    setIsValid(!!error?.message);
+  }, [error]);
 
   return (
     <label className={styles.label}>
@@ -22,13 +28,14 @@ export const PasswordInput = <T extends InputData, K extends FieldPath<T>>({
           type={showPassword ? "text" : "password"}
           className={styles.input}
           placeholder={placeholder}
-          required
         />
         <ShowPasswordButton
+          isError={!!error}
           showPassword={showPassword}
           onClick={() => setShowPassword(!showPassword)}
         />
       </div>
+      <span className={styles.error__msg}>{isValid && error?.message}</span>
     </label>
   );
 };

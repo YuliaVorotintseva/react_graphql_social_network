@@ -1,7 +1,7 @@
 import { Controller } from "react-hook-form";
 
 import type { ControllerType, ControlType } from "../ControllerType";
-import PasswordInput from "../../../ui/inputs/password/PasswordInput";
+import { PasswordInput } from "../../../ui/inputs/password/PasswordInput";
 
 export const PasswordController = <T extends ControlType>({
   name,
@@ -13,11 +13,33 @@ export const PasswordController = <T extends ControlType>({
     name={name}
     control={control}
     rules={{
-      required: "Password is required",
-      minLength: 4,
+      required: "Пароль обязателен",
+      validate: (value) => {
+        if (!value || value.trim() === "") {
+          return true;
+        }
+
+        if (value.length < 6) {
+          return "Пароль должен содержать минимум 6 символов";
+        }
+
+        if (!/[A-Z]/.test(value)) {
+          return "Пароль должен содержать заглавную букву";
+        }
+
+        if (!/[0-9]/.test(value)) {
+          return "Пароль должен содержать цифру";
+        }
+
+        if (!/[~!?@#$%^&*\-(){}><|"'.,:;]/.test(value)) {
+          return "Пароль должен содержать минимум один из следующих символов: ~!?@#$%^&*_-+()[]{}></|\"'.,:;";
+        }
+      },
     }}
-    render={({ field }) => (
+    render={({ field, fieldState: { error, isTouched } }) => (
       <PasswordInput
+        error={error}
+        isTouched={isTouched}
         description={description}
         placeholder={placeholder}
         field={field}

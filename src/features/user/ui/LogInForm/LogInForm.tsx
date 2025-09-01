@@ -25,6 +25,7 @@ export const LogInForm = () => {
       email: "",
       password: "",
     },
+    mode: "onChange",
   });
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export const LogInForm = () => {
       setIsLoggedIn(true);
     } catch (error) {
       console.log(error);
-      setLoginError(error instanceof Error ? error.message : "Login failed");
+      setLoginError("Неправильный логин или пароль");
       setIsLoggedIn(false);
     }
   };

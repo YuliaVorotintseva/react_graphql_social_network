@@ -26,6 +26,7 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
       lastName: "",
       middleName: "",
     },
+    mode: "onChange",
   });
 
   return (

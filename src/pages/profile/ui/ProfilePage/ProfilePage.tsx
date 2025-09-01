@@ -29,6 +29,7 @@ export type ProfileEditorFormData = {
 };
 
 export const ProfilePage = () => {
+  const [updateError, setUpdateError] = useState<string | null>(null);
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
   const { user } = useAuth();
   const update = useUpdate();
@@ -53,7 +54,10 @@ export const ProfilePage = () => {
     country: user?.country || "",
   };
 
-  const methods = useForm<ProfileEditorFormData>({ defaultValues });
+  const methods = useForm<ProfileEditorFormData>({
+    defaultValues,
+    mode: "onChange",
+  });
   const {
     control,
     handleSubmit,
@@ -73,9 +77,11 @@ export const ProfilePage = () => {
 
   const onSubmit = async (input: ProfileEditorFormData) => {
     try {
+      setUpdateError(null);
       await update(input as EditProfileRequest);
     } catch (error) {
       console.log(error);
+      setUpdateError("Не удалось обновить данные");
     }
   };
 
@@ -150,7 +156,7 @@ export const ProfilePage = () => {
           <PhoneNumberController
             name="phone"
             control={control}
-            placeholder="Write your phone number here"
+            placeholder="+71234567890"
           />
           <TextController
             name="country"
@@ -158,6 +164,9 @@ export const ProfilePage = () => {
             description="Страна"
             placeholder="Write your country here"
           />
+          {updateError && (
+            <span className={styles.form__error_msg}>{updateError}</span>
+          )}
           <div className={styles.edit__profile_btns}>
             <Button
               type="button"

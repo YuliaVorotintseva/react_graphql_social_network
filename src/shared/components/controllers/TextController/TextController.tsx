@@ -15,8 +15,10 @@ export const TextController = <T extends ControlType>({
     rules={{
       required: "Firstname is required",
     }}
-    render={({ field }) => (
+    render={({ field, fieldState: { error, isTouched } }) => (
       <Input
+        error={error}
+        isTouched={isTouched}
         description={description}
         placeholder={placeholder}
         field={field}

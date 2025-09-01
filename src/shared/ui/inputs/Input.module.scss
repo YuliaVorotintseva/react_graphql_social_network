@@ -10,6 +10,16 @@
   position: relative;
 }
 
+.input__img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  border: none;
+  transform: translateX(-50%) translateY(70%);
+}
+
 .input {
   border-radius: 8px;
   border: 1px solid transparent;
@@ -25,4 +35,13 @@
 
 .input::placeholder {
   color: var(--light-font-secondary-color);
+}
+
+.input:invalid {
+  border-color: var(--incorrect-data-color);
+}
+
+.error__msg {
+  color: var(--incorrect-data-color);
+  font-size: var(--font-size-sm);
 }

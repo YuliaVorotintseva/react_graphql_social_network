@@ -12,9 +12,11 @@ export const DateController = <T extends ControlType>({
   <Controller
     name={name}
     control={control}
-    render={({ field }) => (
+    render={({ field, fieldState: { error, isTouched } }) => (
       <DateInput
         field={field}
+        error={error}
+        isTouched={isTouched}
         placeholder={placeholder}
         description={description}
       />
