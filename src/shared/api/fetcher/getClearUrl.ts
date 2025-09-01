@@ -35,7 +35,7 @@ export const getClearUrl = async (
   const randomStr = Math.random().toString(36).substring(2, 15);
   const resultName = `${category}/${timestamp}_${randomStr}.${fileName}`;
 
-  const { signedUrl, fileUrl } = await getSignedUrl(resultName, file.type);
+  const { signedUrl, fileUrl } = await getSignedUrl(resultName, category);
   await uploadFileToS3(signedUrl, file);
 
   return fileUrl.split("?")[0];
