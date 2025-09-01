@@ -1,1 +1,1 @@
-export const URI = "https://internship-social-media.purrweb.net/graphql";
+export const REQUEST_URL = "https://internship-social-media.purrweb.net/";

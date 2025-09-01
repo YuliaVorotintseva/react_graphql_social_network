@@ -1,9 +1,9 @@
 import { type CodegenConfig } from "@graphql-codegen/cli";
 
-import { URI } from "./src/shared/config/env";
+import { REQUEST_URL } from "./src/shared/config/env";
 
 const config: CodegenConfig = {
-  schema: URI,
+  schema: `${REQUEST_URL}graphql`,
   documents: ["src/**/*.gql"],
   generates: {
     "src/": {
