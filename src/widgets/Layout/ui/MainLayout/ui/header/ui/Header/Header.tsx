@@ -1,4 +1,5 @@
 import { Logo } from "../../../../../../../../shared/ui/logo/Logo";
+import { ProfileInfo } from "../../../profile/ProfileInfo";
 
 import styles from "./Header.module.scss";
 
@@ -18,6 +19,7 @@ export const Header = () => {
         </a>
       </div>
       <div className={styles.header__profile}></div>
+      <ProfileInfo />
     </header>
   );
 };
