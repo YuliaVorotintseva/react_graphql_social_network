@@ -5,12 +5,12 @@ import {
   InMemoryCache,
 } from "@apollo/client";
 
-import { URI } from "../../../config/env";
+import { REQUEST_URL } from "../../../config/env";
 import { authLink } from "../links/authLink";
 import { errorLink } from "../links/errorLink";
 
 const httpLink = createHttpLink({
-  uri: URI,
+  uri: REQUEST_URL,
 });
 
 const cache = new InMemoryCache();
