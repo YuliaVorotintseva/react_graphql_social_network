@@ -6,11 +6,13 @@ export const deleteFile = async (
   fileUrl: string,
 ) => {
   try {
-    await fetch(`${REQUEST_URL}/api/v1/aws/delete-s3-file`, {
-      method: "DELETE",
-      headers: getHeaders(),
-      body: JSON.stringify({ fileCategory, fileKey: fileUrl }),
-    });
+    await fetch(
+      `${REQUEST_URL}/v1/aws/delete-s3-file?fileCategory=${fileCategory}&fileKey=${fileUrl}`,
+      {
+        method: "DELETE",
+        headers: getHeaders(),
+      },
+    );
   } catch (error) {
     console.error("Error deleting file:", error);
   }
