@@ -10,7 +10,7 @@ import { authLink } from "../links/authLink";
 import { errorLink } from "../links/errorLink";
 
 const httpLink = createHttpLink({
-  uri: REQUEST_URL,
+  uri: `${REQUEST_URL}graphql`,
 });
 
 const cache = new InMemoryCache();
