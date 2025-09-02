@@ -4,16 +4,12 @@ $focus-color: var(--light-btn-primary-background-color);
 $incorrect-color: var(--incorrect-data-color);
 
 .icon__btn {
-  position: absolute;
-  top: 0;
-  right: 0;
   width: 24px;
   height: 24px;
   border: none;
   stroke: $primary-color;
   background-color: transparent;
   transition: stroke 0.2s ease-in-out;
-  transform: translateX(-50%) translateY(70%);
   cursor: pointer;
 }
 
