@@ -1,0 +1,24 @@
+.wrap__options {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  width: 14.5vw;
+  top: 6px;
+  left: 110px;
+  background-color: var(--light-background-primary-color);
+  border-radius: 8px;
+  box-shadow: 0 0 0 3px rgb(var(--dark-theme-font-inactive-color), 1);
+}
+
+.options__btn {
+  border: none;
+  background-color: inherit;
+  padding: 12px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
