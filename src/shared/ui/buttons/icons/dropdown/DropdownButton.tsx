@@ -4,14 +4,12 @@ import type { IconButtonType } from "../IconButtonType";
 
 import styles from "../IconButton.module.scss";
 
-export const DropdownButton: FC<IconButtonType> = ({
-  onClickWithBoolValue = () => {},
-}) => {
+export const DropdownButton: FC<IconButtonType> = ({ onClick = () => {} }) => {
   const [isShowDetails, setIsShowDetails] = useState(false);
 
   const handleOnClick = () => {
     setIsShowDetails(!isShowDetails);
-    onClickWithBoolValue(isShowDetails);
+    onClick();
   };
 
   return (
