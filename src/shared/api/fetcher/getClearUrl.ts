@@ -30,12 +30,12 @@ export const getClearUrl = async (
   file: File,
   category: "AVATARS" | "POSTS",
 ) => {
-  const fileName = file.name.split(".").pop();
+  const fileExtantion = file.name.split(".").pop();
   const timestamp = Date.now();
   const randomStr = Math.random().toString(36).substring(2, 15);
-  const resultName = `${category}/${timestamp}_${randomStr}.${fileName}`;
+  const fileName = `${category}/${timestamp}_${randomStr}.${fileExtantion}`;
 
-  const { signedUrl, fileUrl } = await getSignedUrl(resultName, category);
+  const { signedUrl, fileUrl } = await getSignedUrl(fileName, category);
   await uploadFileToS3(signedUrl, file);
 
   return fileUrl.split("?")[0];
