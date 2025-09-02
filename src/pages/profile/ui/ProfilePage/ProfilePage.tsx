@@ -10,6 +10,7 @@ import { EditButton } from "../../../../shared/ui/buttons/edit/EditButton";
 import { RadioButton } from "../../../../shared/ui/buttons/radio/RadioButton";
 import type { EditProfileRequest } from "../../../../shared/types/api-types";
 import { CloseAttentionModal } from "./CloseAttentionModal/CloseAttentionModal";
+import { AvatarOptions } from "./AvatarOptions/AvatarOptions";
 import { GenderType } from "../../../../shared/types/api-types";
 import { useUpdate } from "../../../../features/user/api/useUpdate";
 import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
@@ -31,11 +32,13 @@ export type ProfileEditorFormData = {
 export const ProfilePage = () => {
   const [updateError, setUpdateError] = useState<string | null>(null);
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
+  const [isShowOptions, setIsShowOptions] = useState(false);
   const { user } = useAuth();
   const update = useUpdate();
+  const defaultAvatarUrl = "http://localhost:5173/src/shared/icons/person.svg";
 
   const defaultValues: ProfileEditorFormData = {
-    avatarUrl: user?.avatarUrl || "public/person.svg",
+    avatarUrl: user?.avatarUrl || defaultAvatarUrl,
     firstName: user?.firstName || "",
     lastName: user?.lastName || "",
     middleName: user?.middleName || "",
@@ -75,6 +78,8 @@ export const ProfilePage = () => {
     setIsOpenAttentionModal(false);
   };
 
+  const handleOnClick = () => setIsShowOptions(!isShowOptions);
+
   const onSubmit = async (input: ProfileEditorFormData) => {
     try {
       setUpdateError(null);
@@ -94,7 +99,10 @@ export const ProfilePage = () => {
           alt="avatar"
           className={styles.avatar__img}
         />
-        <EditButton />
+        <div className={styles.wrap__edit_btn}>
+          <EditButton onClick={handleOnClick} />
+          {isShowOptions && <AvatarOptions />}
+        </div>
       </div>
       <FormProvider {...methods}>
         <form
