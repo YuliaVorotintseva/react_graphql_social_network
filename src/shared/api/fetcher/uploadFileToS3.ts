@@ -29,13 +29,6 @@ export const uploadFileToS3 = async (category: string, file: File) => {
       return "";
     }
 
-    await fetch(signedUrl, {
-      method: "POST",
-      mode: "no-cors",
-      headers: getHeaders(),
-      body: file,
-    });
-
     return signedUrl.split("?")[0];
   } catch (error) {
     console.error("Error uploading file to S3:", error);

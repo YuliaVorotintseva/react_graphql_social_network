@@ -1,17 +1,18 @@
-import { useRef, type ChangeEvent } from "react";
+import { useRef, type ChangeEvent, type FC } from "react";
 
 import { useAuth } from "../../../../../app/contexts/AuthContext/useAuth";
-import { useUpdate } from "../../../../../features/user/api/useUpdate";
 import { deleteFile } from "../../../../../shared/api/fetcher/deleteFile";
 import { useFileUpload } from "../../../../../shared/api/fetcher/useFileUpload";
-import { type EditProfileRequest } from "../../../../../shared/types/api-types";
 
 import styles from "./AvatarOptions.module.scss";
 
-export const AvatarOptions = () => {
+type AvatarOptionsProps = {
+  setAvatarUrl: (url: string | undefined) => void;
+};
+
+export const AvatarOptions: FC<AvatarOptionsProps> = ({ setAvatarUrl }) => {
   const { user } = useAuth();
   const { uploadFile } = useFileUpload();
-  const update = useUpdate();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleDeleteAvatar = async () => {
@@ -28,11 +29,8 @@ export const AvatarOptions = () => {
     }
 
     const response = await uploadFile(avatarFile, "AVATARS");
-    const updatedUser = { ...user, avatarUrl: response };
-    await update(updatedUser as EditProfileRequest);
+    setAvatarUrl(response);
   };
-
-  const handleOpenDialog = () => fileInputRef.current?.click();
 
   const handleSelectFile = (event: ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
@@ -41,6 +39,8 @@ export const AvatarOptions = () => {
     }
     event.target.value = "";
   };
+
+  const handleOpenDialog = () => fileInputRef.current?.click();
 
   return (
     <div className={styles.wrap__options}>

@@ -30,10 +30,13 @@ export type ProfileEditorFormData = {
 };
 
 export const ProfilePage = () => {
+  const { user } = useAuth();
+  const [isShowOptions, setIsShowOptions] = useState(false);
   const [updateError, setUpdateError] = useState<string | null>(null);
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
-  const [isShowOptions, setIsShowOptions] = useState(false);
-  const { user } = useAuth();
+  const [updatedAvatarUrl, setUpdatedAvatarUrl] = useState<
+    string | null | undefined
+  >(user?.avatarUrl);
   const update = useUpdate();
   const defaultAvatarUrl = "http://localhost:5173/src/shared/icons/person.svg";
 
@@ -52,7 +55,7 @@ export const ProfilePage = () => {
             ) as keyof typeof GenderType
           ]
         : GenderType.Female,
-    email: user?.email || "",
+    email: user?.email,
     birthDate: user?.birthDate || "",
     country: user?.country || "",
   };
@@ -82,8 +85,13 @@ export const ProfilePage = () => {
 
   const onSubmit = async (input: ProfileEditorFormData) => {
     try {
+      const updatedUser: EditProfileRequest = {
+        ...input,
+        email: input.email ? input.email : "",
+        avatarUrl: updatedAvatarUrl,
+      };
       setUpdateError(null);
-      await update(input as EditProfileRequest);
+      await update(updatedUser);
     } catch (error) {
       console.log(error);
       setUpdateError("Не удалось обновить данные");
@@ -101,7 +109,9 @@ export const ProfilePage = () => {
         />
         <div className={styles.wrap__edit_btn}>
           <EditButton onClick={handleOnClick} />
-          {isShowOptions && <AvatarOptions />}
+          {isShowOptions && (
+            <AvatarOptions setAvatarUrl={setUpdatedAvatarUrl} />
+          )}
         </div>
       </div>
       <FormProvider {...methods}>
