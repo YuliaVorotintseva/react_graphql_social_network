@@ -32,10 +32,10 @@ export const AvatarOptions: FC<AvatarOptionsProps> = ({ setAvatarUrl }) => {
     setAvatarUrl(response);
   };
 
-  const handleSelectFile = (event: ChangeEvent<HTMLInputElement>) => {
+  const handleSelectFile = async (event: ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files && files.length > 0) {
-      handleUploadAvatar(files[0]);
+      await handleUploadAvatar(files[0]);
     }
     event.target.value = "";
   };
