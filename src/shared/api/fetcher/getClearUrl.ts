@@ -1,7 +1,10 @@
 import { REQUEST_URL } from "../../config/env";
 import { getHeaders } from "./getHeaders";
 
-const getSignedUrl = async (fileName: string, fileCategory: string) => {
+const getSignedUrl = async (
+  fileName: string,
+  fileCategory: "AVATARS" | "POSTS",
+) => {
   try {
     const response = await fetch(
       `${REQUEST_URL}v1/aws/signed-url?fileName=${fileName}&fileCategory=${fileCategory}`,
@@ -16,7 +19,22 @@ const getSignedUrl = async (fileName: string, fileCategory: string) => {
   }
 };
 
-export const uploadFileToS3 = async (category: string, file: File) => {
+const uploadFileToS3 = async (signedUrl: string, file: File) => {
+  try {
+    await fetch(signedUrl, {
+      method: "PUT",
+      headers: getHeaders(),
+      body: file,
+    });
+  } catch (error) {
+    console.error("Error uploading file to S3:", error);
+  }
+};
+
+export const getClearUrl = async (
+  category: "AVATARS" | "POSTS",
+  file: File,
+) => {
   const fileExtantion = file.name.split(".").pop();
   const timestamp = Date.now();
   const randomStr = Math.random().toString(36).substring(2, 15);
@@ -29,6 +47,7 @@ export const uploadFileToS3 = async (category: string, file: File) => {
       return "";
     }
 
+    await uploadFileToS3(signedUrl, file);
     return signedUrl.split("?")[0];
   } catch (error) {
     console.error("Error uploading file to S3:", error);

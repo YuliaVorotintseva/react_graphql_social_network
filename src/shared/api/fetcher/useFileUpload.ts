@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { uploadFileToS3 } from "./uploadFileToS3";
+import { getClearUrl } from "./getClearUrl";
 
 export const useFileUpload = () => {
   const [isUploading, setIsUploading] = useState(false);
@@ -21,7 +21,7 @@ export const useFileUpload = () => {
         });
       }, 200);
 
-      const clearUrl = await uploadFileToS3(type, file);
+      const clearUrl = await getClearUrl(type, file);
       clearInterval(progressInterval);
       setProgress(100);
 
