@@ -5,6 +5,7 @@ import type { InputData, InputType } from "../InputType";
 import { getIcon } from "../util/getIcon";
 
 import styles from "../Input.module.scss";
+import { useGetClassName } from "../../../hooks/useGetClassName";
 
 export const Input = <T extends InputData, K extends FieldPath<T>>({
   type = "text",
@@ -15,6 +16,7 @@ export const Input = <T extends InputData, K extends FieldPath<T>>({
   field,
 }: InputType<T, K>) => {
   const [isValid, setIsValid] = useState(true);
+  const getClassName = useGetClassName(styles);
 
   useEffect(() => {
     setIsValid(!!error?.message);
@@ -27,7 +29,7 @@ export const Input = <T extends InputData, K extends FieldPath<T>>({
         <input
           {...field}
           type={type}
-          className={styles.input}
+          className={getClassName("input")}
           placeholder={placeholder}
         />
         <div className={styles.input__img}>{isTouched && getIcon(isValid)}</div>

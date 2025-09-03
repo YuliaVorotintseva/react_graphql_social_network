@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 import { EmailController } from "../../../../shared/components/controllers/EmailController/EmailController";
 import { PasswordController } from "../../../../shared/components/controllers/PasswordController/PasswordController";
+import { useGetClassName } from "../../../../shared/hooks/useGetClassName";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { useLogin } from "../../api/useLogin";
 import type { SignInRequest } from "../../../../shared/types/api-types";
@@ -28,6 +29,8 @@ export const LogInForm = () => {
     mode: "onChange",
   });
 
+  const getClassName = useGetClassName(styles);
+
   useEffect(() => {
     if (isLoggedIn) {
       navigate("/posts", { replace: true });
@@ -47,24 +50,26 @@ export const LogInForm = () => {
   };
 
   return (
-    <div className={styles.login}>
-      <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-        <p className={styles.info}>
-          Введите Ваш Email и пароль, чтобы войти в аккаунт.
-        </p>
-        <EmailController
-          name="email"
-          control={control}
-          placeholder="Write your email here"
-        />
-        <PasswordController
-          name="password"
-          control={control}
-          placeholder="Write your password here"
-        />
-        {loginError && (
-          <span className={styles.form__error_msg}>{loginError}</span>
-        )}
+    <div className={getClassName("login")}>
+      <form onSubmit={handleSubmit(onSubmit)} className={getClassName("form")}>
+        <div className={getClassName("form__wrap")}>
+          <p className={getClassName("info")}>
+            Введите Ваш Email и пароль, чтобы войти в аккаунт.
+          </p>
+          <EmailController
+            name="email"
+            control={control}
+            placeholder="Write your email here"
+          />
+          <PasswordController
+            name="password"
+            control={control}
+            placeholder="Write your password here"
+          />
+          {loginError && (
+            <span className={styles.form__error_msg}>{loginError}</span>
+          )}
+        </div>
         <Button content="Войти" classBtnWidth="large" />
       </form>
     </div>

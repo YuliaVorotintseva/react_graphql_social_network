@@ -15,7 +15,8 @@
   --light-cell-background-hover-color: #f6f6f6;
   --dark-theme-font-primary-color: #f6f6f6;
   --dark-theme-font-inactive-color: #686868;
-  --incorrect-data-color: #f03e3e;
+  --light-incorrect-data-color: #f03e3e;
+  --dark-incorrect-data-color: #fa5252;
   --font-family-main: gilroy, arial, helvetica, sans-serif;
   --font-family-logo: "playfair display", helvetica, sans-serif;
   --font-size-sm: 0.875rem;
@@ -79,6 +80,7 @@
 
 body {
   background-color: var(--light-background-secondary-color);
+  min-height: 100vh;
 }
 
 a {

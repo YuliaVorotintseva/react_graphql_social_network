@@ -1,5 +1,7 @@
 import type { FC } from "react";
 
+import { useGetClassName } from "../../../hooks/useGetClassName";
+
 import styles from "./Tabs.module.scss";
 
 export type TabsProps = {
@@ -14,19 +16,23 @@ export const Tabs: FC<TabsProps> = ({
   secondContent,
   firstOnClick,
   secondOnClick,
-}) => (
-  <div className={styles.tabs__btns}>
-    <button
-      className={styles.tabs__btn_first}
-      onClick={() => firstOnClick(true)}
-    >
-      {firstContent}
-    </button>
-    <button
-      className={styles.tabs__btn_second}
-      onClick={() => secondOnClick(false)}
-    >
-      {secondContent}
-    </button>
-  </div>
-);
+}) => {
+  const getClassName = useGetClassName(styles);
+
+  return (
+    <div className={getClassName("tabs__btns")}>
+      <button
+        className={getClassName("tabs__btn_first")}
+        onClick={() => firstOnClick(true)}
+      >
+        {firstContent}
+      </button>
+      <button
+        className={getClassName("tabs__btn_second")}
+        onClick={() => secondOnClick(false)}
+      >
+        {secondContent}
+      </button>
+    </div>
+  );
+};

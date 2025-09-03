@@ -36,26 +36,28 @@ export const LogUpFirstStepForm: FC<LogUpFirstStepFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-      <p className={styles.info}>
-        Чтобы создать аккаунт введите Ваш Email и придумайте пароль.
-      </p>
-      <EmailController
-        name="email"
-        control={control}
-        placeholder="Write your email here"
-      />
-      <PasswordController
-        name="password"
-        control={control}
-        placeholder="Write your password here"
-      />
-      <PasswordController
-        name="passwordConfirm"
-        control={control}
-        description="Введите пароль еще раз"
-        placeholder="Write your password again"
-      />
-      <Button content="Далее" />
+      <div className={styles.form__wrap}>
+        <p className={styles.info}>
+          Чтобы создать аккаунт введите Ваш Email и придумайте пароль.
+        </p>
+        <EmailController
+          name="email"
+          control={control}
+          placeholder="Write your email here"
+        />
+        <PasswordController
+          name="password"
+          control={control}
+          placeholder="Write your password here"
+        />
+        <PasswordController
+          name="passwordConfirm"
+          control={control}
+          description="Введите пароль еще раз"
+          placeholder="Write your password again"
+        />
+      </div>
+      <Button content="Далее" classBtnWidth="large" />
     </form>
   );
 };

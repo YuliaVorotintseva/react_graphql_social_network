@@ -1,5 +1,7 @@
 import type { FC } from "react";
 
+import { useGetClassName } from "../../../hooks/useGetClassName";
+
 import styles from "./Button.module.scss";
 
 export type ButtonProps = {
@@ -18,13 +20,17 @@ export const Button: FC<ButtonProps> = ({
   classBtnWidth = "small",
   disabled = false,
   onClick = () => {},
-}) => (
-  <button
-    type={type}
-    className={`${isPrimary ? styles.primary__btn : styles.secondary_btn} ${styles[classBtnWidth]}`}
-    disabled={disabled}
-    onClick={onClick}
-  >
-    {content}
-  </button>
-);
+}) => {
+  const getClassName = useGetClassName(styles);
+
+  return (
+    <button
+      type={type}
+      className={`${isPrimary ? getClassName("primary__btn") : getClassName("secondary_btn")} ${styles[classBtnWidth]}`}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      {content}
+    </button>
+  );
+};

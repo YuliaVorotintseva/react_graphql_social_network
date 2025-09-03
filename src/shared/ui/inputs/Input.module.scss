@@ -22,10 +22,10 @@
 
 .input {
   border-radius: 8px;
-  border: 1px solid transparent;
+  border-width: 1px;
+  border-style: solid;
   padding: 16px 11px;
   font-size: var(--font-size-base);
-  background-color: var(--light-cell-background-hover-color);
   width: 100%;
 }
 
@@ -38,10 +38,20 @@
 }
 
 .input:invalid {
-  border-color: var(--incorrect-data-color);
+  border-color: var(--light-incorrect-data-color);
 }
 
 .error__msg {
-  color: var(--incorrect-data-color);
+  color: var(--light-incorrect-data-color);
   font-size: var(--font-size-sm);
+}
+
+.light__mode {
+  background-color: var(--light-cell-background-hover-color);
+  border-color: transparent;
+}
+
+.dark__mode {
+  background-color: transparent;
+  border-color: var(--dark-theme-font-inactive-color);
 }

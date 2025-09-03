@@ -31,26 +31,30 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-      <p className={styles.info}>Дополните свой профиль личной информацией.</p>
-      <TextController
-        name="firstName"
-        control={control}
-        description="Имя"
-        placeholder="Write your firstname here"
-      />
-      <TextController
-        name="lastName"
-        control={control}
-        description="Фамилия"
-        placeholder="Write your lastname here"
-      />
-      <TextController
-        name="middleName"
-        control={control}
-        description="Отчество"
-        placeholder="Write your middlename here"
-      />
-      <Button content="Создать аккаунт" />
+      <div className={styles.form__wrap}>
+        <p className={styles.info}>
+          Дополните свой профиль личной информацией.
+        </p>
+        <TextController
+          name="firstName"
+          control={control}
+          description="Имя"
+          placeholder="Write your firstname here"
+        />
+        <TextController
+          name="lastName"
+          control={control}
+          description="Фамилия"
+          placeholder="Write your lastname here"
+        />
+        <TextController
+          name="middleName"
+          control={control}
+          description="Отчество"
+          placeholder="Write your middlename here"
+        />
+      </div>
+      <Button content="Создать аккаунт" classBtnWidth="large" />
     </form>
   );
 };

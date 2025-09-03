@@ -1,9 +1,15 @@
-.logup {
+@mixin flex-wrap {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+}
+
+.logup {
+  @include flex-wrap;
+
+  justify-content: center;
   margin-top: 24px;
+  height: 100%;
 }
 
 .logup__info {
@@ -15,29 +21,63 @@
 
 .login {
   margin-top: 32px;
+  height: 100%;
 }
 
 .form {
-  display: flex;
-  flex-direction: column;
+  @include flex-wrap;
+
   justify-content: space-between;
-  align-items: center;
+  height: 100%;
+  gap: 40px;
+}
+
+.form__wrap {
+  @include flex-wrap;
+
   gap: 24px;
 }
 
 .form__label {
-  display: flex;
-  flex-direction: column;
+  @include flex-wrap;
+
+  align-items: start;
   gap: 6px;
   width: 100%;
 }
 
 .info {
-  color: var(--light-font-secondary-color);
   font-family: var(--font-family-main);
+  margin-bottom: 0;
+}
+
+.info .light_mode {
+  color: var(--light-font-secondary-color);
+}
+
+.info .dark__mode {
+  color: var(--btn-disabled-background-color);
 }
 
 .form__error_msg {
-  color: var(--incorrect-data-color);
+  color: var(--light-incorrect-data-color);
   font-size: var(--font-size-sm);
+}
+
+@media screen and (width<=380px) {
+  .form {
+    gap: 0;
+  }
+
+  .form__wrap {
+    gap: 20px;
+  }
+
+  .logup {
+    margin-top: 32px;
+  }
+
+  .logup__info {
+    margin-bottom: 24px;
+  }
 }
