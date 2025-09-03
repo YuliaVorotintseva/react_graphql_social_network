@@ -3,20 +3,34 @@
   display: flex;
   flex-direction: column;
   align-items: start;
+  z-index: 10;
   width: 14.5vw;
   top: 6px;
   left: 110px;
   background-color: var(--light-background-primary-color);
   border-radius: 8px;
-  box-shadow: 0 0 0 3px rgb(var(--dark-theme-font-inactive-color), 1);
+  box-shadow: 5px 5px 20px rgba(#8c8c8c26, 0.15);
 }
 
 .options__btn {
   border: none;
   background-color: inherit;
+  text-align: start;
   padding: 12px 10px;
-  border-radius: 8px;
   cursor: pointer;
+  width: 100%;
+}
+
+.delete {
+  border-radius: 8px 8px 0 0;
+}
+
+.upload {
+  border-radius: 0 0 8px 8px;
+}
+
+.options__btn:hover {
+  background-color: var(--light-btn-selected-background-color);
 }
 
 .hidden {

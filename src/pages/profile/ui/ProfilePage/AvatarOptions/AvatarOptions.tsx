@@ -21,6 +21,7 @@ export const AvatarOptions: FC<AvatarOptionsProps> = ({ setAvatarUrl }) => {
     }
 
     await deleteFile("AVATARS", user.avatarUrl);
+    setAvatarUrl(undefined);
   };
 
   const handleUploadAvatar = async (avatarFile: File) => {
@@ -45,7 +46,10 @@ export const AvatarOptions: FC<AvatarOptionsProps> = ({ setAvatarUrl }) => {
   return (
     <div className={styles.wrap__options}>
       {user?.avatarUrl && (
-        <button className={styles.options__btn} onClick={handleDeleteAvatar}>
+        <button
+          className={`${styles.options__btn} ${styles.delete}`}
+          onClick={handleDeleteAvatar}
+        >
           Удалить фото
         </button>
       )}
@@ -56,7 +60,10 @@ export const AvatarOptions: FC<AvatarOptionsProps> = ({ setAvatarUrl }) => {
         accept="image/jpeg, image/png, image/gif, image/webp"
         className={styles.hidden}
       />
-      <button className={styles.options__btn} onClick={handleOpenDialog}>
+      <button
+        className={`${styles.options__btn} ${styles.upload}`}
+        onClick={handleOpenDialog}
+      >
         Загрузить фото
       </button>
     </div>
