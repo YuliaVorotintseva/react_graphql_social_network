@@ -1,5 +1,6 @@
 import { Logo } from "../../../../../../../../shared/ui/logo/Logo";
 import { ProfileInfo } from "../../../profile/ProfileInfo";
+import { ToggleSwitch } from "./ToggleSwitch/ToggleSwitch";
 
 import styles from "./Header.module.scss";
 
@@ -18,7 +19,7 @@ export const Header = () => {
           Избранное
         </a>
       </div>
-      <div className={styles.header__profile}></div>
+      <ToggleSwitch />
       <ProfileInfo />
     </header>
   );
