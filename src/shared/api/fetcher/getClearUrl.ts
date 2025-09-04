@@ -44,7 +44,7 @@ export const getClearUrl = async (
     const signedUrl = await getSignedUrl(fileName, category);
 
     if (!signedUrl) {
-      return "";
+      throw new Error("Failed to get signed url");
     }
 
     await uploadFileToS3(signedUrl, file);

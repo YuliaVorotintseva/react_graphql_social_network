@@ -9,7 +9,7 @@ import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { EditButton } from "../../../../shared/ui/buttons/edit/EditButton";
 import { RadioButton } from "../../../../shared/ui/buttons/radio/RadioButton";
 import type { EditProfileRequest } from "../../../../shared/types/api-types";
-import { CloseAttentionModal } from "./CloseAttentionModal/CloseAttentionModal";
+import { CloseAttentionModal } from "../../../../shared/ui/modals/CloseAttentionModal/CloseAttentionModal";
 import { AvatarOptions } from "./AvatarOptions/AvatarOptions";
 import { GenderType } from "../../../../shared/types/api-types";
 import { useUpdate } from "../../../../features/user/api/useUpdate";

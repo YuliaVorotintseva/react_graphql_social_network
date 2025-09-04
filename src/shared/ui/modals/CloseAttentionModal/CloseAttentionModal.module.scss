@@ -14,11 +14,18 @@
   flex-direction: column;
   align-items: center;
   gap: 24px;
-  background-color: var(--light-background-primary-color);
   margin: 30vh auto;
   width: 27.1vw;
   border-radius: 16px;
   padding: 32px 24px;
+}
+
+.modal.light__mode {
+  background-color: var(--light-background-primary-color);
+}
+
+.modal.dark__mode {
+  background-color: var(--dark-background-primary-color);
 }
 
 .modal__info {
