@@ -7,7 +7,7 @@ import { ProfilePage } from "../pages/profile/ui/ProfilePage/ProfilePage";
 import { PostsPage } from "../pages/post/ui/PostsPage/PostsPage";
 import { FavoritesPostsList } from "../pages/post/ui/FavoritesPosts/FavoritesPosts";
 import { MyPostsList } from "../pages/post/ui/MyPosts/MyPostsList";
-import { PostCreator } from "../pages/post/ui/PostCreator/PostCreator";
+import { PostCreator } from "../features/post/ui/PostCreator/PostCreator";
 import { ROUTES } from "../shared/config/routes";
 import { useAuth } from "./contexts/AuthContext/useAuth";
 import { AuthLayout } from "../widgets/Layout/ui/AuthLayout/AuthLayout";
