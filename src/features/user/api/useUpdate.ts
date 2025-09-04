@@ -9,15 +9,19 @@ export const useUpdate = () => {
   const [updateUserMutation] = useUpdateUserMutation();
 
   return async (input: EditProfileRequest) => {
-    const { data } = await updateUserMutation({
-      variables: { input },
-    });
+    try {
+      const { data } = await updateUserMutation({
+        variables: { input },
+      });
 
-    if (!data || !data.userEditProfile) {
-      return;
+      if (!data || !data.userEditProfile) {
+        return;
+      }
+      const { user } = data.userEditProfile;
+
+      setUser(user as UserModel);
+    } catch (error) {
+      console.log(error);
     }
-    const { user } = data.userEditProfile;
-
-    setUser(user as UserModel);
   };
 };

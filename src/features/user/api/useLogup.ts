@@ -11,33 +11,37 @@ export const useLogup = () => {
   const [logUpUserMutation] = useLogUpUserMutation();
 
   return async (registrationData: RegistrationData) => {
-    const input: SignUpRequest = {
-      email: registrationData.email,
-      password: registrationData.password,
-      passwordConfirm: registrationData.passwordConfirm,
-    };
-    const { data } = await logUpUserMutation({
-      variables: { input },
-    });
-
-    if (!data || !data.userSignUp) {
-      return;
-    }
-    const { user, token } = data.userSignUp;
-
-    if (user && token != null) {
-      const newUser: UserModel = {
-        id: crypto.randomUUID(),
-        firstName: registrationData.firstName,
-        lastName: registrationData.lastName,
-        middleName: registrationData.middleName,
+    try {
+      const input: SignUpRequest = {
         email: registrationData.email,
-        createdAt: Number.parseInt(Date.now().toString()).toString(),
-        updatedAt: Number.parseInt(Date.now().toString()).toString(),
+        password: registrationData.password,
+        passwordConfirm: registrationData.passwordConfirm,
       };
+      const { data } = await logUpUserMutation({
+        variables: { input },
+      });
 
-      setUser(newUser);
-      setToken(token);
+      if (!data || !data.userSignUp) {
+        throw new Error("Logup failed: no data received");
+      }
+      const { user, token } = data.userSignUp;
+
+      if (user && token != null) {
+        const newUser: UserModel = {
+          id: crypto.randomUUID(),
+          firstName: registrationData.firstName,
+          lastName: registrationData.lastName,
+          middleName: registrationData.middleName,
+          email: registrationData.email,
+          createdAt: Number.parseInt(Date.now().toString()).toString(),
+          updatedAt: Number.parseInt(Date.now().toString()).toString(),
+        };
+
+        setUser(newUser);
+        setToken(token);
+      }
+    } catch (error) {
+      console.log(error);
     }
   };
 };

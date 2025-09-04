@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-import { logout } from "../../../../../../../features/user/api/logout";
+import { logout } from "../../../api/logout";
 
 import styles from "./ProfileOptions.module.scss";
 

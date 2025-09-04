@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 
@@ -17,7 +17,6 @@ export type LoginFormData = {
 };
 
 export const LogInForm = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
   const navigate = useNavigate();
   const login = useLogin();
@@ -26,26 +25,19 @@ export const LogInForm = () => {
       email: "",
       password: "",
     },
-    mode: "onChange",
+    mode: "onBlur",
   });
 
   const getClassName = useGetClassName(styles);
-
-  useEffect(() => {
-    if (isLoggedIn) {
-      navigate("/posts", { replace: true });
-    }
-  }, [isLoggedIn, navigate]);
 
   const onSubmit = async (input: SignInRequest) => {
     try {
       setLoginError(null);
       await login(input);
-      setIsLoggedIn(true);
+      navigate("/posts", { replace: true });
     } catch (error) {
       console.log(error);
       setLoginError("Неправильный логин или пароль");
-      setIsLoggedIn(false);
     }
   };
 
