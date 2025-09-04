@@ -55,3 +55,7 @@
   background-color: transparent;
   border-color: var(--dark-theme-font-inactive-color);
 }
+
+.dark__mode::placeholder {
+  color: var(--dark-theme-font-inactive-color);
+}

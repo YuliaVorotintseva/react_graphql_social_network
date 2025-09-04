@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import type { FieldPath } from "react-hook-form";
 
+import { useGetClassName } from "../../../hooks/useGetClassName";
 import type { InputData, InputType } from "../InputType";
 import { getIcon } from "../util/getIcon";
 
 import styles from "../Input.module.scss";
-import { useGetClassName } from "../../../hooks/useGetClassName";
 
 export const Input = <T extends InputData, K extends FieldPath<T>>({
   type = "text",
