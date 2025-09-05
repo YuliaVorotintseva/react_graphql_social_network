@@ -6,12 +6,5 @@
   font-family: var(--font-family-logo);
   font-size: var(--font-size-3xl);
   font-weight: 700;
-}
-
-.light__mode {
-  color: var(--dark-background-secondary-color);
-}
-
-.dark__mode {
-  color: var(--light-cell-background-hover-color);
+  color: var(--font-primary-color);
 }

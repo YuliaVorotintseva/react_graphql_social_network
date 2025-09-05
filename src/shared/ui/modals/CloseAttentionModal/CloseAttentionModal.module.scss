@@ -14,18 +14,11 @@
   flex-direction: column;
   align-items: center;
   gap: 24px;
+  background-color: var(--background-primary-color);
   margin: 30vh auto;
   width: 27.1vw;
   border-radius: 16px;
   padding: 32px 24px;
-}
-
-.modal.light__mode {
-  background-color: var(--light-background-primary-color);
-}
-
-.modal.dark__mode {
-  background-color: var(--dark-background-primary-color);
 }
 
 .modal__info {
@@ -36,13 +29,13 @@
 }
 
 .modal__info h3 {
-  color: var(--light-btn-primary-background-color);
+  color: var(--font-secondary-contrast-color);
   font-size: var(--font-size-base);
   font-weight: 600;
 }
 
 .modal__info p {
-  color: var(--dark-theme-font-inactive-color);
+  color: var(--font-third-color);
   font-size: var(--font-size-base);
 }
 

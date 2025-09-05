@@ -13,6 +13,7 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
     const storedTheme = localStorage.getItem("theme") as "light" | "dark";
     if (storedTheme) {
       setTheme(storedTheme);
+      document.documentElement.setAttribute("data-theme", storedTheme);
     }
   }, []);
 
@@ -20,6 +21,7 @@ export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
     const newTheme = theme === "light" ? "dark" : "light";
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
+    document.documentElement.setAttribute("data-theme", newTheme);
   };
 
   return (

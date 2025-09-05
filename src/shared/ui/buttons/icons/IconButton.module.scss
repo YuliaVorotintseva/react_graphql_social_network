@@ -1,7 +1,7 @@
-$primary-color: var(--btn-disabled-background-color);
-$hover-color: var(--dark-btn-selected-background-color);
-$focus-color: var(--light-btn-primary-background-color);
-$incorrect-color: var(--light-incorrect-data-color);
+$primary-color: var(--icon-secondary-color);
+$hover-color: var(--icon-hover-color);
+$focus-color: var(--icon-focus-color);
+$incorrect-color: var(--system-error-color);
 
 .icon__btn {
   width: 24px;

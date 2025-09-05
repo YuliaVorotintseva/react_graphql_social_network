@@ -1,7 +1,7 @@
-$primary-bg: var(--light-btn-primary-background-color);
-$primary-selected-bg: var(--dark-btn-selected-background-color);
-$disabled-bg: var(--btn-disabled-background-color);
-$secondary-bg: var(--light-background-primary-color);
+$primary-bg: var(--control-primary-color);
+$primary-selected-bg: var(--control-hover-color);
+$disabled-bg: var(--control-disabled-color);
+$secondary-bg: var(--font-primary-contrast-color);
 
 @mixin button-base {
   border: 1px solid $primary-bg;

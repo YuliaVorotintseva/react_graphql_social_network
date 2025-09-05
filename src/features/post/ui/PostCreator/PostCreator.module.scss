@@ -10,6 +10,7 @@
   padding: 40px;
   border-radius: 16px;
   font-family: var(--font-family-main);
+  background-color: var(--background-primary-color);
 }
 
 .form {
@@ -36,12 +37,4 @@
     margin: 0;
     padding: 72px 4.2vw 24px;
   }
-}
-
-.light__mode {
-  background-color: var(--light-background-primary-color);
-}
-
-.dark__mode {
-  background-color: var(--dark-background-primary-color);
 }

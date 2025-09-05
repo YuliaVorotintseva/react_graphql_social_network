@@ -7,13 +7,13 @@
   padding: 40px 11.4vw;
   margin: 80px 24.2vw;
   font-family: var(--font-family-main);
-  background-color: var(--light-background-primary-color);
+  background-color: var(--background-primary-color);
   border-radius: 16px;
 }
 
 .profile__info {
   font-size: var(--font-size-xl);
-  color: var(--light-btn-primary-background-color);
+  color: var(--font-secondary-contrast-color);
   font-weight: 700;
   margin-bottom: 16px;
 }
@@ -26,7 +26,7 @@
   width: 148px;
   height: 148px;
   border-radius: 50%;
-  background-color: var(--light-font-secondary-color);
+  background-color: var(--background-invert-color);
 }
 
 .profile__form {
@@ -62,7 +62,7 @@
 }
 
 .form__error_msg {
-  color: var(--font-color-negative);
+  color: var(--system-error-color);
   font-size: var(--font-size-sm);
 }
 

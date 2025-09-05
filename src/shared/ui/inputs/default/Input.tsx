@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FieldPath } from "react-hook-form";
 
-import { useGetClassName } from "../../../hooks/useGetClassName";
 import type { InputData, InputType } from "../InputType";
 import { getIcon } from "../util/getIcon";
 
@@ -16,7 +15,6 @@ export const Input = <T extends InputData, K extends FieldPath<T>>({
   field,
 }: InputType<T, K>) => {
   const [isValid, setIsValid] = useState(true);
-  const getClassName = useGetClassName(styles);
 
   useEffect(() => {
     setIsValid(!!error?.message);
@@ -29,7 +27,7 @@ export const Input = <T extends InputData, K extends FieldPath<T>>({
         <input
           {...field}
           type={type}
-          className={getClassName("input")}
+          className={styles.input}
           placeholder={placeholder}
         />
         <div className={styles.input__img}>{isTouched && getIcon(isValid)}</div>

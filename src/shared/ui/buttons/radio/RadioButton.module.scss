@@ -1,7 +1,7 @@
-$bg: var(--light-background-secondary-color);
-$hover-border-color: var(--dark-btn-selected-background-color);
-$focus-border-color: var(--light-btn-primary-background-color);
-$disabled-color: var(--btn-disabled-background-color);
+$bg: var(--background-secondary-color);
+$hover-border-color: var(--border-hover-color);
+$focus-border-color: var(--border-accent-color);
+$disabled-color: var(--control-disabled-color);
 
 .label__radio {
   display: inline-flex;
@@ -34,7 +34,7 @@ $disabled-color: var(--btn-disabled-background-color);
 }
 
 .radio__btn:checked {
-  border: 6px solid var(--light-btn-primary-background-color);
+  border: 6px solid $focus-border-color;
 }
 
 .radio__btn:checked:hover {

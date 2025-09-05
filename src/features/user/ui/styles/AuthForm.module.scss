@@ -14,7 +14,7 @@
 
 .logup__info {
   font-size: var(--font-size-xl);
-  color: var(--light-btn-primary-background-color);
+  color: var(--light-font-contrast-color);
   font-weight: 700;
   margin-bottom: 16px;
 }
@@ -52,7 +52,7 @@
 }
 
 .info .light_mode {
-  color: var(--light-font-secondary-color);
+  color: var(--light-font-annotation-color);
 }
 
 .info .dark__mode {

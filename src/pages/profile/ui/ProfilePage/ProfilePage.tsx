@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 
 import { PhoneNumberController } from "../../../../shared/components/controllers/PhoneNumberController/PhoneNumberController";
-import { DateController } from "../../../../shared/components/controllers/DateController/DateController";
 import { EmailController } from "../../../../shared/components/controllers/EmailController/EmailController";
+import { CloseAttentionModal } from "../../../../shared/ui/modals/CloseAttentionModal/CloseAttentionModal";
+import { DateController } from "../../../../shared/components/controllers/DateController/DateController";
 import { TextController } from "../../../../shared/components/controllers/TextController/TextController";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { EditButton } from "../../../../shared/ui/buttons/edit/EditButton";
 import { RadioButton } from "../../../../shared/ui/buttons/radio/RadioButton";
 import type { EditProfileRequest } from "../../../../shared/types/api-types";
-import { CloseAttentionModal } from "../../../../shared/ui/modals/CloseAttentionModal/CloseAttentionModal";
 import { AvatarOptions } from "./AvatarOptions/AvatarOptions";
 import { GenderType } from "../../../../shared/types/api-types";
 import { useUpdate } from "../../../../features/user/api/useUpdate";

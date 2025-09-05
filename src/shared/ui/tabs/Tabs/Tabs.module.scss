@@ -1,25 +1,5 @@
-$light-mode-color: var(--light-btn-primary-background-color);
-$dark-mode-color: var(--dark-btn-primary-background-color);
-
 .tabs__btns {
   width: 100%;
-}
-
-.tabs__btn_first,
-.tabs__btn_second {
-  background-color: inherit;
-  font-size: var(--font-size-base);
-  border-width: 1px;
-  border-style: solid;
-  font-weight: 500;
-  margin-top: 32px;
-  padding: 5px;
-  width: 50%;
-  cursor: pointer;
-
-  @media screen and (width<=1080px) {
-    padding: 13px;
-  }
 }
 
 .tabs__btn_first {
@@ -30,18 +10,25 @@ $dark-mode-color: var(--dark-btn-primary-background-color);
   border-radius: 0 6px 6px 0;
 }
 
-.light__mode {
-  color: $light-mode-color;
-  border-color: $light-mode-color;
-}
+.tabs__btn_first,
+.tabs__btn_second {
+  background-color: inherit;
+  color: var(--font-secondary-contrast-color);
+  border: 1px solid var(--border-accent-color);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  margin-top: 32px;
+  padding: 5px;
+  width: 50%;
+  cursor: pointer;
 
-.dark__mode {
-  color: $dark-mode-color;
-  border-color: $dark-mode-color;
-}
+  &:hover,
+  &:active {
+    background-color: var(--control-primary-color);
+    color: var(--font-primary-contrast-color);
+  }
 
-.tabs__btn_first:active,
-.tabs__btn_second:active {
-  background-color: var(--light-btn-primary-background-color);
-  color: var(--light-background-primary-color);
+  @media screen and (width<=1080px) {
+    padding: 13px;
+  }
 }

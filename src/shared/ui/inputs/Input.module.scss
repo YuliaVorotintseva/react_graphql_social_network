@@ -26,36 +26,24 @@
   border-style: solid;
   padding: 16px 11px;
   font-size: var(--font-size-base);
+  color: var(--font-primary-color);
+  background-color: var(--background-thumbnail-color);
   width: 100%;
 }
 
 .input:active {
-  border: 1px solid var(--light-btn-primary-background-color);
+  border: 1px solid var(--border-hover-color);
 }
 
 .input::placeholder {
-  color: var(--light-font-secondary-color);
+  color: var(--font-tertiary-color);
 }
 
 .input:invalid {
-  border-color: var(--light-incorrect-data-color);
+  border-color: var(--system-error-color);
 }
 
 .error__msg {
-  color: var(--light-incorrect-data-color);
+  color: var(--system-error-color);
   font-size: var(--font-size-sm);
-}
-
-.light__mode {
-  background-color: var(--light-cell-background-hover-color);
-  border-color: transparent;
-}
-
-.dark__mode {
-  background-color: transparent;
-  border-color: var(--dark-theme-font-inactive-color);
-}
-
-.dark__mode::placeholder {
-  color: var(--dark-theme-font-inactive-color);
 }

@@ -1,11 +1,3 @@
-.light__mode {
-  background-color: var(--light-background-primary-color);
-}
-
-.dark__mode {
-  background-color: var(--dark-background-primary-color);
-}
-
 .auth {
   display: flex;
   flex-direction: column;
@@ -15,6 +7,7 @@
   width: 29vw;
   border-radius: 16px;
   font-family: var(--font-family-main);
+  background-color: var(--background-primary-color);
   margin: 187px auto;
 }
 

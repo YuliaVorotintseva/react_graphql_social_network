@@ -1,7 +1,7 @@
-$hover-color: var(--dark-btn-selected-background-color);
-$primary-color: var(--light-btn-primary-background-color);
-$bg-color: var(--light-background-primary-color);
-$disabled-color: var(--btn-disabled-background-color);
+$hover-color: var(--control-hover-color);
+$primary-color: var(--control-primary-color);
+$bg-color: var(--control-alter-color);
+$disabled-color: var(--control-disabled-color);
 
 .flat__btn {
   border: 1px solid transparent;

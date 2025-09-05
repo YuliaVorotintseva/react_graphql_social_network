@@ -6,8 +6,6 @@ import {
   type FC,
 } from "react";
 
-import { useGetClassName } from "../../../hooks/useGetClassName";
-
 import styles from "./DragAndDropImgInput.module.scss";
 
 export type DropAndUploadImgInputProps = {
@@ -20,7 +18,6 @@ export const DragAndDropImgInput: FC<DropAndUploadImgInputProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const getClassName = useGetClassName(styles);
   const acceptedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
   const maxFileSize = 5 * 1024 ** 2;
 
@@ -85,7 +82,7 @@ export const DragAndDropImgInput: FC<DropAndUploadImgInputProps> = ({
   return (
     <div className={styles.wrap}>
       <div
-        className={getClassName("drop__area")}
+        className={styles.drop__area}
         onDragOver={(event) => event.preventDefault()}
         onDragEnter={(event) => event.preventDefault()}
         onDrop={handleDrop}
@@ -128,12 +125,9 @@ export const DragAndDropImgInput: FC<DropAndUploadImgInputProps> = ({
                 fill="#EE683E"
               />
             </svg>
-            <p className={getClassName("info")}>
+            <p className={styles.info}>
               Перетащите фото сюда или{" "}
-              <span
-                className={getClassName("upload")}
-                onClick={triggerFileInput}
-              >
+              <span className={styles.upload} onClick={triggerFileInput}>
                 выберите фото с вашего компьютера
               </span>
             </p>

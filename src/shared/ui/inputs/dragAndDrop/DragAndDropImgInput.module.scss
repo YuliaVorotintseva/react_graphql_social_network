@@ -1,15 +1,10 @@
 .wrap {
   width: 46vw;
   height: 346px;
-  border-width: 1px;
-  border-style: dashed;
+  border: 1px dashed var(--border-light-color);
   border-radius: 18px;
   overflow: hidden;
   position: relative;
-}
-
-.wrap.light__mode {
-  border-color: var(--btn-disabled-background-color);
 }
 
 .drop__area {
@@ -23,6 +18,7 @@
   box-sizing: border-box;
   position: relative;
   font-size: var(--font-size-base);
+  color: var(--font-third-color);
 }
 
 .wrap__preview {
@@ -47,7 +43,7 @@
 
 .reset__btn:hover {
   background-color: rgb(0 0 0 / 60%);
-  color: var(--light-background-primary-color);
+  color: var(--font-primary-contrast-color);
 }
 
 .preview {
@@ -57,7 +53,7 @@
 }
 
 .upload {
-  color: var(--light-btn-primary-background-color);
+  color: var(--font-secondary-contrast-color);
 }
 
 .hidden {

@@ -1,22 +1,13 @@
+@import "./shared//styles/LightTheme.module.scss";
+@import "./shared/styles/DarkTheme.module";
+
 :root {
-  --light-background-primary-color: #fcfcfc;
-  --light-background-secondary-color: #f2f2f2;
-  --dark-background-primary-color: #303030;
-  --dark-background-secondary-color: #212121;
-  --light-btn-selected-background-color: #ffd1c3;
-  --light-btn-primary-background-color: #ee683e;
-  --dark-btn-selected-background-color: #fd825d;
-  --dark-btn-primary-background-color: #cd4e27;
-  --btn-disabled-background-color: #beb9b4;
-  --light-font-primary-color: #212121;
-  --light-font-secondary-color: #bdbdbd;
-  --light-progressbar-primary-color: #f2f2f2;
-  --light-progressbar-background-color: #fcfcfc;
-  --light-cell-background-hover-color: #f6f6f6;
-  --dark-theme-font-primary-color: #f6f6f6;
-  --dark-theme-font-inactive-color: #686868;
-  --light-incorrect-data-color: #f03e3e;
-  --dark-incorrect-data-color: #fa5252;
+  --system-success-color: #20c997;
+  --system-focus-color: #ee683e;
+  --system-overlay-color: #212121;
+  --font-dark-contrast-color: #686868;
+  --font-accent-color: #ee683e;
+  --link-accent-color: #ee683e;
   --font-family-main: gilroy, arial, helvetica, sans-serif;
   --font-family-logo: "playfair display", helvetica, sans-serif;
   --font-size-sm: 0.875rem;
@@ -79,7 +70,8 @@
 }
 
 body {
-  background-color: var(--light-background-secondary-color);
+  background-color: var(--background-secondary-color);
+  color: var(--font-primary-color);
   min-height: 100vh;
 }
 
