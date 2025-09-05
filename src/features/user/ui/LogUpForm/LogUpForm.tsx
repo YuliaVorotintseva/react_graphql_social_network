@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { LogUpFirstStepForm } from "./LogUpFirstStepForm";
 import { LogUpSecondStepForm } from "./LogUpSecondStepForm";
@@ -10,7 +11,6 @@ import type {
 import { useLogup } from "../../api/useLogup";
 
 import styles from "../styles/AuthForm.module.scss";
-import { useNavigate } from "react-router-dom";
 
 export const LogUpForm = () => {
   const navigate = useNavigate();

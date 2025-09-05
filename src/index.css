@@ -1,4 +1,4 @@
-@import "./shared//styles/LightTheme.module.scss";
+@import "./shared/styles/LightTheme.module";
 @import "./shared/styles/DarkTheme.module";
 
 :root {

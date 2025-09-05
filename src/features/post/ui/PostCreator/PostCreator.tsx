@@ -6,7 +6,6 @@ import { TextController } from "../../../../shared/components/controllers/TextCo
 import { DragAndDropImgInput } from "../../../../shared/ui/inputs/dragAndDrop/DragAndDropImgInput";
 import { useFileUpload } from "../../../../shared/api/fetcher/useFileUpload";
 import type { CreatePostRequest } from "../../../../shared/types/api-types";
-import { useGetClassName } from "../../../../shared/hooks/useGetClassName";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { useCreate } from "../../api/useCreate";
 
@@ -19,7 +18,6 @@ export type PostCreatorFormData = {
 
 export const PostCreator = () => {
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
-  const getClassName = useGetClassName(styles);
   const { uploadFile } = useFileUpload();
   const createPost = useCreate();
 
@@ -69,10 +67,10 @@ export const PostCreator = () => {
   };
 
   return (
-    <div className={getClassName("post__creator")}>
+    <div className={styles.post__creator}>
       <FormProvider {...methods}>
         <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-          <h2 className={getClassName("post__h2")}>Создание поста</h2>
+          <h2 className={styles.post__info}>Создание поста</h2>
           <div className={styles.form__inputs}>
             <TextController
               name="title"

@@ -30,6 +30,10 @@
   gap: 24px;
 }
 
+.post__info {
+  color: var(--font-secondary-contrast-color);
+}
+
 @media screen and (width<=380px) {
   .post__creator {
     width: 100%;

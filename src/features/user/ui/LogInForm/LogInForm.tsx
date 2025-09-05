@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 
 import { EmailController } from "../../../../shared/components/controllers/EmailController/EmailController";
 import { PasswordController } from "../../../../shared/components/controllers/PasswordController/PasswordController";
-import { useGetClassName } from "../../../../shared/hooks/useGetClassName";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { useLogin } from "../../api/useLogin";
 import type { SignInRequest } from "../../../../shared/types/api-types";
@@ -28,8 +27,6 @@ export const LogInForm = () => {
     mode: "onBlur",
   });
 
-  const getClassName = useGetClassName(styles);
-
   const onSubmit = async (input: SignInRequest) => {
     try {
       setLoginError(null);
@@ -42,10 +39,10 @@ export const LogInForm = () => {
   };
 
   return (
-    <div className={getClassName("login")}>
-      <form onSubmit={handleSubmit(onSubmit)} className={getClassName("form")}>
-        <div className={getClassName("form__wrap")}>
-          <p className={getClassName("info")}>
+    <div className={styles.login}>
+      <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
+        <div className={styles.form__wrap}>
+          <p className={styles.info}>
             Введите Ваш Email и пароль, чтобы войти в аккаунт.
           </p>
           <EmailController
