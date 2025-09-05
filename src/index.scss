@@ -1,5 +1,5 @@
-@import "./shared/styles/LightTheme.module";
-@import "./shared/styles/DarkTheme.module";
+@use "./shared/styles/LightTheme.module";
+@use "./shared/styles/DarkTheme.module";
 
 :root {
   --system-success-color: #20c997;
