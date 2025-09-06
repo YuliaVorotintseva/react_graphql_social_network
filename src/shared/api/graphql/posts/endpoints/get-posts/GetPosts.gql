@@ -1,13 +1,5 @@
-query FindAllPosts(
-  $afterCursor: String
-  $limit: Int
-  $type: PostFilterType!
-) {
-  posts(input: {
-    afterCursor: $afterCursor
-    limit: $limit
-    type: $type
-  }) {
+query FindAllPosts($afterCursor: String, $limit: Int, $type: PostFilterType!) {
+  posts(input: { afterCursor: $afterCursor, limit: $limit, type: $type }) {
     __typename
     data {
       ...PostFragment

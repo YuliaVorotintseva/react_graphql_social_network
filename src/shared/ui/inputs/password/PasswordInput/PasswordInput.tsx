@@ -4,7 +4,7 @@ import type { FieldPath } from "react-hook-form";
 import type { InputData, InputType } from "../../InputType";
 import { ShowPasswordButton } from "../../../buttons/icons/show/ShowPasswordButton";
 
-import styles from "../Input.module.scss";
+import styles from "../../Input.module.scss";
 
 export const PasswordInput = <T extends InputData, K extends FieldPath<T>>({
   field,

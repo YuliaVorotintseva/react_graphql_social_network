@@ -2,12 +2,12 @@ import { useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { CloseAttentionModal } from "../../../../shared/ui/modals/CloseAttentionModal/CloseAttentionModal";
-import { TextController } from "../../../../shared/components/controllers/TextController/TextController";
+import { TextController } from "../../../../shared/ui/inputs/default/TextController/TextController";
 import { DragAndDropImgInput } from "../../../../shared/ui/inputs/dragAndDrop/DragAndDropImgInput";
 import { useFileUpload } from "../../../../shared/api/fetcher/useFileUpload";
 import type { CreatePostRequest } from "../../../../shared/types/api-types";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
-import { useCreate } from "../../api/useCreate";
+import { useCreate } from "../../modal/useCreate";
 
 import styles from "./PostCreator.module.scss";
 

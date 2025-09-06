@@ -2,7 +2,7 @@ import type { FieldPath } from "react-hook-form";
 
 import type { InputData, InputType } from "../../InputType";
 
-import commonStyles from "../Input.module.scss";
+import commonStyles from "../../Input.module.scss";
 import dateStyles from "./DateInput.module.scss";
 
 export const DateInput = <T extends InputData, K extends FieldPath<T>>({

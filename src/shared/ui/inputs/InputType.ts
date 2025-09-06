@@ -9,6 +9,7 @@ import type { LogupFirstStepFormData } from "../../../features/user/ui/LogUpForm
 import type { LogupSecondStepFormData } from "../../../features/user/ui/LogUpForm/LogUpSecondStepForm";
 import type { ProfileEditorFormData } from "../../../pages/profile/ui/ProfilePage/ProfilePage";
 import type { PostCreatorFormData } from "../../../features/post/ui/PostCreator/PostCreator";
+import type { ComponentProps } from "react";
 
 export type InputData =
   | LoginFormData
@@ -17,14 +18,13 @@ export type InputData =
   | ProfileEditorFormData
   | PostCreatorFormData;
 
-export type InputType<
+export interface InputType<
   T extends InputData,
   K extends FieldPath<T> = FieldPath<T>,
-> = {
-  type?: string;
+> extends ComponentProps<"input"> {
   error: FieldError | undefined;
   isTouched: boolean | undefined;
   description: string;
   placeholder: string;
   field: ControllerRenderProps<T, K>;
-};
+}
