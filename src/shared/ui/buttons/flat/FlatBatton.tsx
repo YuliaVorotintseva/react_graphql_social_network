@@ -1,13 +1,10 @@
-import type { FC } from "react";
+import type { ComponentProps, FC } from "react";
 
 import styles from "./FlatButton.module.scss";
 
-export type FlatButtonProps = {
-  type?: "submit" | "reset" | "button" | undefined;
+export interface FlatButtonProps extends ComponentProps<"button"> {
   content: string;
-  disabled?: boolean;
-  onClick?: () => void;
-};
+}
 
 export const FlatButton: FC<FlatButtonProps> = ({
   type = "submit",

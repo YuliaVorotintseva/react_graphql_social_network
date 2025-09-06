@@ -1,5 +1,4 @@
-import { setToken } from "../../../shared/api/store/setToken";
-import { setUser } from "../../../shared/api/store/setUser";
+import { LocalStorageService } from "../../../shared/services/LocalStorageService";
 import {
   useLogUpUserMutation,
   type SignUpRequest,
@@ -37,8 +36,8 @@ export const useLogup = () => {
           updatedAt: Number.parseInt(Date.now().toString()).toString(),
         };
 
-        setUser(newUser);
-        setToken(token);
+        LocalStorageService.setUser(newUser);
+        LocalStorageService.setToken(token);
       }
     } catch (error) {
       console.log(error);

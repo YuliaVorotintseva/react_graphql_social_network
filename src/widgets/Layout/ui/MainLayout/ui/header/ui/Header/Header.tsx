@@ -9,13 +9,13 @@ export const Header = () => {
     <header className={styles.header}>
       <Logo />
       <div className={styles.header__menu}>
-        <a href="#" className={styles.header__menu_a}>
+        <a href="/posts" className={styles.header__menu_a}>
           Главная
         </a>
-        <a href="#" className={styles.header__menu_a}>
+        <a href="/myposts" className={styles.header__menu_a}>
           Мои посты
         </a>
-        <a href="#" className={styles.header__menu_a}>
+        <a href="/favorites" className={styles.header__menu_a}>
           Избранное
         </a>
       </div>

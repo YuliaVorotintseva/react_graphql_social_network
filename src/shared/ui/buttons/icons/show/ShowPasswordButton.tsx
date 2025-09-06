@@ -1,18 +1,18 @@
-import type { FC } from "react";
-
-import type { IconButtonType } from "../IconButtonType";
+import type { ComponentProps, FC } from "react";
 
 import commonStyles from "../IconButton.module.scss";
 import btnStyles from "./ShowPasswordButton.module.scss";
 
-export type ShowPasswordButtonProps = {
+export interface ShowPasswordButtonProps extends ComponentProps<"button"> {
   showPassword: boolean;
   isError: boolean;
-};
+}
 
-export const ShowPasswordButton: FC<
-  ShowPasswordButtonProps & IconButtonType
-> = ({ showPassword, isError, onClick }) => {
+export const ShowPasswordButton: FC<ShowPasswordButtonProps> = ({
+  showPassword,
+  isError,
+  onClick,
+}) => {
   const getClassName = () => {
     let className = `${commonStyles.icon__btn} ${btnStyles.icon__btn}`;
     if (isError) {

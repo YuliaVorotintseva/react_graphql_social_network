@@ -1,7 +1,6 @@
-import { removeToken } from "../../../../../shared/api/store/removeToken";
-import { removeUser } from "../../../../../shared/api/store/removeUser";
+import { LocalStorageService } from "../../../../../shared/services/LocalStorageService";
 
 export const logout = () => {
-  removeUser();
-  removeToken();
+  LocalStorageService.removeUser();
+  LocalStorageService.removeToken();
 };

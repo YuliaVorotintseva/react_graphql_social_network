@@ -1,10 +1,8 @@
-import type { FC } from "react";
-
-import type { IconButtonType } from "../icons/IconButtonType";
+import type { ComponentProps, FC } from "react";
 
 import styles from "./EditButton.module.scss";
 
-export const EditButton: FC<IconButtonType> = ({
+export const EditButton: FC<ComponentProps<"button">> = ({
   type = "button",
   disabled = false,
   onClick = () => {},

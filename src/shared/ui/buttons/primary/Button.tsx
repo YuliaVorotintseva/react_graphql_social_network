@@ -1,15 +1,12 @@
-import type { FC } from "react";
+import type { FC, ComponentProps } from "react";
 
 import styles from "./Button.module.scss";
 
-export type ButtonProps = {
-  type?: "submit" | "reset" | "button" | undefined;
+export interface ButtonProps extends ComponentProps<"button"> {
   isPrimary?: boolean;
   content: string;
   classBtnWidth?: "small" | "large";
-  disabled?: boolean;
-  onClick?: () => void;
-};
+}
 
 export const Button: FC<ButtonProps> = ({
   type = "submit",

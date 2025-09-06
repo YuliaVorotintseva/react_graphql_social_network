@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import type { FieldPath } from "react-hook-form";
 
-import type { InputData, InputType } from "../InputType";
-import { getIcon } from "../util/getIcon";
+import type { InputData, InputType } from "../../InputType";
+import { getIcon } from "../../util/getIcon";
 
 import styles from "../Input.module.scss";
 

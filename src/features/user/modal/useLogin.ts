@@ -1,5 +1,4 @@
-import { setToken } from "../../../shared/api/store/setToken";
-import { setUser } from "../../../shared/api/store/setUser";
+import { LocalStorageService } from "../../../shared/services/LocalStorageService";
 import {
   useLogInUserMutation,
   type SignInRequest,
@@ -24,8 +23,8 @@ export const useLogin = () => {
         throw new Error("Login failed: no token received");
       }
 
-      setUser(user as UserModel);
-      setToken(token);
+      LocalStorageService.setUser(user as UserModel);
+      LocalStorageService.setToken(token);
     } catch (error) {
       console.log(error);
     }

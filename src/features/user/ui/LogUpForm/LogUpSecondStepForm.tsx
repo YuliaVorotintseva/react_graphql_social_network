@@ -1,7 +1,7 @@
 import type { FC } from "react";
 import { useForm } from "react-hook-form";
 
-import { TextController } from "../../../../shared/components/controllers/TextController/TextController";
+import { TextController } from "../../../../shared/ui/inputs/default/TextController/TextController";
 import type { RegistrationSecondStepFormData } from "../../../../shared/types/types";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 

@@ -3,8 +3,8 @@ import { useForm } from "react-hook-form";
 
 import type { RegistrationFirstStepData } from "../../../../shared/types/types";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
-import { EmailController } from "../../../../shared/components/controllers/EmailController/EmailController";
-import { PasswordController } from "../../../../shared/components/controllers/PasswordController/PasswordController";
+import { EmailController } from "../../../../shared/ui/inputs/default/EmailController/EmailController";
+import { PasswordController } from "../../../../shared/ui/inputs/password/PasswordController/PasswordController";
 
 import styles from "../styles/AuthForm.module.scss";
 

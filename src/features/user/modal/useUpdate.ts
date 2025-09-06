@@ -1,4 +1,4 @@
-import { setUser } from "../../../shared/api/store/setUser";
+import { LocalStorageService } from "../../../shared/services/LocalStorageService";
 import {
   useUpdateUserMutation,
   type EditProfileRequest,
@@ -19,7 +19,7 @@ export const useUpdate = () => {
       }
       const { user } = data.userEditProfile;
 
-      setUser(user as UserModel);
+      LocalStorageService.setUser(user as UserModel);
     } catch (error) {
       console.log(error);
     }

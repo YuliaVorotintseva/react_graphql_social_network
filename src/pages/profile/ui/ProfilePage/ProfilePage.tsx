@@ -1,19 +1,13 @@
-import { useState } from "react";
-import { Controller, FormProvider, useForm } from "react-hook-form";
+import { useState, useEffect } from "react";
+import { FormProvider, useForm } from "react-hook-form";
 
-import { PhoneNumberController } from "../../../../shared/components/controllers/PhoneNumberController/PhoneNumberController";
-import { EmailController } from "../../../../shared/components/controllers/EmailController/EmailController";
-import { CloseAttentionModal } from "../../../../shared/ui/modals/CloseAttentionModal/CloseAttentionModal";
-import { DateController } from "../../../../shared/components/controllers/DateController/DateController";
-import { TextController } from "../../../../shared/components/controllers/TextController/TextController";
-import { Button } from "../../../../shared/ui/buttons/primary/Button";
-import { EditButton } from "../../../../shared/ui/buttons/edit/EditButton";
-import { RadioButton } from "../../../../shared/ui/buttons/radio/RadioButton";
-import type { EditProfileRequest } from "../../../../shared/types/api-types";
 import { AvatarOptions } from "./AvatarOptions/AvatarOptions";
 import { GenderType } from "../../../../shared/types/api-types";
-import { useUpdate } from "../../../../features/user/api/useUpdate";
+import { useUpdate } from "../../../../features/user/modal/useUpdate";
 import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
+import { EditButton } from "../../../../shared/ui/buttons/edit/EditButton";
+import type { EditProfileRequest } from "../../../../shared/types/api-types";
+import { EditProfileForm } from "../../../../features/user/ui/EditProfileForm/EditProfileForm";
 
 import styles from "./ProfilePage.module.scss";
 
@@ -31,9 +25,10 @@ export type ProfileEditorFormData = {
 
 export const ProfilePage = () => {
   const { user } = useAuth();
-  const [isShowOptions, setIsShowOptions] = useState(false);
-  const [updateError, setUpdateError] = useState<string | null>(null);
+  const [updatedError, setUpdatedError] = useState<string | null>(null);
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
+  const [isShowOptions, setIsShowOptions] = useState(false);
+  const [hasTouchedFields, setHasTouchedFields] = useState(false);
   const [updatedAvatarUrl, setUpdatedAvatarUrl] = useState<
     string | null | undefined
   >(user?.avatarUrl);
@@ -65,11 +60,14 @@ export const ProfilePage = () => {
     mode: "onChange",
   });
   const {
-    control,
     handleSubmit,
     reset,
-    formState: { isDirty },
+    formState: { touchedFields },
   } = methods;
+
+  useEffect(() => {
+    setHasTouchedFields(Object.keys(touchedFields).length > 0);
+  }, [touchedFields]);
 
   const handleResetForm = () => {
     reset(defaultValues);
@@ -81,8 +79,6 @@ export const ProfilePage = () => {
     setIsOpenAttentionModal(false);
   };
 
-  const handleOnClick = () => setIsShowOptions(!isShowOptions);
-
   const onSubmit = async (input: ProfileEditorFormData) => {
     try {
       const updatedUser: EditProfileRequest = {
@@ -90,11 +86,11 @@ export const ProfilePage = () => {
         email: input.email ? input.email : "",
         avatarUrl: updatedAvatarUrl,
       };
-      setUpdateError(null);
+      setUpdatedError(null);
       await update(updatedUser);
     } catch (error) {
       console.log(error);
-      setUpdateError("Не удалось обновить данные");
+      setUpdatedError("Не удалось обновить данные");
     }
   };
 
@@ -108,100 +104,22 @@ export const ProfilePage = () => {
           className={styles.avatar__img}
         />
         <div className={styles.wrap__edit_btn}>
-          <EditButton onClick={handleOnClick} />
+          <EditButton onClick={() => setIsShowOptions(!isShowOptions)} />
           {isShowOptions && (
             <AvatarOptions setAvatarUrl={setUpdatedAvatarUrl} />
           )}
         </div>
       </div>
       <FormProvider {...methods}>
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className={styles.profile__form}
-        >
-          <TextController
-            name="firstName"
-            control={control}
-            description="Имя"
-            placeholder="Write your firstname here"
-          />
-          <TextController
-            name="lastName"
-            control={control}
-            description="Фамилия"
-            placeholder="Write your lastname here"
-          />
-          <TextController
-            name="middleName"
-            control={control}
-            description="Отчество"
-            placeholder="Write your middlename here"
-          />
-          <DateController
-            name="birthDate"
-            control={control}
-            placeholder="01.01.1970"
-            description="Дата рождения"
-          />
-          <Controller
-            name="gender"
-            control={control}
-            render={({ field }) => (
-              <>
-                <p>Выберите пол</p>
-                <div className={styles.form__select_gender}>
-                  <RadioButton
-                    id="male"
-                    value={GenderType.Male}
-                    content="Мужской"
-                    field={field}
-                  />
-                  <RadioButton
-                    id="female"
-                    value={GenderType.Female}
-                    content="Женский"
-                    field={field}
-                  />
-                </div>
-              </>
-            )}
-          />
-          <EmailController
-            name="email"
-            control={control}
-            placeholder="Write your email here"
-          />
-          <PhoneNumberController
-            name="phone"
-            control={control}
-            placeholder="+71234567890"
-          />
-          <TextController
-            name="country"
-            control={control}
-            description="Страна"
-            placeholder="Write your country here"
-          />
-          {updateError && (
-            <span className={styles.form__error_msg}>{updateError}</span>
-          )}
-          <div className={styles.edit__profile_btns}>
-            <Button
-              type="button"
-              content="Отменить"
-              isPrimary={false}
-              disabled={!isDirty}
-              onClick={() => setIsOpenAttentionModal(true)}
-            />
-            <Button content="Сохранить" disabled={!isDirty} />
-          </div>
-          {isOpenAttentionModal && (
-            <CloseAttentionModal
-              onReset={handleResetForm}
-              onSave={handleSaveChanges}
-            />
-          )}
-        </form>
+        <EditProfileForm
+          onSubmit={onSubmit}
+          isOpenAttentionModal={isOpenAttentionModal}
+          updatedError={updatedError}
+          hasTouchedFields={hasTouchedFields}
+          onOpenModal={() => setIsOpenAttentionModal(true)}
+          onResetForm={handleResetForm}
+          onSaveChanges={handleSaveChanges}
+        />
       </FormProvider>
     </div>
   );

@@ -1,15 +1,17 @@
-import { useState, type FC } from "react";
-
-import type { IconButtonType } from "../IconButtonType";
+import { useState, type ComponentProps, type FC } from "react";
 
 import styles from "../IconButton.module.scss";
 
-export const DropdownButton: FC<IconButtonType> = ({ onClick = () => {} }) => {
+export interface DropdownButtonProps extends ComponentProps<"button"> {
+  onSwitchProps: () => void;
+}
+
+export const DropdownButton: FC<DropdownButtonProps> = ({ onSwitchProps }) => {
   const [isShowDetails, setIsShowDetails] = useState(false);
 
   const handleOnClick = () => {
     setIsShowDetails(!isShowDetails);
-    onClick();
+    onSwitchProps();
   };
 
   return (

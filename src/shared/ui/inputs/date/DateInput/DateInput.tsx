@@ -1,6 +1,6 @@
 import type { FieldPath } from "react-hook-form";
 
-import type { InputData, InputType } from "../InputType";
+import type { InputData, InputType } from "../../InputType";
 
 import commonStyles from "../Input.module.scss";
 import dateStyles from "./DateInput.module.scss";

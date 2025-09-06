@@ -1,10 +1,8 @@
-import type { FC } from "react";
-
-import type { IconButtonType } from "../IconButtonType";
+import type { ComponentProps, FC } from "react";
 
 import styles from "../IconButton.module.scss";
 
-export const ShareButton: FC<IconButtonType> = ({
+export const ShareButton: FC<ComponentProps<"button">> = ({
   type = "button",
   disabled = false,
   onClick = () => {},

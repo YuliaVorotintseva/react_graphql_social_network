@@ -1,7 +1,7 @@
 import { Controller } from "react-hook-form";
 
-import type { ControllerType, ControlType } from "../ControllerType";
-import { Input } from "../../../ui/inputs/default/Input";
+import type { ControllerType, ControlType } from "../../ControllerType";
+import { Input } from "../Input/Input";
 
 export const PhoneNumberController = <T extends ControlType>({
   name,

@@ -6,11 +6,9 @@ $secondary-bg: var(--font-primary-contrast-color);
 @mixin button-base {
   border: 1px solid $primary-bg;
   border-radius: 8px;
-  padding: 12px;
   font-family: var(--font-family-main);
   font-size: var(--font-size-sm);
   font-weight: 500;
-  height: 44px;
   transition: all 0.2s ease-in-out;
   cursor: pointer;
 
@@ -73,9 +71,11 @@ $secondary-bg: var(--font-primary-contrast-color);
 }
 
 .small {
-  width: 164px;
+  padding: 12px 4vw;
+  max-width: 11.4vw;
 }
 
 .large {
-  width: 343px;
+  padding: 12px 10.2vw;
+  max-width: 90.2vw;
 }

@@ -8,7 +8,7 @@ import type {
   RegistrationFirstStepData,
   RegistrationSecondStepFormData,
 } from "../../../../shared/types/types";
-import { useLogup } from "../../api/useLogup";
+import { useLogup } from "../../modal/useLogup";
 
 import styles from "../styles/AuthForm.module.scss";
 

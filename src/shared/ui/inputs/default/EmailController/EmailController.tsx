@@ -1,7 +1,7 @@
 import { Controller } from "react-hook-form";
 
-import { Input } from "../../../ui/inputs/default/Input";
-import type { ControllerType, ControlType } from "../ControllerType";
+import { Input } from "../Input/Input";
+import type { ControllerType, ControlType } from "../../ControllerType";
 
 export const EmailController = <T extends ControlType>({
   name,

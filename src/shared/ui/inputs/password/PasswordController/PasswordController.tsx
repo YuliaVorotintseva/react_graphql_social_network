@@ -1,7 +1,7 @@
 import { Controller } from "react-hook-form";
 
-import type { ControllerType, ControlType } from "../ControllerType";
-import { PasswordInput } from "../../../ui/inputs/password/PasswordInput";
+import type { ControllerType, ControlType } from "../../ControllerType";
+import { PasswordInput } from "../PasswordInput/PasswordInput";
 
 export const PasswordController = <T extends ControlType>({
   name,

@@ -7,23 +7,27 @@ export const useFileUpload = () => {
   const [progress, setProgress] = useState(0);
 
   const uploadFile = async (file: File, type: "AVATARS" | "POSTS") => {
+    const loadingStage = 10;
+    const finalLoadingStage = 90;
+    const completeLoadingStage = 100;
+
     setIsUploading(true);
     setProgress(0);
 
     try {
       const progressInterval = setInterval(() => {
         setProgress((prev) => {
-          if (prev >= 90) {
+          if (prev >= finalLoadingStage) {
             clearInterval(progressInterval);
-            return 90;
+            return finalLoadingStage;
           }
-          return prev + 10;
+          return prev + loadingStage;
         });
       }, 200);
 
       const clearUrl = await getClearUrl(type, file);
       clearInterval(progressInterval);
-      setProgress(100);
+      setProgress(completeLoadingStage);
 
       return clearUrl;
     } catch (error) {

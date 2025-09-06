@@ -10,8 +10,6 @@ export const ProfileInfo = () => {
   const [isShowOptions, setIsShowOptions] = useState(false);
   const { user } = useAuth();
 
-  const handleOnClick = () => setIsShowOptions(!isShowOptions);
-
   return (
     <div className={styles.wrap__profile}>
       <div className={styles.profile__info}>
@@ -21,7 +19,9 @@ export const ProfileInfo = () => {
           className={styles.profile__avatar}
         />
         <span>{`${user?.firstName || "unknown"} ${user?.lastName || "unknown"}`}</span>
-        <DropdownButton onClick={handleOnClick} />
+        <DropdownButton
+          onSwitchProps={() => setIsShowOptions(!isShowOptions)}
+        />
       </div>
       {isShowOptions && <ProfileOptions />}
     </div>

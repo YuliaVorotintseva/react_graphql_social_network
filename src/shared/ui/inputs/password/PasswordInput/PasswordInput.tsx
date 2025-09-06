@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import type { FieldPath } from "react-hook-form";
 
-import type { InputData, InputType } from "../InputType";
-import { ShowPasswordButton } from "../../buttons/icons/show/ShowPasswordButton";
+import type { InputData, InputType } from "../../InputType";
+import { ShowPasswordButton } from "../../../buttons/icons/show/ShowPasswordButton";
 
 import styles from "../Input.module.scss";
 
