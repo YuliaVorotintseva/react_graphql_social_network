@@ -1,4 +1,5 @@
 fragment UserFragment on UserModel {
+  id
   avatarUrl
   firstName
   lastName
@@ -8,4 +9,6 @@ fragment UserFragment on UserModel {
   email
   birthDate
   country
+  createdAt
+  updatedAt
 }
