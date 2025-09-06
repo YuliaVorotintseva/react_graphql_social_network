@@ -1,0 +1,43 @@
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.post__card {
+  @include flex-column;
+
+  padding: 24px 40px 32px;
+}
+
+.card__header {
+  @include flex-row;
+}
+
+.author__data {
+  @include flex-column;
+}
+
+.avatar {
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+}
+
+.post_data {
+  @include flex-column;
+
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.card__footer {
+  @include flex-row;
+
+  justify-content: space-between;
+  gap: 24px;
+}
