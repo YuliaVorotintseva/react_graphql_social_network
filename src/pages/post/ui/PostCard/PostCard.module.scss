@@ -12,10 +12,26 @@
   @include flex-column;
 
   padding: 24px 40px 32px;
+  background-color: var(--background-primary-color);
+  border-radius: 20px;
+  font-family: var(--font-family-main);
 }
 
 .card__header {
   @include flex-row;
+
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: var(--font-size-base);
+}
+
+.card__header p {
+  font-weight: 500;
+}
+
+.card__header span {
+  font-weight: 400;
+  color: var(--font-tertiary-color);
 }
 
 .author__data {
@@ -38,6 +54,7 @@
 .card__footer {
   @include flex-row;
 
+  margin-top: 16px;
   justify-content: space-between;
   gap: 24px;
 }

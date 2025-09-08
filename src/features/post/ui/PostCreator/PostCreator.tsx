@@ -5,7 +5,7 @@ import { useFileUpload } from "../../../../shared/api/fetcher/useFileUpload";
 import type { CreatePostRequest } from "../../../../shared/types/api-types";
 import { PostCreateForm } from "./PostCreateForm/PostCreateForm";
 import type { PostCreatorFormData } from "./PostCreatorFormData";
-import { useCreate } from "../../modal/useCreate";
+import { useCreatePost } from "../../modal/useCreatePost";
 
 import styles from "./PostCreator.module.scss";
 
@@ -13,7 +13,7 @@ export const PostCreator = () => {
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
   const [hasTouchedFields, setHasTouchedFields] = useState(false);
   const { uploadFile } = useFileUpload();
-  const createPost = useCreate();
+  const createPost = useCreatePost();
 
   const defaultValues: PostCreatorFormData = {
     title: "",

@@ -3,13 +3,13 @@ import {
   type CreatePostRequest,
 } from "../../../shared/types/api-types";
 
-export const useCreate = () => {
+export const useCreatePost = () => {
   const [createPostMutation] = useCreatePostMutation();
 
   return async (input: CreatePostRequest) => {
     const { data } = await createPostMutation({ variables: { input } });
     if (!data) {
-      throw new Error("Login failed: no data received");
+      throw new Error("Creation failed: no data received");
     }
   };
 };
