@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
-import type { FieldPath } from "react-hook-form";
+import type { FieldPath, FieldValues } from "react-hook-form";
 
-import type { InputData, InputType } from "../../InputType";
 import { ShowPasswordButton } from "../../../buttons/icons/show/ShowPasswordButton";
+import type { InputProps } from "../../InputType";
 
 import styles from "../../Input.module.scss";
 
-export const PasswordInput = <T extends InputData, K extends FieldPath<T>>({
+export const PasswordInput = <T extends FieldValues, K extends FieldPath<T>>({
   field,
   error,
   description,
   placeholder,
-}: InputType<T, K>) => {
+}: InputProps<T, K>) => {
   const [showPassword, setShowPassword] = useState(false);
   const [isValid, setIsValid] = useState(true);
 
