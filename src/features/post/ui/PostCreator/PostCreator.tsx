@@ -1,23 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
-import { CloseAttentionModal } from "../../../../shared/ui/modals/CloseAttentionModal/CloseAttentionModal";
-import { TextController } from "../../../../shared/ui/inputs/default/TextController/TextController";
-import { DragAndDropImgInput } from "../../../../shared/ui/inputs/dragAndDrop/DragAndDropImgInput";
 import { useFileUpload } from "../../../../shared/api/fetcher/useFileUpload";
 import type { CreatePostRequest } from "../../../../shared/types/api-types";
-import { Button } from "../../../../shared/ui/buttons/primary/Button";
+import { PostCreateForm } from "./PostCreateForm/PostCreateForm";
+import type { PostCreatorFormData } from "./PostCreatorFormData";
 import { useCreate } from "../../modal/useCreate";
 
 import styles from "./PostCreator.module.scss";
 
-export type PostCreatorFormData = {
-  title: string;
-  description: string;
-};
-
 export const PostCreator = () => {
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
+  const [hasTouchedFields, setHasTouchedFields] = useState(false);
   const { uploadFile } = useFileUpload();
   const createPost = useCreate();
 
@@ -34,9 +28,12 @@ export const PostCreator = () => {
   const {
     handleSubmit,
     reset,
-    control,
-    formState: { isDirty },
+    formState: { touchedFields },
   } = methods;
+
+  useEffect(() => {
+    setHasTouchedFields(Object.keys(touchedFields).length > 0);
+  }, [touchedFields]);
 
   const onSubmit = async (input: PostCreatorFormData) => {
     try {
@@ -69,40 +66,15 @@ export const PostCreator = () => {
   return (
     <div className={styles.post__creator}>
       <FormProvider {...methods}>
-        <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-          <h2 className={styles.post__info}>Создание поста</h2>
-          <div className={styles.form__inputs}>
-            <TextController
-              name="title"
-              control={control}
-              placeholder="Придумайте название для своего поста"
-              description="Заголовок"
-            />
-            <DragAndDropImgInput onUpload={handleImgUpload} />
-            <TextController
-              name="description"
-              control={control}
-              placeholder="Придумайте описание для своего поста"
-              description="Описание"
-            />
-          </div>
-          <div className={styles.post__btns}>
-            <Button
-              type="button"
-              isPrimary={false}
-              content="Отменить"
-              disabled={!isDirty}
-              onClick={() => setIsOpenAttentionModal(true)}
-            />
-            <Button content="Сохранить" disabled={!isDirty} />
-          </div>
-          {isOpenAttentionModal && (
-            <CloseAttentionModal
-              onReset={handleOnReset}
-              onSave={handleOnSave}
-            />
-          )}
-        </form>
+        <PostCreateForm
+          onSubmit={onSubmit}
+          onImgUpload={handleImgUpload}
+          onReset={handleOnReset}
+          onSave={handleOnSave}
+          onOpenModal={() => setIsOpenAttentionModal(true)}
+          isOpenAttentionModal={isOpenAttentionModal}
+          hasTouchedFields={hasTouchedFields}
+        />
       </FormProvider>
     </div>
   );
