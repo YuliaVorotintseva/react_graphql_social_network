@@ -6,7 +6,7 @@ import { DateController } from "../../../../shared/ui/inputs/date/DateController
 import { RadioButton } from "../../../../shared/ui/buttons/radio/RadioButton";
 import { EmailController } from "../../../../shared/ui/inputs/default/EmailController/EmailController";
 import { PhoneNumberController } from "../../../../shared/ui/inputs/default/PhoneNumberController/PhoneNumberController";
-import type { ProfileEditorFormData } from "../../../../pages/profile/ui/ProfilePage/ProfilePage";
+import type { ProfileEditorFormData } from "../../../../pages/profile/ui/ProfilePage/ProfileEditorFormData";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { GenderType } from "../../../../shared/types/api-types";
 import { CloseAttentionModal } from "../../../../shared/ui/modals/CloseAttentionModal/CloseAttentionModal";

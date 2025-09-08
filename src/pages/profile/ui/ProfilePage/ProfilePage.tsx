@@ -3,6 +3,7 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { AvatarOptions } from "./AvatarOptions/AvatarOptions";
 import { GenderType } from "../../../../shared/types/api-types";
+import type { ProfileEditorFormData } from "./ProfileEditorFormData";
 import { useUpdate } from "../../../../features/user/modal/useUpdate";
 import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
 import { EditButton } from "../../../../shared/ui/buttons/edit/EditButton";
@@ -10,18 +11,6 @@ import type { EditProfileRequest } from "../../../../shared/types/api-types";
 import { EditProfileForm } from "../../../../features/user/ui/EditProfileForm/EditProfileForm";
 
 import styles from "./ProfilePage.module.scss";
-
-export type ProfileEditorFormData = {
-  avatarUrl?: string;
-  firstName?: string;
-  lastName?: string;
-  middleName?: string;
-  phone?: string;
-  gender?: GenderType;
-  email?: string;
-  birthDate?: string;
-  country?: string;
-};
 
 export const ProfilePage = () => {
   const { user } = useAuth();
