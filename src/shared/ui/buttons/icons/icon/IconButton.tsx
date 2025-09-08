@@ -1,13 +1,13 @@
-import type { ComponentProps, FC } from "react";
+import type { ComponentProps, FC, ReactNode } from "react";
 
 import styles from "../IconButton.module.scss";
 
 interface IconButtonProps extends ComponentProps<"button"> {
-  svgUrl: string;
+  svgIcon: ReactNode;
 }
 
 export const IconButton: FC<IconButtonProps> = ({
-  svgUrl,
+  svgIcon,
   type = "button",
   disabled = false,
   onClick = () => {},
@@ -18,6 +18,6 @@ export const IconButton: FC<IconButtonProps> = ({
     disabled={disabled}
     onClick={onClick}
   >
-    <img src={svgUrl} alt="btn" />
+    {svgIcon}
   </button>
 );
