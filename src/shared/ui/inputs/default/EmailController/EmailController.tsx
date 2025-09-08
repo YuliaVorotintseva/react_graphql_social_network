@@ -1,14 +1,14 @@
-import { Controller } from "react-hook-form";
+import { Controller, type FieldValues } from "react-hook-form";
 
 import { Input } from "../Input/Input";
-import type { ControllerType, ControlType } from "../../ControllerType";
+import type { ControllerProps } from "../../ControllerProps";
 
-export const EmailController = <T extends ControlType>({
+export const EmailController = <T extends FieldValues>({
   name,
   control,
   placeholder,
   description = "Email",
-}: ControllerType<T>) => (
+}: ControllerProps<T>) => (
   <Controller
     name={name}
     control={control}
