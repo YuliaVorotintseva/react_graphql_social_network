@@ -1,8 +1,13 @@
 import { useState, type FC } from "react";
 
+import {
+  type PostIdRequest,
+  type PostModel,
+} from "../../../../shared/types/api-types";
 import { IconButton } from "../../../../shared/ui/buttons/icons/icon/IconButton";
 import { LinkCopyModal } from "./LinkCopyModal/LinkCopyModal";
-import { type PostModel } from "../../../../shared/types/api-types";
+import { useUnlikePost } from "../../modal/useUnlikePost";
+import { useLikePost } from "../../modal/useLikePost";
 
 import styles from "./PostCard.module.scss";
 
@@ -13,6 +18,8 @@ type PostCardProps = {
 export const PostCard: FC<PostCardProps> = ({ post }) => {
   const [isOpenCopyLinkModal, setIsOpenCopyLinkModal] = useState(false);
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
+  const unlikePost = useUnlikePost();
+  const likePost = useLikePost();
 
   const defaultMediaUrl = "src/shared/icons/img.svg";
   const defaultAvatarUrl = "src/shared/icons/person.svg";
@@ -77,7 +84,17 @@ export const PostCard: FC<PostCardProps> = ({ post }) => {
 
   const handleOnClickShare = () => setIsOpenCopyLinkModal(!isOpenCopyLinkModal);
 
-  const handleOnClickLike = () => {};
+  const handleOnClickLike = async (input: PostIdRequest) => {
+    try {
+      if (post.isLiked) {
+        await unlikePost(input);
+      } else {
+        await likePost(input);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <div className={styles.post__card}>
@@ -116,7 +133,7 @@ export const PostCard: FC<PostCardProps> = ({ post }) => {
       <div className={styles.card__footer}>
         <IconButton
           svgIcon={post.isLiked ? svgLikeIcon : svgEmptyLikeIcon}
-          onClick={handleOnClickLike}
+          onClick={async () => handleOnClickLike({ id: post.id })}
         />
         <IconButton svgIcon={svgShareIcon} onClick={handleOnClickShare} />
       </div>

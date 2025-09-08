@@ -1,5 +1,5 @@
 mutation UnlikePost($input: PostIdRequest!) {
-    postUnlike(input: $input) {
-        ...PostFragment
-    }
+  postUnlike(input: $input) {
+    ...PostFragment
+  }
 }
