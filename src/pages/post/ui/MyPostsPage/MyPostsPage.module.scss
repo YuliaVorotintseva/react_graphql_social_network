@@ -1,0 +1,54 @@
+@mixin flex-column-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-row-wrap {
+  display: flex;
+  flex-direction: row;
+}
+
+.wrap {
+  @include flex-column-wrap;
+
+  gap: 24px;
+  width: 51.6vw;
+  margin: 24px auto;
+  font-family: var(--font-family-main);
+}
+
+.create__post {
+  @include flex-row-wrap;
+
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 18px;
+  padding: 16px 40px;
+  background-color: var(--background-primary-color);
+}
+
+.avatar {
+  @include flex-row-wrap;
+
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar p {
+  font-weight: 400;
+  color: var(--font-tertiary-color);
+  font-size: var(--font-size-base);
+}
+
+.avatar__img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.posts {
+  @include flex-column-wrap;
+
+  gap: 24px;
+}

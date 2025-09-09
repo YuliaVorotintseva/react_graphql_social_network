@@ -9,6 +9,8 @@ import { PostCreator } from "../features/post/ui/PostCreator/PostCreator";
 import { ROUTES } from "../shared/config/routes";
 import { useAuth } from "./contexts/AuthContext/useAuth";
 import { AuthLayout } from "../widgets/Layout/ui/AuthLayout/AuthLayout";
+import { FavoritePostsPage } from "../pages/post/ui/FavoritePostsPage/FavoritePostsPage";
+import { MyPostsPage } from "../pages/post/ui/MyPostsPage/MyPostsPage";
 
 export const Router = () => {
   const { user } = useAuth();
@@ -31,6 +33,8 @@ export const Router = () => {
               <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
               <Route path={ROUTES.POSTS} element={<MainPostsPage />} />
               <Route path={ROUTES.POSTS_CREATE} element={<PostCreator />} />
+              <Route path={ROUTES.FAVORITES} element={<FavoritePostsPage />} />
+              <Route path={ROUTES.MY_POSTS} element={<MyPostsPage />} />
             </>
           )}
           <Route path="*" element={user ? <MainPostsPage /> : <LogInForm />} />

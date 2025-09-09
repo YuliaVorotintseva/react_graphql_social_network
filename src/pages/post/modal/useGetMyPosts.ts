@@ -1,9 +1,12 @@
-import { useFindMyPostsQuery } from "../../../shared/types/api-types";
+import {
+  useFindMyPostsQuery,
+  type FindMyPostsRequest,
+} from "../../../shared/types/api-types";
 
-export const useGetMyPosts = () => {
-  const { data } = useFindMyPostsQuery();
-  if (!data || !data.myPosts.data) {
-    throw new Error("Search failed: no data received");
+export const useGetMyPosts = (variables: FindMyPostsRequest) => {
+  const { data } = useFindMyPostsQuery({ variables });
+  if (data && data.myPosts.data) {
+    return data.myPosts.data;
   }
-  return data.myPosts.data;
+  return null;
 };

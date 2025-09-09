@@ -6,6 +6,6 @@ export const ROUTES = {
   PROFILE_EDIT: "/profile/edit",
   POSTS: "/posts",
   POSTS_CREATE: "/posts/create",
-  FAVORITES: "favorites",
+  FAVORITES: "/favorites",
   MY_POSTS: "/myposts",
 };
