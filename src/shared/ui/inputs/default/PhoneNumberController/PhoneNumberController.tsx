@@ -24,10 +24,10 @@ export const PhoneNumberController = <T extends FieldValues>({
     }}
     render={({ field, fieldState: { error, isTouched } }) => (
       <Input
+        {...field}
         type="tel"
         error={error}
         isTouched={isTouched}
-        field={field}
         description={description}
         placeholder={placeholder}
       />

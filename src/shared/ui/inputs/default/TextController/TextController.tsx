@@ -21,7 +21,7 @@ export const TextController = <T extends FieldValues>({
         isTouched={isTouched}
         description={description}
         placeholder={placeholder}
-        field={field}
+        {...field}
       />
     )}
   />

@@ -26,7 +26,7 @@ export const EmailController = <T extends FieldValues>({
         isTouched={isTouched}
         description={description}
         placeholder={placeholder}
-        field={field}
+        {...field}
       />
     )}
   />

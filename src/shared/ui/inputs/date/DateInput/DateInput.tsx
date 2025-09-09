@@ -1,15 +1,15 @@
-import type { FieldPath, FieldValues } from "react-hook-form";
+import type { FC } from "react";
 
-import type { InputProps } from "../../InputType";
+import type { InputProps } from "../../InputProps";
 
 import commonStyles from "../../Input.module.scss";
 import dateStyles from "./DateInput.module.scss";
 
-export const DateInput = <T extends FieldValues, K extends FieldPath<T>>({
+export const DateInput: FC<InputProps> = ({
   placeholder,
   description,
-  field,
-}: InputProps<T, K>) => (
+  ...field
+}) => (
   <label className={commonStyles.form__label}>
     {description}
     <input

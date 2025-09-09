@@ -42,7 +42,7 @@ export const PasswordController = <T extends FieldValues>({
         isTouched={isTouched}
         description={description}
         placeholder={placeholder}
-        field={field}
+        {...field}
       />
     )}
   />

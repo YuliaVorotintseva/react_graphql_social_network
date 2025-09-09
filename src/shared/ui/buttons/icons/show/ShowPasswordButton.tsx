@@ -49,7 +49,6 @@ export const ShowPasswordButton: FC<ShowPasswordButtonProps> = ({
         >
           <path
             d="M1.05186 8.8224C0.982778 8.61513 0.982712 8.39073 1.05167 8.18343C2.44004 4.00972 6.3771 1 11.0171 1C15.655 1 19.5905 4.00692 20.9806 8.1776C21.0497 8.38487 21.0498 8.60927 20.9808 8.81658C19.5925 12.9903 15.6554 16 11.0154 16C6.37751 16 2.44195 12.9931 1.05186 8.8224Z"
-            fill="currentColor"
             strokeWidth="1.2"
             strokeLinecap="round"
             strokeLinejoin="round"

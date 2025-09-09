@@ -1,19 +1,18 @@
-import { useEffect, useState } from "react";
-import type { FieldPath, FieldValues } from "react-hook-form";
+import { useEffect, useState, type FC } from "react";
 
 import { getIcon } from "../../util/getIcon";
-import type { InputProps } from "../../InputType";
+import type { InputProps } from "../../InputProps";
 
 import styles from "../../Input.module.scss";
 
-export const Input = <T extends FieldValues, K extends FieldPath<T>>({
+export const Input: FC<InputProps> = ({
   type = "text",
   error,
   isTouched,
   description,
   placeholder,
-  field,
-}: InputProps<T, K>) => {
+  ...field
+}) => {
   const [isValid, setIsValid] = useState(true);
 
   useEffect(() => {
