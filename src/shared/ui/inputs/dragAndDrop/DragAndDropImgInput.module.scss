@@ -1,10 +1,7 @@
 .wrap {
-  width: 46vw;
-  height: 346px;
-  border: 1px dashed var(--border-light-color);
-  border-radius: 18px;
-  overflow: hidden;
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .drop__area {
@@ -14,9 +11,12 @@
   align-items: center;
   gap: 18px;
   width: 100%;
-  height: 100%;
+  height: 346px;
   box-sizing: border-box;
   position: relative;
+  border: 1px dashed var(--border-light-color);
+  border-radius: 18px;
+  overflow: hidden;
   font-size: var(--font-size-base);
   color: var(--font-third-color);
 }
@@ -39,6 +39,7 @@
   background-color: transparent;
   color: transparent;
   font-size: var(--font-size-base);
+  cursor: pointer;
 }
 
 .reset__btn:hover {

@@ -11,6 +11,7 @@ import styles from "./PostCreateForm.module.scss";
 
 type PostCreateFormProps = {
   title: string;
+  progress: number;
   onSubmit: (input: PostCreatorFormData) => void;
   onImgUpload: (file: File) => void;
   onReset: () => void;
@@ -22,6 +23,7 @@ type PostCreateFormProps = {
 
 export const PostCreateForm: FC<PostCreateFormProps> = ({
   title,
+  progress = 0,
   onSubmit,
   onImgUpload,
   isOpenAttentionModal,
@@ -42,7 +44,7 @@ export const PostCreateForm: FC<PostCreateFormProps> = ({
           placeholder="Придумайте название для своего поста"
           description="Заголовок"
         />
-        <DragAndDropImgInput onUpload={onImgUpload} />
+        <DragAndDropImgInput onUpload={onImgUpload} progress={progress} />
         <TextController
           name="description"
           control={control}

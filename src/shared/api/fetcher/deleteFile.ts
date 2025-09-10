@@ -7,7 +7,7 @@ export const deleteFile = async (
 ) => {
   try {
     await fetch(
-      `${REQUEST_URL}/v1/aws/delete-s3-file?fileCategory=${fileCategory}&fileKey=${fileUrl}`,
+      `${REQUEST_URL}v1/aws/delete-s3-file?fileCategory=${fileCategory}&fileKey=${fileUrl}`,
       {
         method: "DELETE",
         headers: getHeaders(),

@@ -12,7 +12,7 @@ import styles from "./PostCreator.module.scss";
 export const PostCreator = () => {
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
   const [hasTouchedFields, setHasTouchedFields] = useState(false);
-  const { uploadFile } = useFileUpload();
+  const { uploadFile, progress } = useFileUpload();
   const createPost = useCreatePost();
 
   const defaultValues: PostCreatorFormData = {
@@ -68,6 +68,7 @@ export const PostCreator = () => {
       <FormProvider {...methods}>
         <PostCreateForm
           title="Создание поста"
+          progress={progress}
           onSubmit={onSubmit}
           onImgUpload={handleImgUpload}
           onReset={handleOnReset}

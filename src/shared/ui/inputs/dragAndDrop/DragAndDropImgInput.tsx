@@ -7,13 +7,16 @@ import {
 } from "react";
 
 import styles from "./DragAndDropImgInput.module.scss";
+import { ProgressBar } from "../progressBar/ProgressBar";
 
 export type DropAndUploadImgInputProps = {
   onUpload: (file: File) => void;
+  progress: number;
 };
 
 export const DragAndDropImgInput: FC<DropAndUploadImgInputProps> = ({
   onUpload,
+  progress,
 }) => {
   const [error, setError] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -122,7 +125,7 @@ export const DragAndDropImgInput: FC<DropAndUploadImgInputProps> = ({
           </>
         )}
       </div>
-
+      {progress > 0 && <ProgressBar progress={progress} />}
       {error && <span className={styles.error}>{error}</span>}
     </div>
   );
