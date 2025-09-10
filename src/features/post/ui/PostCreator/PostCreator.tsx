@@ -67,6 +67,7 @@ export const PostCreator = () => {
     <div className={styles.post__creator}>
       <FormProvider {...methods}>
         <PostCreateForm
+          title="Создание поста"
           onSubmit={onSubmit}
           onImgUpload={handleImgUpload}
           onReset={handleOnReset}

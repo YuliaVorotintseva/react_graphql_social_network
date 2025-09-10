@@ -10,6 +10,7 @@ import { CloseAttentionModal } from "../../../../../shared/ui/modals/CloseAttent
 import styles from "./PostCreateForm.module.scss";
 
 type PostCreateFormProps = {
+  title: string;
   onSubmit: (input: PostCreatorFormData) => void;
   onImgUpload: (file: File) => void;
   onReset: () => void;
@@ -20,6 +21,7 @@ type PostCreateFormProps = {
 };
 
 export const PostCreateForm: FC<PostCreateFormProps> = ({
+  title,
   onSubmit,
   onImgUpload,
   isOpenAttentionModal,
@@ -32,7 +34,7 @@ export const PostCreateForm: FC<PostCreateFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className={styles.form}>
-      <h2 className={styles.post__info}>Создание поста</h2>
+      <h2 className={styles.post__info}>{title}</h2>
       <div className={styles.form__inputs}>
         <TextController
           name="title"
