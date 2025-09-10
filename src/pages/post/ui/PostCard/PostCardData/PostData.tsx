@@ -1,24 +1,19 @@
 import { useState, type FC } from "react";
 import { useNavigate } from "react-router-dom";
 
-import type {
-  PostIdRequest,
-  PostModel,
-} from "../../../../../shared/types/api-types";
-import { IconButton } from "../../../../../shared/ui/buttons/icons/icon/IconButton";
+import { DeleteAttentionModal } from "../DeleteAttentionModal/DeleteAttentionModal";
 import { LinkCopyModal } from "../LinkCopyModal/LinkCopyModal";
 import { useDeletePost } from "../../../modal/useDeletePost";
 import { useUnlikePost } from "../../../modal/useUnlikePost";
 import { useLikePost } from "../../../modal/useLikePost";
-import { CloseIcon } from "../../../../../shared/assets/icons/CloseIcon";
-import { ShareIcon } from "../../../../../shared/assets/icons/ShareIcon";
-import { DeleteIcon } from "../../../../../shared/assets/icons/DeleteIcon";
-import { EditIcon } from "../../../../../shared/assets/icons/EditIcon";
-import { LikeIcon } from "../../../../../shared/assets/icons/LikeIcon";
-import { EmptyLikeIcon } from "../../../../../shared/assets/icons/EmptyLikeIcon";
+import { getHeaderBtns } from "./getHeaderBtns";
+import { getFooterBtns } from "./getFooterBtns";
+import type {
+  PostIdRequest,
+  PostModel,
+} from "../../../../../shared/types/api-types";
 
 import styles from "../PostCard.module.scss";
-import { DeleteAttentionModal } from "../DeleteAttentionModal/DeleteAttentionModal";
 
 type PostDataProps = {
   post: PostModel;
@@ -38,7 +33,6 @@ export const PostData: FC<PostDataProps> = ({
   const unlikePost = useUnlikePost();
   const likePost = useLikePost();
   const navigate = useNavigate();
-  const path = window.location.pathname;
 
   const handleOnClickShare = () => setIsOpenCopyLinkModal(!isOpenCopyLinkModal);
 
@@ -57,63 +51,13 @@ export const PostData: FC<PostDataProps> = ({
   const handleOnClickDelete = async () => {
     try {
       await deletePost({ id: post.id });
+      setIsOpenAttentionDeleteModal(false);
     } catch (error) {
       console.log(error);
     }
   };
 
   const handleOnClickEdit = () => navigate("/posts/edit", { replace: true });
-
-  const getHeaderBtns = () => {
-    if (isDescriptionExpanded) {
-      return (
-        <div className={styles.header__btns}>
-          <IconButton svgIcon={<CloseIcon />} onClick={onClick} />
-        </div>
-      );
-    } else if (path === "/myposts") {
-      return (
-        <div className={styles.header__btns}>
-          <IconButton svgIcon={<ShareIcon />} onClick={handleOnClickShare} />
-          <IconButton
-            svgIcon={<DeleteIcon />}
-            onClick={() =>
-              setIsOpenAttentionDeleteModal(!isOpenAttentionDeleteModal)
-            }
-          />
-          <IconButton svgIcon={<EditIcon />} onClick={handleOnClickEdit} />
-        </div>
-      );
-    }
-  };
-
-  const getFooterBtns = () => {
-    if (path === "/myposts" && isDescriptionExpanded) {
-      return (
-        <div className={styles.card__footer}>
-          <IconButton svgIcon={<ShareIcon />} onClick={handleOnClickShare} />
-          <IconButton
-            svgIcon={<DeleteIcon />}
-            onClick={() =>
-              setIsOpenAttentionDeleteModal(!isOpenAttentionDeleteModal)
-            }
-          />
-          <IconButton svgIcon={<EditIcon />} onClick={handleOnClickEdit} />
-        </div>
-      );
-    }
-    if (path === "/posts") {
-      return (
-        <div className={styles.card__footer}>
-          <IconButton
-            svgIcon={post.isLiked ? <LikeIcon /> : <EmptyLikeIcon />}
-            onClick={async () => handleOnClickLike({ id: post.id })}
-          />
-          <IconButton svgIcon={<ShareIcon />} onClick={handleOnClickShare} />
-        </div>
-      );
-    }
-  };
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr);
@@ -142,7 +86,13 @@ export const PostData: FC<PostDataProps> = ({
             <span>{formatDate(post.createdAt)}</span>
           </div>
         </div>
-        {getHeaderBtns()}
+        {getHeaderBtns({
+          isDescriptionExpanded,
+          onClose: onClick,
+          onShare: handleOnClickShare,
+          onEdit: handleOnClickEdit,
+          onDelete: () => setIsOpenAttentionDeleteModal(true),
+        })}
       </div>
       <div className={styles.post_data}>
         <h3>{post.title}</h3>
@@ -158,7 +108,14 @@ export const PostData: FC<PostDataProps> = ({
           </p>
         )}
       </div>
-      {getFooterBtns()}
+      {getFooterBtns({
+        isDescriptionExpanded,
+        isLiked: post.isLiked,
+        onLike: async () => handleOnClickLike({ id: post.id }),
+        onShare: handleOnClickShare,
+        onEdit: handleOnClickEdit,
+        onDelete: () => setIsOpenAttentionDeleteModal(true),
+      })}
       {isOpenCopyLinkModal && (
         <LinkCopyModal link={post.mediaUrl} onClose={handleOnClickShare} />
       )}
