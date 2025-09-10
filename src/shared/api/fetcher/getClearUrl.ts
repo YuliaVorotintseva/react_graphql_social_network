@@ -27,7 +27,7 @@ const uploadFileToS3 = async (signedUrl: string, file: File) => {
       body: file,
     });
   } catch (error) {
-    console.error("Error uploading file to S3:", error);
+    console.error("Failed uploading file to S3:", error);
   }
 };
 
