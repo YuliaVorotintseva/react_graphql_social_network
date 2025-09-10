@@ -6,11 +6,11 @@ import type {
   FindMyPostsRequest,
 } from "../../../../shared/types/api-types";
 import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
+import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { useGetMyPosts } from "../../modal/useGetMyPosts";
 import { PostCard } from "../PostCard/PostCard";
 
 import styles from "./MyPostsPage.module.scss";
-import { Button } from "../../../../shared/ui/buttons/primary/Button";
 
 export const MyPostsPage = () => {
   const [posts, setPosts] = useState<Array<PostModel> | null>(null);
