@@ -11,6 +11,7 @@ import type { EditProfileRequest } from "../../../../shared/types/api-types";
 import { EditProfileForm } from "../../../../features/user/ui/EditProfileForm/EditProfileForm";
 
 import styles from "./ProfilePage.module.scss";
+import { Avatar } from "../../../../shared/ui/avatar/Avatar";
 
 export const ProfilePage = () => {
   const { user } = useAuth();
@@ -87,11 +88,7 @@ export const ProfilePage = () => {
     <div className={styles.profile}>
       <p className={styles.profile__info}>Мой профиль</p>
       <div className={styles.profile__avatar}>
-        <img
-          src={user?.avatarUrl || "src/shared/icons/person.svg"}
-          alt="avatar"
-          className={styles.avatar__img}
-        />
+        <Avatar avatarUrl={user?.avatarUrl} format="profile" />
         <div className={styles.wrap__edit_btn}>
           <EditButton onClick={() => setIsShowOptions(!isShowOptions)} />
           {isShowOptions && (

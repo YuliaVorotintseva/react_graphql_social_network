@@ -8,6 +8,7 @@ import {
 
 import styles from "./DragAndDropImgInput.module.scss";
 import { ProgressBar } from "../progressBar/ProgressBar";
+import { DefaultImgIcon } from "../../../assets/icons/DefaultImgIcon";
 
 export type DropAndUploadImgInputProps = {
   onUpload: (file: File) => void;
@@ -115,7 +116,7 @@ export const DragAndDropImgInput: FC<DropAndUploadImgInputProps> = ({
           </div>
         ) : (
           <>
-            <img src="src/shared/images/default_img.svg" alt="default img" />
+            <DefaultImgIcon />
             <p className={styles.info}>
               Перетащите фото сюда или{" "}
               <span className={styles.upload} onClick={triggerFileInput}>

@@ -14,6 +14,7 @@ import type {
 } from "../../../../../shared/types/api-types";
 
 import styles from "../PostCard.module.scss";
+import { Avatar } from "../../../../../shared/ui/avatar/Avatar";
 
 type PostDataProps = {
   post: PostModel;
@@ -74,13 +75,7 @@ export const PostData: FC<PostDataProps> = ({
     >
       <div className={styles.card__header}>
         <div className={styles.user__info}>
-          <img
-            src={
-              post.author.avatarUrl || "src/shared/images/default_avatar.svg"
-            }
-            alt="avatar"
-            className={styles.avatar}
-          />
+          <Avatar avatarUrl={post.author.avatarUrl} format="post" />
           <div className={styles.author__data}>
             <p>{`${post.author.firstName} ${post.author.lastName}`}</p>
             <span>{formatDate(post.createdAt)}</span>

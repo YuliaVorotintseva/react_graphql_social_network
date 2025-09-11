@@ -29,3 +29,13 @@
   width: 24.3vw;
   margin-top: 8px;
 }
+
+@media screen and (width<=380px) {
+  .profile__form {
+    gap: 16px;
+  }
+
+  .edit__profile_btns {
+    width: 100%;
+  }
+}

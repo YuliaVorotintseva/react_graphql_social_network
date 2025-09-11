@@ -1,11 +1,13 @@
 $primary-bg: var(--control-primary-color);
 $primary-selected-bg: var(--control-hover-color);
 $disabled-bg: var(--control-disabled-color);
-$secondary-bg: var(--font-primary-contrast-color);
+$secondary-bg: var(--control-alter-color);
 
 @mixin button-base {
   border: 1px solid $primary-bg;
   border-radius: 8px;
+  height: 44px;
+  line-height: 20px;
   font-family: var(--font-family-main);
   font-size: var(--font-size-sm);
   font-weight: 500;
@@ -18,7 +20,7 @@ $secondary-bg: var(--font-primary-contrast-color);
 }
 
 @mixin primary-button {
-  color: $secondary-bg;
+  color: var(--font-primary-contrast-color);
   background-color: $primary-bg;
 
   &:hover {
@@ -71,11 +73,17 @@ $secondary-bg: var(--font-primary-contrast-color);
 }
 
 .small {
-  padding: 12px 4vw;
-  max-width: 11.4vw;
+  padding: 12px;
+  width: 11.4vw;
 }
 
 .large {
-  padding: 12px 10.2vw;
+  padding: 12px;
   max-width: 90.2vw;
+}
+
+@media screen and (width<=380px) {
+  .small {
+    width: 43.2vw;
+  }
 }

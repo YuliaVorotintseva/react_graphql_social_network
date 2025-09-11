@@ -52,3 +52,21 @@
   justify-content: space-between;
   gap: 16px;
 }
+
+@media screen and (width<=380px) {
+  .modal {
+    width: 100%;
+    margin: 0;
+    margin-top: calc(100vh - 220px);
+    border-radius: 16px 16px 0 0;
+  }
+
+  .modal__content {
+    width: 100%;
+  }
+
+  .btn__close {
+    top: 16px;
+    right: 16px;
+  }
+}

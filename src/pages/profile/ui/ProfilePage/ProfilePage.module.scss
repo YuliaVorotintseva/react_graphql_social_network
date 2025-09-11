@@ -22,13 +22,6 @@
   position: relative;
 }
 
-.avatar__img {
-  width: 148px;
-  height: 148px;
-  border-radius: 50%;
-  background-color: var(--background-invert-color);
-}
-
 .form__error_msg {
   color: var(--system-error-color);
   font-size: var(--font-size-sm);
@@ -36,4 +29,22 @@
 
 .wrap__edit_btn {
   position: relative;
+}
+
+@media screen and (width<=380px) {
+  .profile {
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    align-items: normal;
+    gap: 24px;
+  }
+
+  .profile__info {
+    display: none;
+  }
+
+  .profile__avatar {
+    align-self: center;
+  }
 }

@@ -24,3 +24,9 @@
 .post__info {
   color: var(--font-secondary-contrast-color);
 }
+
+@media screen and (width<=1080px) {
+  .form h2 {
+    display: none;
+  }
+}

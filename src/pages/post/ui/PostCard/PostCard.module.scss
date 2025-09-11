@@ -20,6 +20,7 @@
 .user__info {
   @include flex-row;
 
+  align-items: center;
   gap: 12px;
   margin-bottom: 24px;
   font-size: var(--font-size-base);
@@ -49,12 +50,6 @@
 
 .author__data {
   @include flex-column;
-}
-
-.avatar {
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
 }
 
 .media {
@@ -103,4 +98,26 @@
 .card__modal {
   position: relative;
   margin: 126px 24vw;
+}
+
+@media screen and (width<=380px) {
+  .post__card {
+    padding: 24px 4.5vw;
+    border-radius: 16px;
+  }
+
+  .media {
+    width: 100%;
+    height: 212px;
+  }
+
+  .user__info {
+    margin-bottom: 20px;
+  }
+
+  .card__modal {
+    margin: 132px 4.5vw;
+    max-height: calc(100vh - 264px);
+    overflow-y: auto;
+  }
 }

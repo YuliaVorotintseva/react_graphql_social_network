@@ -35,3 +35,14 @@
 .best__posts {
   border-radius: 0 0 8px 8px;
 }
+
+@media screen and (width<=380px) {
+  .wrap__options {
+    width: 100%;
+    top: 52px;
+  }
+
+  .options__btn {
+    text-align: center;
+  }
+}

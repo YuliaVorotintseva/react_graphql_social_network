@@ -1,23 +1,39 @@
-.header {
+@mixin flex-wrap {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+}
+
+.header {
+  @include flex-wrap;
+
+  position: relative;
   padding: 0 3.3vw;
   height: 64px;
   font-family: var(--font-family-main);
   background-color: var(--background-primary-color);
 }
 
-.header__menu {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
+.header__menu_desktop {
+  @include flex-wrap;
+
+  gap: 185px;
+}
+
+.menu__settings {
+  @include flex-wrap;
+
+  gap: 40px;
+}
+
+.menu__items {
+  @include flex-wrap;
+
   gap: 93px;
 }
 
-.header__menu_a {
+.menu__item {
   font-size: var(--font-size-base);
   color: var(--font-tertiary-color);
   font-weight: 400;
@@ -27,5 +43,78 @@
   &:active {
     color: var(--font-primary-color);
     font-weight: 600;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.header__menu_mobile {
+  z-index: 10;
+  position: absolute;
+  display: none;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 64px);
+  padding: 20px 16px 16px;
+  background-color: var(--background-primary-color);
+}
+
+.menu__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.profile__info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.theme {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  height: 63px;
+  border-top: 1px solid var(--background-secondary-color);
+}
+
+.theme span {
+  color: var(--font-tertiary-color);
+}
+
+@media screen and (width<=380px) {
+  .header {
+    justify-content: center;
+  }
+
+  .header__menu_desktop {
+    display: none;
+  }
+
+  .header__menu_mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .menu__items {
+    flex-direction: column;
+    align-items: start;
+    gap: 0;
+  }
+
+  .menu__item {
+    width: 100%;
+    height: 52px;
+    align-content: center;
+    color: var(--font-primary-color);
+    border-bottom: 1px solid var(--background-secondary-color);
   }
 }

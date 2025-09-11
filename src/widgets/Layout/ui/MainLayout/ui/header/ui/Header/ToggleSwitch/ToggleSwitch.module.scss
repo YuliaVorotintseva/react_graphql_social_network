@@ -39,3 +39,19 @@ input:checked + .slider {
 input:checked + .slider::before {
   transform: translateX(10px);
 }
+
+@media screen and (width<=380px) {
+  .toggle {
+    width: 50px;
+    height: 30px;
+  }
+
+  .slider::before {
+    width: 28px;
+    height: 28px;
+  }
+
+  input:checked + .slider::before {
+    transform: translateX(20px);
+  }
+}

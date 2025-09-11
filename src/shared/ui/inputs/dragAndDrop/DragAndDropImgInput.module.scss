@@ -60,3 +60,9 @@
 .hidden {
   display: none;
 }
+
+@media screen and (width<=380px) {
+  .drop__area {
+    height: 212px;
+  }
+}

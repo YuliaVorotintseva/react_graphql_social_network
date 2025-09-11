@@ -28,7 +28,9 @@ export const LinkCopyModal: FC<LinkCopyModalProps> = ({ link, onClose }) => {
         <div className={styles.link__card}>
           <div className={styles.card__header}>
             <h3>Поделиться этим постом</h3>
-            <IconButton svgIcon={<CloseIcon />} onClick={onClose} />
+            <div className={styles.btn__close}>
+              <IconButton svgIcon={<CloseIcon />} onClick={onClose} />
+            </div>
           </div>
           <label className={styles.label}>
             Ссылка
