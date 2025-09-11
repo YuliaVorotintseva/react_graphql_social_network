@@ -41,14 +41,25 @@
   font-size: var(--font-size-base);
 }
 
-.avatar__img {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-}
-
 .posts {
   @include flex-column-wrap;
 
   gap: 24px;
+}
+
+@media screen and (width<=380px) {
+  .wrap {
+    margin: 0;
+    width: 100%;
+    gap: 16px;
+  }
+
+  .create__post {
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+
+  .posts {
+    gap: 8px;
+  }
 }

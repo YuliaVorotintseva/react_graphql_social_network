@@ -1,0 +1,19 @@
+@media screen and (width<760px) {
+  .menu {
+    position: absolute;
+    top: 20px;
+    left: 16px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background-color: transparent;
+    fill: var(--control-switch-color);
+    stroke: var(--control-switch-color);
+  }
+}
+
+@media screen and (width >= 760px) {
+  .menu {
+    display: none;
+  }
+}

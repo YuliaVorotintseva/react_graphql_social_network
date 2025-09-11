@@ -6,6 +6,7 @@ import type {
   PostModel,
 } from "../../../../shared/types/api-types";
 import { PostCard } from "../PostCard/PostCard";
+import { EmptyFavoritePostsPage } from "./EmptyPage/EmptyFavoritePostsPage";
 
 import styles from "./FavoritePostsPage.module.scss";
 
@@ -25,7 +26,11 @@ export const FavoritePostsPage = () => {
 
   return (
     <div className={styles.posts}>
-      {posts && posts.map((post) => <PostCard key={post.id} post={post} />)}
+      {posts && posts.length > 0 ? (
+        posts.map((post) => <PostCard key={post.id} post={post} />)
+      ) : (
+        <EmptyFavoritePostsPage />
+      )}
     </div>
   );
 };

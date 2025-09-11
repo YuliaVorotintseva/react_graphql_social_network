@@ -5,3 +5,11 @@
   width: 51.6vw;
   margin: 24px auto;
 }
+
+@media screen and (width<=380px) {
+  .posts {
+    margin: 0;
+    width: 100%;
+    gap: 8px;
+  }
+}

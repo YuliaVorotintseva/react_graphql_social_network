@@ -9,6 +9,8 @@ import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { useGetMyPosts } from "../../modal/useGetMyPosts";
 import { PostCard } from "../PostCard/PostCard";
+import { Avatar } from "../../../../shared/ui/avatar/Avatar";
+import { EmptyMyPostsPage } from "./EmptyPage/EmptyMyPostsPage";
 
 import styles from "./MyPostsPage.module.scss";
 
@@ -29,26 +31,28 @@ export const MyPostsPage = () => {
       setPosts(data);
     }
   }, [data]);
-
+  //Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ducimus rem hic delectus repudiandae, fugit vero. Ducimus fugit cumque porro, ex eaque omnis suscipit, aliquam eum ab ad reiciendis modi dolorem!
   return (
     <div className={styles.wrap}>
-      <div className={styles.create__post}>
-        <div className={styles.avatar}>
-          <img
-            src={user?.avatarUrl || "src/shared/icons/person.svg"}
-            alt="avatar"
-            className={styles.avatar__img}
+      {posts && posts.length > 0 && (
+        <div className={styles.create__post}>
+          <div className={styles.avatar}>
+            <Avatar avatarUrl={user?.avatarUrl} format="header" />
+            <p>{text}</p>
+          </div>
+          <Button
+            type="button"
+            content="Создать пост"
+            onClick={() => navigate("/posts/create", { replace: true })}
           />
-          <p>{text}</p>
         </div>
-        <Button
-          type="button"
-          content="Создать пост"
-          onClick={() => navigate("/posts/create", { replace: true })}
-        />
-      </div>
+      )}
       <div className={styles.posts}>
-        {posts && posts.map((post) => <PostCard key={post.id} post={post} />)}
+        {posts && posts.length > 0 ? (
+          posts.map((post) => <PostCard key={post.id} post={post} />)
+        ) : (
+          <EmptyMyPostsPage />
+        )}
       </div>
     </div>
   );
