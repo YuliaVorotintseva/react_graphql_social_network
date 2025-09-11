@@ -99,9 +99,7 @@ export const EditProfileForm: FC<EditProfileFormProps> = ({
         description="Страна"
         placeholder="Write your country here"
       />
-      {updatedError && (
-        <span className={styles.form__error_msg}>{updatedError}</span>
-      )}
+      {updatedError && <span className="error">{updatedError}</span>}
       <div className={styles.edit__profile_btns}>
         <Button
           type="button"

@@ -64,9 +64,7 @@ export const LogUpForm = () => {
       ) : (
         <LogUpSecondStepForm onSubmit={onSubmit} />
       )}
-      {logupError && (
-        <span className={styles.form__error_msg}>{logupError}</span>
-      )}
+      {logupError && <span className="error">{logupError}</span>}
     </div>
   );
 };

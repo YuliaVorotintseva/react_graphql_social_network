@@ -90,3 +90,10 @@ body {
 a {
   text-decoration: none;
 }
+
+.error {
+  font-size: var(--font-size-sm);
+  color: var(--system-error-color);
+  font-family: var(--font-family-main);
+  font-weight: 400;
+}

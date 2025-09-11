@@ -55,9 +55,7 @@ export const LogInForm = () => {
             control={control}
             placeholder="Write your password here"
           />
-          {loginError && (
-            <span className={styles.form__error_msg}>{loginError}</span>
-          )}
+          {loginError && <span className="error">{loginError}</span>}
         </div>
         <Button content="Войти" classBtnWidth="large" />
       </form>

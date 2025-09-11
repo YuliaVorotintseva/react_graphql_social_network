@@ -12,6 +12,7 @@ import styles from "./PostCreator.module.scss";
 export const PostCreator = () => {
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
   const [hasTouchedFields, setHasTouchedFields] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { uploadFile, progress } = useFileUpload();
   const createPost = useCreatePost();
 
@@ -37,6 +38,7 @@ export const PostCreator = () => {
 
   const onSubmit = async (input: PostCreatorFormData) => {
     try {
+      setError(null);
       const createdPost: CreatePostRequest = {
         ...input,
         mediaUrl,
@@ -45,6 +47,7 @@ export const PostCreator = () => {
       reset(defaultValues);
     } catch (error) {
       console.log(error);
+      setError("Не удалось создать пост");
     }
   };
 
@@ -78,6 +81,7 @@ export const PostCreator = () => {
           hasTouchedFields={hasTouchedFields}
         />
       </FormProvider>
+      {error && <span className="error">{error}</span>}
     </div>
   );
 };
