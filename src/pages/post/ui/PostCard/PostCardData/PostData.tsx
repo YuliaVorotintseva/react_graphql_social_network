@@ -2,6 +2,7 @@ import { useState, type FC } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { DeleteAttentionModal } from "../DeleteAttentionModal/DeleteAttentionModal";
+import { Avatar } from "../../../../../shared/ui/avatar/Avatar";
 import { LinkCopyModal } from "../LinkCopyModal/LinkCopyModal";
 import { useDeletePost } from "../../../modal/useDeletePost";
 import { useUnlikePost } from "../../../modal/useUnlikePost";
@@ -14,7 +15,6 @@ import type {
 } from "../../../../../shared/types/api-types";
 
 import styles from "../PostCard.module.scss";
-import { Avatar } from "../../../../../shared/ui/avatar/Avatar";
 
 type PostDataProps = {
   post: PostModel;
@@ -58,7 +58,21 @@ export const PostData: FC<PostDataProps> = ({
     }
   };
 
-  const handleOnClickEdit = () => navigate("/posts/edit", { replace: true });
+  const handleOnClickEdit = () => {
+    const state = {
+      defaultValues: {
+        title: post.title,
+        description: post.description,
+      },
+      defaultMediaUrl: post.mediaUrl,
+      title: "Редактирование поста",
+    };
+
+    navigate("/posts/create", {
+      replace: true,
+      state,
+    });
+  };
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr);

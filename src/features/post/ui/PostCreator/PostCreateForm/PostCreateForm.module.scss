@@ -26,6 +26,10 @@
 }
 
 @media screen and (width<=1080px) {
+  .form {
+    height: calc(100vh - 140px);
+  }
+
   .form h2 {
     display: none;
   }

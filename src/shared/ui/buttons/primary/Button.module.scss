@@ -79,11 +79,15 @@ $secondary-bg: var(--control-alter-color);
 
 .large {
   padding: 12px;
-  max-width: 90.2vw;
+  width: 24vw;
 }
 
 @media screen and (width<=380px) {
   .small {
     width: 43.2vw;
+  }
+
+  .large {
+    width: 90.2vw;
   }
 }

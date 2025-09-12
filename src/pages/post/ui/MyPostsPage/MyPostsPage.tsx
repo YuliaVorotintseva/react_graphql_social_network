@@ -31,7 +31,7 @@ export const MyPostsPage = () => {
       setPosts(data);
     }
   }, [data]);
-  //Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ducimus rem hic delectus repudiandae, fugit vero. Ducimus fugit cumque porro, ex eaque omnis suscipit, aliquam eum ab ad reiciendis modi dolorem!
+
   return (
     <div className={styles.wrap}>
       {posts && posts.length > 0 && (
@@ -43,7 +43,19 @@ export const MyPostsPage = () => {
           <Button
             type="button"
             content="Создать пост"
-            onClick={() => navigate("/posts/create", { replace: true })}
+            onClick={() =>
+              navigate("/posts/create", {
+                replace: true,
+                state: {
+                  defaultValues: {
+                    title: "",
+                    description: "",
+                  },
+                  defaultMediaUrl: "src/shared/images/default_media.svg",
+                  title: "Создание поста",
+                },
+              })
+            }
           />
         </div>
       )}

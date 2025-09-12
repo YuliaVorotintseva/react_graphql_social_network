@@ -33,10 +33,10 @@
 
 @media screen and (width<=380px) {
   .profile {
-    margin: 0;
-    padding: 0;
-    background-color: transparent;
+    padding: 24px 4.5vw;
     align-items: normal;
+    border-radius: 0;
+    margin: 0;
     gap: 24px;
   }
 
@@ -46,5 +46,9 @@
 
   .profile__avatar {
     align-self: center;
+  }
+
+  .link__to_main {
+    display: none;
   }
 }

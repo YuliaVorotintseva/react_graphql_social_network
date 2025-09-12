@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { AvatarOptions } from "./AvatarOptions/AvatarOptions";
@@ -9,12 +10,15 @@ import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
 import { EditButton } from "../../../../shared/ui/buttons/edit/EditButton";
 import type { EditProfileRequest } from "../../../../shared/types/api-types";
 import { EditProfileForm } from "../../../../features/user/ui/EditProfileForm/EditProfileForm";
+import { LinkToAnyPage } from "../../../../shared/ui/links/LinkToAnyPage/LinkToAnyPage";
+import { Avatar } from "../../../../shared/ui/avatar/Avatar";
+import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "./ProfilePage.module.scss";
-import { Avatar } from "../../../../shared/ui/avatar/Avatar";
 
 export const ProfilePage = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [updatedError, setUpdatedError] = useState<string | null>(null);
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
   const [isShowOptions, setIsShowOptions] = useState(false);
@@ -85,28 +89,36 @@ export const ProfilePage = () => {
   };
 
   return (
-    <div className={styles.profile}>
-      <p className={styles.profile__info}>Мой профиль</p>
-      <div className={styles.profile__avatar}>
-        <Avatar avatarUrl={user?.avatarUrl} format="profile" />
-        <div className={styles.wrap__edit_btn}>
-          <EditButton onClick={() => setIsShowOptions(!isShowOptions)} />
-          {isShowOptions && (
-            <AvatarOptions setAvatarUrl={setUpdatedAvatarUrl} />
-          )}
-        </div>
-      </div>
-      <FormProvider {...methods}>
-        <EditProfileForm
-          onSubmit={onSubmit}
-          isOpenAttentionModal={isOpenAttentionModal}
-          updatedError={updatedError}
-          hasTouchedFields={hasTouchedFields}
-          onOpenModal={() => setIsOpenAttentionModal(true)}
-          onResetForm={handleResetForm}
-          onSaveChanges={handleSaveChanges}
+    <>
+      <div className={styles.link__to_main}>
+        <LinkToAnyPage
+          content="Главная"
+          onClick={() => navigate(ROUTES.POSTS, { replace: true })}
         />
-      </FormProvider>
-    </div>
+      </div>
+      <div className={styles.profile}>
+        <p className={styles.profile__info}>Мой профиль</p>
+        <div className={styles.profile__avatar}>
+          <Avatar avatarUrl={user?.avatarUrl} format="profile" />
+          <div className={styles.wrap__edit_btn}>
+            <EditButton onClick={() => setIsShowOptions(!isShowOptions)} />
+            {isShowOptions && (
+              <AvatarOptions setAvatarUrl={setUpdatedAvatarUrl} />
+            )}
+          </div>
+        </div>
+        <FormProvider {...methods}>
+          <EditProfileForm
+            onSubmit={onSubmit}
+            isOpenAttentionModal={isOpenAttentionModal}
+            updatedError={updatedError}
+            hasTouchedFields={hasTouchedFields}
+            onOpenModal={() => setIsOpenAttentionModal(true)}
+            onResetForm={handleResetForm}
+            onSaveChanges={handleSaveChanges}
+          />
+        </FormProvider>
+      </div>
+    </>
   );
 };
