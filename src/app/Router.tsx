@@ -11,7 +11,6 @@ import { useAuth } from "./contexts/AuthContext/useAuth";
 import { AuthLayout } from "../widgets/Layout/ui/AuthLayout/AuthLayout";
 import { FavoritePostsPage } from "../pages/post/ui/FavoritePostsPage/FavoritePostsPage";
 import { MyPostsPage } from "../pages/post/ui/MyPostsPage/MyPostsPage";
-import { ServerErrorLayout } from "../widgets/Layout/ui/ServerErrorLayout/ServerErrorLayout";
 
 export const Router = () => {
   const { user } = useAuth();
@@ -36,7 +35,7 @@ export const Router = () => {
             <Route path={ROUTES.MY_POSTS} element={<MyPostsPage />} />
           </Route>
         )}
-        <Route path="*" element={<ServerErrorLayout />} />
+        <Route path="*" element={user ? <MainPostsPage /> : <LogInForm />} />
       </Routes>
     </BrowserRouter>
   );

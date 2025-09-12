@@ -23,3 +23,8 @@ export interface ThemeContextProps {
   theme: "light" | "dark";
   switchTheme: () => void;
 }
+
+export interface ServerErrorContextProps {
+  serverError: string | null;
+  setServerError: (err: string | null) => void;
+}
