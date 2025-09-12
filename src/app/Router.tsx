@@ -11,6 +11,7 @@ import { useAuth } from "./contexts/AuthContext/useAuth";
 import { AuthLayout } from "../widgets/Layout/ui/AuthLayout/AuthLayout";
 import { FavoritePostsPage } from "../pages/post/ui/FavoritePostsPage/FavoritePostsPage";
 import { MyPostsPage } from "../pages/post/ui/MyPostsPage/MyPostsPage";
+import { ServerErrorLayout } from "../widgets/Layout/ui/ServerErrorLayout/ServerErrorLayout";
 
 export const Router = () => {
   const { user } = useAuth();
@@ -18,27 +19,24 @@ export const Router = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path={ROUTES.HOME}
-          element={user ? <MainLayout /> : <AuthLayout />}
-        >
-          {!user && (
-            <>
-              <Route path={ROUTES.LOGIN} element={<LogInForm />} />
-              <Route path={ROUTES.LOGUP} element={<LogUpForm />} />
-            </>
-          )}
-          {user && (
-            <>
-              <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
-              <Route path={ROUTES.POSTS} element={<MainPostsPage />} />
-              <Route path={ROUTES.POSTS_CREATE} element={<PostCreator />} />
-              <Route path={ROUTES.FAVORITES} element={<FavoritePostsPage />} />
-              <Route path={ROUTES.MY_POSTS} element={<MyPostsPage />} />
-            </>
-          )}
-          <Route path="*" element={user ? <MainPostsPage /> : <LogInForm />} />
-        </Route>
+        {!user && (
+          <Route path={ROUTES.HOME} element={<AuthLayout />}>
+            <Route index element={<LogInForm />} />
+            <Route path={ROUTES.LOGIN} element={<LogInForm />} />
+            <Route path={ROUTES.LOGUP} element={<LogUpForm />} />
+          </Route>
+        )}
+        {user && (
+          <Route path={ROUTES.HOME} element={<MainLayout />}>
+            <Route index element={<MainPostsPage />} />
+            <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+            <Route path={ROUTES.POSTS} element={<MainPostsPage />} />
+            <Route path={ROUTES.POSTS_CREATE} element={<PostCreator />} />
+            <Route path={ROUTES.FAVORITES} element={<FavoritePostsPage />} />
+            <Route path={ROUTES.MY_POSTS} element={<MyPostsPage />} />
+          </Route>
+        )}
+        <Route path="*" element={<ServerErrorLayout />} />
       </Routes>
     </BrowserRouter>
   );
