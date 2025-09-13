@@ -1,0 +1,17 @@
+.append__btn {
+  padding: 10px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  stroke: var(--icon-on-bg-color);
+  background-color: var(--control-primary-color);
+}
+
+.append__btn:hover {
+  background-color: var(--control-hover-color);
+}
+
+.append__btn:disabled {
+  background-color: var(--control-disabled-color);
+  cursor: not-allowed;
+}

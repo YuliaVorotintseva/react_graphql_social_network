@@ -9,6 +9,7 @@ import { EmptyMyPostsPage } from "./EmptyPage/EmptyMyPostsPage";
 import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "./MyPostsPage.module.scss";
+import { AppendButton } from "../../../../shared/ui/buttons/icons/append/AppendButton";
 
 export const MyPostsPage = () => {
   const navigate = useNavigate();
@@ -21,6 +22,19 @@ export const MyPostsPage = () => {
     },
   });
 
+  const handleCreatePost = () =>
+    navigate(ROUTES.POSTS_CREATE, {
+      replace: true,
+      state: {
+        defaultValues: {
+          title: "",
+          description: "",
+        },
+        defaultMediaUrl: "src/shared/images/default_media.svg",
+        title: "Создание поста",
+      },
+    });
+
   return (
     <div className={styles.wrap}>
       {data?.myPosts.data && data.myPosts.data.length > 0 && (
@@ -29,23 +43,16 @@ export const MyPostsPage = () => {
             <Avatar avatarUrl={user?.avatarUrl} format="header" />
             <p>{text}</p>
           </div>
-          <Button
-            type="button"
-            content="Создать пост"
-            onClick={() =>
-              navigate(ROUTES.POSTS_CREATE, {
-                replace: true,
-                state: {
-                  defaultValues: {
-                    title: "",
-                    description: "",
-                  },
-                  defaultMediaUrl: "src/shared/images/default_media.svg",
-                  title: "Создание поста",
-                },
-              })
-            }
-          />
+          <div className={styles.create__btn_desktop}>
+            <Button
+              type="button"
+              content="Создать пост"
+              onClick={handleCreatePost}
+            />
+          </div>
+          <div className={styles.create__btn_mobile}>
+            <AppendButton onClick={handleCreatePost} />
+          </div>
         </div>
       )}
       <div className={styles.posts}>

@@ -27,6 +27,14 @@
   background-color: var(--background-primary-color);
 }
 
+.create__btn_desktop {
+  display: block;
+}
+
+.create__btn_mobile {
+  display: none;
+}
+
 .avatar {
   @include flex-row-wrap;
 
@@ -57,6 +65,14 @@
   .create__post {
     border-radius: 12px;
     padding: 13px 16px;
+  }
+
+  .create__btn_desktop {
+    display: none;
+  }
+
+  .create__btn_mobile {
+    display: block;
   }
 
   .posts {
