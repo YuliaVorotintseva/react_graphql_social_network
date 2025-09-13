@@ -7,6 +7,7 @@ export type TabsProps = {
   secondContent: string;
   firstOnClick: (setIs: boolean) => void;
   secondOnClick: (setIs: boolean) => void;
+  activeTab: 0 | 1;
 };
 
 export const Tabs: FC<TabsProps> = ({
@@ -14,16 +15,25 @@ export const Tabs: FC<TabsProps> = ({
   secondContent,
   firstOnClick,
   secondOnClick,
+  activeTab,
 }) => (
   <div className={styles.tabs__btns}>
     <button
-      className={styles.tabs__btn_first}
+      className={
+        activeTab === 0
+          ? `${styles.tabs__btn_first} ${styles.active}`
+          : styles.tabs__btn_first
+      }
       onClick={() => firstOnClick(true)}
     >
       {firstContent}
     </button>
     <button
-      className={styles.tabs__btn_second}
+      className={
+        activeTab === 1
+          ? `${styles.tabs__btn_second} ${styles.active}`
+          : styles.tabs__btn_second
+      }
       onClick={() => secondOnClick(false)}
     >
       {secondContent}

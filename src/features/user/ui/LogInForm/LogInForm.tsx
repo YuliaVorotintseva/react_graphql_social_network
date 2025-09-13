@@ -7,6 +7,7 @@ import { PasswordController } from "../../../../shared/ui/inputs/password/Passwo
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { useLogin } from "../../modal/useLogin";
 import type { SignInRequest } from "../../../../shared/types/api-types";
+import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "../styles/AuthForm.module.scss";
 
@@ -31,7 +32,7 @@ export const LogInForm = () => {
     try {
       setLoginError(null);
       await login(input);
-      navigate("/posts", { replace: true });
+      navigate(ROUTES.POSTS, { replace: true });
     } catch (error) {
       console.log(error);
       setLoginError("Неправильный логин или пароль");

@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 
 import { MainLayout } from "../widgets/Layout/ui/MainLayout/MainLayout";
 import { LogInForm } from "../features/user/ui/LogInForm/LogInForm";
@@ -18,24 +18,45 @@ export const Router = () => {
   return (
     <BrowserRouter>
       <Routes>
-        {!user && (
-          <Route path={ROUTES.HOME} element={<AuthLayout />}>
-            <Route index element={<LogInForm />} />
-            <Route path={ROUTES.LOGIN} element={<LogInForm />} />
-            <Route path={ROUTES.LOGUP} element={<LogUpForm />} />
-          </Route>
-        )}
-        {user && (
-          <Route path={ROUTES.HOME} element={<MainLayout />}>
-            <Route index element={<MainPostsPage />} />
-            <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
-            <Route path={ROUTES.POSTS} element={<MainPostsPage />} />
-            <Route path={ROUTES.POSTS_CREATE} element={<PostCreator />} />
-            <Route path={ROUTES.FAVORITES} element={<FavoritePostsPage />} />
-            <Route path={ROUTES.MY_POSTS} element={<MyPostsPage />} />
-          </Route>
-        )}
-        <Route path="*" element={user ? <MainPostsPage /> : <LogInForm />} />
+        <Route
+          path={ROUTES.LOGIN}
+          element={
+            user ? <Navigate to={ROUTES.POSTS} replace /> : <AuthLayout />
+          }
+        >
+          <Route index element={<LogInForm />} />
+        </Route>
+        <Route
+          path={ROUTES.LOGUP}
+          element={
+            user ? <Navigate to={ROUTES.POSTS} replace /> : <AuthLayout />
+          }
+        >
+          <Route index element={<LogUpForm />} />
+        </Route>
+        <Route
+          path={ROUTES.HOME}
+          element={
+            user ? <MainLayout /> : <Navigate to={ROUTES.LOGIN} replace />
+          }
+        >
+          <Route index element={<MainPostsPage />} />
+          <Route path={ROUTES.POSTS} element={<MainPostsPage />} />
+          <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+          <Route path={ROUTES.POSTS_CREATE} element={<PostCreator />} />
+          <Route path={ROUTES.FAVORITES} element={<FavoritePostsPage />} />
+          <Route path={ROUTES.MY_POSTS} element={<MyPostsPage />} />
+        </Route>
+        <Route
+          path="*"
+          element={
+            user ? (
+              <Navigate to={ROUTES.POSTS} replace />
+            ) : (
+              <Navigate to={ROUTES.LOGIN} replace />
+            )
+          }
+        />
       </Routes>
     </BrowserRouter>
   );

@@ -9,6 +9,7 @@ import type {
   RegistrationSecondStepFormData,
 } from "../../../../shared/types/types";
 import { useLogup } from "../../modal/useLogup";
+import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "../styles/AuthForm.module.scss";
 
@@ -23,7 +24,7 @@ export const LogUpForm = () => {
 
   useEffect(() => {
     if (isLoggedUp) {
-      navigate("/posts", { replace: true });
+      navigate(ROUTES.PROFILE, { replace: true });
     }
   }, [isLoggedUp, navigate]);
 

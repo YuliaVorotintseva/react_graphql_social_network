@@ -7,6 +7,7 @@ import { LinkCopyModal } from "../LinkCopyModal/LinkCopyModal";
 import { useDeletePost } from "../../../modal/useDeletePost";
 import { useUnlikePost } from "../../../modal/useUnlikePost";
 import { useLikePost } from "../../../modal/useLikePost";
+import { ROUTES } from "../../../../../shared/config/routes";
 import { getHeaderBtns } from "./getHeaderBtns";
 import { getFooterBtns } from "./getFooterBtns";
 import type {
@@ -68,7 +69,7 @@ export const PostData: FC<PostDataProps> = ({
       title: "Редактирование поста",
     };
 
-    navigate("/posts/create", {
+    navigate(ROUTES.POSTS_CREATE, {
       replace: true,
       state,
     });

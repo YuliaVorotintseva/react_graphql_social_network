@@ -32,3 +32,8 @@
     padding: 13px;
   }
 }
+
+.active {
+  background-color: var(--control-primary-color);
+  color: var(--font-primary-contrast-color);
+}

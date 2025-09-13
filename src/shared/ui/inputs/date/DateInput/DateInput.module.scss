@@ -1,7 +1,89 @@
-.date::-webkit-calendar-picker-indicator {
-  width: 24px;
-  height: 24px;
-  cursor: pointer;
-  stroke: var(--font-disabled-third-color);
+.date__input {
   background-image: url("src/shared/images/calendar_indicator.svg");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 24px 24px;
+  padding-right: 48px !important;
+  font-family: inherit;
+  box-shadow: 5px 5px 20px rgba(#212121, 0.5);
+  cursor: pointer;
+}
+
+.day {
+  width: 36px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--font-primary-color);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.day:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-color-light);
+}
+
+.day:hover:not(.day__outside, .day__disabled) {
+  background: var(--background-hover-color);
+  border-color: var(--border-color);
+}
+
+/* Выбранный день */
+.selected {
+  color: var(--font-primary-contrast-color) !important;
+  border-color: var(--control-primary-color) !important;
+  background-color: var(--control-primary-color) !important;
+  border-radius: 50%;
+  font-weight: 500;
+}
+
+.selected:hover {
+  background-color: var(--control-hover-color) !important;
+}
+
+/* Сегодня */
+.today {
+  color: var(--font-primary-contrast-color) !important;
+  border-radius: 50%;
+  font-weight: 500;
+  background-color: var(--control-primary-color) !important;
+}
+
+.today:hover {
+  background-color: var(--control-hover-color) !important;
+}
+
+/* Дни из других месяцев */
+.day__outside {
+  color: var(--font-tertiary-color) !important;
+  cursor: default;
+}
+
+.day__outside:hover {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Отключенные дни */
+.day__disabled {
+  color: var(--font-disabled-color) !important;
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.day__disabled:hover {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+.tbody {
+  border: 5px solid indianred;
 }

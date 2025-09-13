@@ -17,6 +17,7 @@ export type RegistrationData = RegistrationFirstStepData &
 
 export interface AuthContextProps {
   user: UserModel | null;
+  setUser: (user: UserModel | null) => void;
 }
 
 export interface ThemeContextProps {

@@ -6,6 +6,7 @@ import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { PostCard } from "../PostCard/PostCard";
 import { Avatar } from "../../../../shared/ui/avatar/Avatar";
 import { EmptyMyPostsPage } from "./EmptyPage/EmptyMyPostsPage";
+import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "./MyPostsPage.module.scss";
 
@@ -32,7 +33,7 @@ export const MyPostsPage = () => {
             type="button"
             content="Создать пост"
             onClick={() =>
-              navigate("/posts/create", {
+              navigate(ROUTES.POSTS_CREATE, {
                 replace: true,
                 state: {
                   defaultValues: {

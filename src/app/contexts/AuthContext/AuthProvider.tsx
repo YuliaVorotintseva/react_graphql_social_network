@@ -8,19 +8,21 @@ export type AuthProviderProps = {
 };
 
 export const AuthProvider: FC<AuthProviderProps> = ({ children }) => {
-  const [currentUser, setcurrentUser] = useState<UserModel | null>(null);
+  const [currentUser, setCurrentUser] = useState<UserModel | null>(null);
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
     const token = localStorage.getItem("token");
 
     if (storedUser && token) {
-      setcurrentUser(JSON.parse(storedUser));
+      setCurrentUser(JSON.parse(storedUser));
     }
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user: currentUser }}>
+    <AuthContext.Provider
+      value={{ user: currentUser, setUser: setCurrentUser }}
+    >
       {children}
     </AuthContext.Provider>
   );

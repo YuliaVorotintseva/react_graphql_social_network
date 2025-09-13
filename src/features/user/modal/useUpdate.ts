@@ -1,3 +1,4 @@
+import { useAuth } from "../../../app/contexts/AuthContext/useAuth";
 import { LocalStorageService } from "../../../shared/services/LocalStorageService";
 import {
   useUpdateUserMutation,
@@ -7,6 +8,7 @@ import {
 
 export const useUpdate = () => {
   const [updateUserMutation] = useUpdateUserMutation();
+  const { setUser } = useAuth();
 
   return async (input: EditProfileRequest) => {
     try {
@@ -19,6 +21,7 @@ export const useUpdate = () => {
       }
       const { user } = data.userEditProfile;
 
+      setUser(user as UserModel);
       LocalStorageService.setUser(user as UserModel);
     } catch (error) {
       console.log(error);

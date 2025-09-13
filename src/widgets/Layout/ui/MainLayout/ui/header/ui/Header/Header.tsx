@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import { Logo } from "../../../../../../../../shared/ui/logo/Logo";
 import { ProfileInfo } from "../../../profile/ProfileInfo";
@@ -22,15 +23,15 @@ export const Header = () => {
       <Logo />
       <div className={styles.header__menu_desktop}>
         <div className={styles.menu__items}>
-          <a href={ROUTES.POSTS} className={styles.menu__item}>
+          <Link to={ROUTES.POSTS} className={styles.menu__item}>
             Главная
-          </a>
-          <a href={ROUTES.MY_POSTS} className={styles.menu__item}>
+          </Link>
+          <Link to={ROUTES.MY_POSTS} className={styles.menu__item}>
             Мои посты
-          </a>
-          <a href={ROUTES.FAVORITES} className={styles.menu__item}>
+          </Link>
+          <Link to={ROUTES.FAVORITES} className={styles.menu__item}>
             Избранное
-          </a>
+          </Link>
         </div>
         <div className={styles.menu__settings}>
           <ToggleSwitch />
@@ -46,21 +47,21 @@ export const Header = () => {
             <p>{`${user?.firstName} ${user?.lastName}`}</p>
           </div>
           <div className={styles.menu__items}>
-            <a href={ROUTES.PROFILE} className={styles.menu__item}>
+            <Link to={ROUTES.PROFILE} className={styles.menu__item}>
               Мой профиль
-            </a>
-            <a href={ROUTES.POSTS} className={styles.menu__item}>
+            </Link>
+            <Link to={ROUTES.POSTS} className={styles.menu__item}>
               Главная
-            </a>
-            <a href={ROUTES.MY_POSTS} className={styles.menu__item}>
+            </Link>
+            <Link to={ROUTES.MY_POSTS} className={styles.menu__item}>
               Мои посты
-            </a>
-            <a href={ROUTES.FAVORITES} className={styles.menu__item}>
+            </Link>
+            <Link to={ROUTES.FAVORITES} className={styles.menu__item}>
               Избранное
-            </a>
-            <a href={ROUTES.LOGIN} className={styles.menu__item}>
+            </Link>
+            <Link to={ROUTES.LOGIN} className={styles.menu__item}>
               Выйти
-            </a>
+            </Link>
           </div>
         </div>
         <div className={styles.theme}>

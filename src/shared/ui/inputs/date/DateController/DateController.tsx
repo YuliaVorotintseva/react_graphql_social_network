@@ -15,6 +15,7 @@ export const DateController = <T extends FieldValues>({
     render={({ field, fieldState: { error, isTouched } }) => (
       <DateInput
         {...field}
+        value={field.value}
         error={error}
         isTouched={isTouched}
         placeholder={placeholder}
