@@ -1,13 +1,8 @@
-import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import type {
-  PostModel,
-  FindMyPostsRequest,
-} from "../../../../shared/types/api-types";
+import { useFindMyPostsQuery } from "../../../../shared/types/api-types";
 import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
-import { useGetMyPosts } from "../../modal/useGetMyPosts";
 import { PostCard } from "../PostCard/PostCard";
 import { Avatar } from "../../../../shared/ui/avatar/Avatar";
 import { EmptyMyPostsPage } from "./EmptyPage/EmptyMyPostsPage";
@@ -15,26 +10,19 @@ import { EmptyMyPostsPage } from "./EmptyPage/EmptyMyPostsPage";
 import styles from "./MyPostsPage.module.scss";
 
 export const MyPostsPage = () => {
-  const [posts, setPosts] = useState<Array<PostModel> | null>(null);
   const navigate = useNavigate();
   const { user } = useAuth();
 
   const text = "Lorem ipsum dolor sit amet consectetur adipisicing elit.";
-
-  const variables: FindMyPostsRequest = {
-    limit: 10,
-  };
-  const data = useGetMyPosts(variables) as Array<PostModel>;
-
-  useEffect(() => {
-    if (data) {
-      setPosts(data);
-    }
-  }, [data]);
+  const { data } = useFindMyPostsQuery({
+    variables: {
+      limit: 10,
+    },
+  });
 
   return (
     <div className={styles.wrap}>
-      {posts && posts.length > 0 && (
+      {data?.myPosts.data && data.myPosts.data.length > 0 && (
         <div className={styles.create__post}>
           <div className={styles.avatar}>
             <Avatar avatarUrl={user?.avatarUrl} format="header" />
@@ -60,8 +48,10 @@ export const MyPostsPage = () => {
         </div>
       )}
       <div className={styles.posts}>
-        {posts && posts.length > 0 ? (
-          posts.map((post) => <PostCard key={post.id} post={post} />)
+        {data?.myPosts.data && data.myPosts.data.length > 0 ? (
+          data.myPosts.data.map((post) => (
+            <PostCard key={post.id} post={post} />
+          ))
         ) : (
           <EmptyMyPostsPage />
         )}
