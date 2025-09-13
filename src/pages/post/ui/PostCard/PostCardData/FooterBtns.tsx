@@ -1,9 +1,12 @@
+import { useLocation } from "react-router-dom";
+
 import { DeleteIcon } from "../../../../../shared/assets/icons/DeleteIcon";
 import { EditIcon } from "../../../../../shared/assets/icons/EditIcon";
 import { EmptyLikeIcon } from "../../../../../shared/assets/icons/EmptyLikeIcon";
 import { LikeIcon } from "../../../../../shared/assets/icons/LikeIcon";
 import { ShareIcon } from "../../../../../shared/assets/icons/ShareIcon";
 import { IconButton } from "../../../../../shared/ui/buttons/icons/icon/IconButton";
+import { ROUTES } from "../../../../../shared/config/routes";
 
 import styles from "../PostCard.module.scss";
 
@@ -16,33 +19,29 @@ type FooterBtnsProps = {
   onDelete: () => void;
 };
 
-const path = window.location.pathname;
+export const FooterBtns = (props: FooterBtnsProps) => {
+  const location = useLocation();
 
-export const getFooterBtns = ({
-  isDescriptionExpanded,
-  isLiked,
-  onLike,
-  onShare,
-  onEdit,
-  onDelete,
-}: FooterBtnsProps) => {
-  if (path === "/myposts" && isDescriptionExpanded) {
+  if (location.pathname === ROUTES.MY_POSTS && props.isDescriptionExpanded) {
     return (
       <div className={styles.card__footer}>
-        <IconButton svgIcon={<ShareIcon />} onClick={onShare} />
-        <IconButton svgIcon={<DeleteIcon />} onClick={onDelete} />
-        <IconButton svgIcon={<EditIcon />} onClick={onEdit} />
+        <IconButton svgIcon={<ShareIcon />} onClick={props.onShare} />
+        <IconButton svgIcon={<DeleteIcon />} onClick={props.onDelete} />
+        <IconButton svgIcon={<EditIcon />} onClick={props.onEdit} />
       </div>
     );
   }
-  if (path === "/posts" || path === "/favorites") {
+  if (
+    location.pathname === ROUTES.POSTS ||
+    location.pathname === ROUTES.FAVORITES
+  ) {
     return (
       <div className={styles.card__footer}>
         <IconButton
-          svgIcon={isLiked ? <LikeIcon /> : <EmptyLikeIcon />}
-          onClick={onLike}
+          svgIcon={props.isLiked ? <LikeIcon /> : <EmptyLikeIcon />}
+          onClick={props.onLike}
         />
-        <IconButton svgIcon={<ShareIcon />} onClick={onShare} />
+        <IconButton svgIcon={<ShareIcon />} onClick={props.onShare} />
       </div>
     );
   }

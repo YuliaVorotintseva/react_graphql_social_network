@@ -8,8 +8,8 @@ import { useDeletePost } from "../../../modal/useDeletePost";
 import { useUnlikePost } from "../../../modal/useUnlikePost";
 import { useLikePost } from "../../../modal/useLikePost";
 import { ROUTES } from "../../../../../shared/config/routes";
-import { getHeaderBtns } from "./getHeaderBtns";
-import { getFooterBtns } from "./getFooterBtns";
+import { HeaderBtns } from "./HeaderBtns";
+import { FooterBtns } from "./FooterBtns";
 import type {
   PostIdRequest,
   PostModel,
@@ -96,13 +96,13 @@ export const PostData: FC<PostDataProps> = ({
             <span>{formatDate(post.createdAt)}</span>
           </div>
         </div>
-        {getHeaderBtns({
-          isDescriptionExpanded,
-          onClose: onClick,
-          onShare: handleOnClickShare,
-          onEdit: handleOnClickEdit,
-          onDelete: () => setIsOpenAttentionDeleteModal(true),
-        })}
+        <HeaderBtns
+          isDescriptionExpanded={isDescriptionExpanded}
+          onClose={onClick}
+          onShare={handleOnClickShare}
+          onEdit={handleOnClickEdit}
+          onDelete={() => setIsOpenAttentionDeleteModal(true)}
+        />
       </div>
       <div className={styles.post_data}>
         <h3>{post.title}</h3>
@@ -118,14 +118,14 @@ export const PostData: FC<PostDataProps> = ({
           </p>
         )}
       </div>
-      {getFooterBtns({
-        isDescriptionExpanded,
-        isLiked: post.isLiked,
-        onLike: async () => handleOnClickLike({ id: post.id }),
-        onShare: handleOnClickShare,
-        onEdit: handleOnClickEdit,
-        onDelete: () => setIsOpenAttentionDeleteModal(true),
-      })}
+      <FooterBtns
+        isDescriptionExpanded={isDescriptionExpanded}
+        isLiked={post.isLiked}
+        onLike={async () => handleOnClickLike({ id: post.id })}
+        onShare={handleOnClickShare}
+        onEdit={handleOnClickEdit}
+        onDelete={() => setIsOpenAttentionDeleteModal(true)}
+      />
       {isOpenCopyLinkModal && (
         <LinkCopyModal link={post.mediaUrl} onClose={handleOnClickShare} />
       )}

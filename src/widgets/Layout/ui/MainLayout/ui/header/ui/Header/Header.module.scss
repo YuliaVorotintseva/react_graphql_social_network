@@ -15,6 +15,14 @@
   background-color: var(--background-primary-color);
 }
 
+.logo__desktop {
+  display: block;
+}
+
+.logo__mobile {
+  display: none;
+}
+
 .header__menu_desktop {
   @include flex-wrap;
 
@@ -44,6 +52,11 @@
     color: var(--font-primary-color);
     font-weight: 600;
   }
+}
+
+.item__active {
+  color: var(--font-primary-color);
+  font-weight: 600;
 }
 
 .hidden {
@@ -92,6 +105,14 @@
 @media screen and (width<=380px) {
   .header {
     justify-content: center;
+  }
+
+  .logo__desktop {
+    display: none;
+  }
+
+  .logo__mobile {
+    display: block;
   }
 
   .header__menu_desktop {

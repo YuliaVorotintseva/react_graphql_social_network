@@ -1,36 +1,58 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 import { Logo } from "../../../../../../../../shared/ui/logo/Logo";
 import { ProfileInfo } from "../../../profile/ProfileInfo";
 import { ToggleSwitch } from "./ToggleSwitch/ToggleSwitch";
 import { MenuButton } from "../../../../../../../../shared/ui/buttons/menu/MenuButton";
-
-import styles from "./Header.module.scss";
 import { ROUTES } from "../../../../../../../../shared/config/routes";
 import { useAuth } from "../../../../../../../../app/contexts/AuthContext/useAuth";
 import { Avatar } from "../../../../../../../../shared/ui/avatar/Avatar";
 import { useTheme } from "../../../../../../../../app/contexts/ThemeContext/useTheme";
 
+import styles from "./Header.module.scss";
+
+const headerLinks = {
+  [ROUTES.PROFILE]: "Мой профиль",
+  [ROUTES.POSTS]: "Главная",
+  [ROUTES.MY_POSTS]: "Мои посты",
+  [ROUTES.FAVORITES]: "Избранное",
+};
+
 export const Header = () => {
+  const location = useLocation();
   const [isOpenMenu, setIsOpenMenu] = useState(false);
   const { user } = useAuth();
   const { theme } = useTheme();
+  const currentLink = location.pathname;
+
+  const getClassName = (item: string) =>
+    item === currentLink
+      ? `${styles.menu__item} ${styles.item__active}`
+      : styles.menu__item;
 
   return (
     <header className={styles.header}>
-      <MenuButton onClick={() => setIsOpenMenu(!isOpenMenu)} />
-      <Logo />
+      <div className={styles.logo__desktop}>
+        <Logo />
+      </div>
+      <div className={styles.logo__mobile}>
+        <MenuButton onClick={() => setIsOpenMenu(!isOpenMenu)} />
+        {isOpenMenu ? <Logo /> : <h1>{headerLinks[currentLink]}</h1>}
+      </div>
       <div className={styles.header__menu_desktop}>
         <div className={styles.menu__items}>
-          <Link to={ROUTES.POSTS} className={styles.menu__item}>
-            Главная
+          <Link to={ROUTES.POSTS} className={getClassName(ROUTES.POSTS)}>
+            {headerLinks[ROUTES.POSTS]}
           </Link>
-          <Link to={ROUTES.MY_POSTS} className={styles.menu__item}>
-            Мои посты
+          <Link to={ROUTES.MY_POSTS} className={getClassName(ROUTES.MY_POSTS)}>
+            {headerLinks[ROUTES.MY_POSTS]}
           </Link>
-          <Link to={ROUTES.FAVORITES} className={styles.menu__item}>
-            Избранное
+          <Link
+            to={ROUTES.FAVORITES}
+            className={getClassName(ROUTES.FAVORITES)}
+          >
+            {headerLinks[ROUTES.FAVORITES]}
           </Link>
         </div>
         <div className={styles.menu__settings}>
@@ -48,16 +70,16 @@ export const Header = () => {
           </div>
           <div className={styles.menu__items}>
             <Link to={ROUTES.PROFILE} className={styles.menu__item}>
-              Мой профиль
+              {headerLinks[ROUTES.PROFILE]}
             </Link>
             <Link to={ROUTES.POSTS} className={styles.menu__item}>
-              Главная
+              {headerLinks[ROUTES.POSTS]}
             </Link>
             <Link to={ROUTES.MY_POSTS} className={styles.menu__item}>
-              Мои посты
+              {headerLinks[ROUTES.MY_POSTS]}
             </Link>
             <Link to={ROUTES.FAVORITES} className={styles.menu__item}>
-              Избранное
+              {headerLinks[ROUTES.FAVORITES]}
             </Link>
             <Link to={ROUTES.LOGIN} className={styles.menu__item}>
               Выйти
