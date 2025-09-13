@@ -8,6 +8,7 @@ import { DragAndDropImgInput } from "../../../../../shared/ui/inputs/dragAndDrop
 import { CloseAttentionModal } from "../../../../../shared/ui/modals/CloseAttentionModal/CloseAttentionModal";
 
 import styles from "./PostCreateForm.module.scss";
+import { CameraInput } from "../../../../../shared/ui/inputs/camera/CameraInput";
 
 type PostCreateFormProps = {
   title: string;
@@ -45,6 +46,7 @@ export const PostCreateForm: FC<PostCreateFormProps> = ({
           description="Заголовок"
         />
         <DragAndDropImgInput onUpload={onImgUpload} progress={progress} />
+        <CameraInput onUpload={onImgUpload} progress={progress} />
         <TextController
           name="description"
           control={control}

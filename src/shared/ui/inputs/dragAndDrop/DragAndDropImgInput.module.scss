@@ -2,6 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+
+  @media screen and (width<=380px) {
+    display: none;
+  }
 }
 
 .drop__area {
@@ -55,14 +59,9 @@
 
 .upload {
   color: var(--font-secondary-contrast-color);
+  cursor: pointer;
 }
 
 .hidden {
   display: none;
-}
-
-@media screen and (width<=380px) {
-  .drop__area {
-    height: 212px;
-  }
 }
