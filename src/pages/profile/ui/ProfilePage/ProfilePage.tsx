@@ -15,6 +15,7 @@ import { Avatar } from "../../../../shared/ui/avatar/Avatar";
 import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "./ProfilePage.module.scss";
+import { AvatarOptiosModal } from "./AvatarOptionsModal/AvatarOptionsModal";
 
 export const ProfilePage = () => {
   const { user } = useAuth();
@@ -98,7 +99,7 @@ export const ProfilePage = () => {
       </div>
       <div className={styles.profile}>
         <p className={styles.profile__info}>Мой профиль</p>
-        <div className={styles.profile__avatar}>
+        <div className={styles.profile__avatar_desktop}>
           <Avatar avatarUrl={user?.avatarUrl} format="profile" />
           <div className={styles.wrap__edit_btn}>
             <EditButton onClick={() => setIsShowOptions(!isShowOptions)} />
@@ -106,6 +107,12 @@ export const ProfilePage = () => {
               <AvatarOptions setAvatarUrl={setUpdatedAvatarUrl} />
             )}
           </div>
+        </div>
+        <div className={styles.profile__avatar_mobile}>
+          <AvatarOptiosModal
+            avatarUrl={user?.avatarUrl || defaultAvatarUrl}
+            setUpdatedUrl={setUpdatedAvatarUrl}
+          />
         </div>
         <FormProvider {...methods}>
           <EditProfileForm
