@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { DropdownButton } from "../../../../shared/ui/buttons/icons/dropdown/DropdownButton";
 import { PostsOptions } from "./postsOptions/PostsOptions";
+import { LoadingPage } from "../LoadingPage/LoadingPage";
 import { PostCard } from "../PostCard/PostCard";
 import {
   PostFilterType,
@@ -14,7 +15,7 @@ export const MainPostsPage = () => {
   const [isShowBest, setIsShowBest] = useState(false);
   const [isShowOptions, setIsShowOptions] = useState(false);
 
-  const { data } = useFindAllPostsQuery({
+  const { data, loading } = useFindAllPostsQuery({
     variables: {
       limit: 10,
       type: isShowBest ? PostFilterType.Top : PostFilterType.New,
@@ -50,6 +51,10 @@ export const MainPostsPage = () => {
     setIsShowOptions(false);
     sortPostsByLikes();
   };
+
+  if (loading) {
+    <LoadingPage />;
+  }
 
   return (
     <div className={styles.wrap}>

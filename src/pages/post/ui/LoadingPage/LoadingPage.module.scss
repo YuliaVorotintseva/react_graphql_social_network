@@ -1,0 +1,12 @@
+.loading__page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin: 24px auto;
+
+  @media screen and (width<=380px) {
+    gap: 8px;
+  }
+}

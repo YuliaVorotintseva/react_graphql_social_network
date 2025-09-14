@@ -7,16 +7,17 @@ import { PostCard } from "../PostCard/PostCard";
 import { Avatar } from "../../../../shared/ui/avatar/Avatar";
 import { EmptyMyPostsPage } from "./EmptyPage/EmptyMyPostsPage";
 import { ROUTES } from "../../../../shared/config/routes";
+import { AppendButton } from "../../../../shared/ui/buttons/icons/append/AppendButton";
+import { LoadingPage } from "../LoadingPage/LoadingPage";
 
 import styles from "./MyPostsPage.module.scss";
-import { AppendButton } from "../../../../shared/ui/buttons/icons/append/AppendButton";
 
 export const MyPostsPage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
   const text = "Lorem ipsum dolor sit amet consectetur adipisicing elit.";
-  const { data } = useFindMyPostsQuery({
+  const { data, loading } = useFindMyPostsQuery({
     variables: {
       limit: 10,
     },
@@ -34,6 +35,10 @@ export const MyPostsPage = () => {
         title: "Создание поста",
       },
     });
+
+  if (loading) {
+    return <LoadingPage />;
+  }
 
   return (
     <div className={styles.wrap}>

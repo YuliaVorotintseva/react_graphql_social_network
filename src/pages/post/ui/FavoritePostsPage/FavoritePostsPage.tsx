@@ -1,15 +1,20 @@
 import { useFindFavoritesPostsQuery } from "../../../../shared/types/api-types";
-import { PostCard } from "../PostCard/PostCard";
 import { EmptyFavoritePostsPage } from "./EmptyPage/EmptyFavoritePostsPage";
+import { LoadingPage } from "../LoadingPage/LoadingPage";
+import { PostCard } from "../PostCard/PostCard";
 
 import styles from "./FavoritePostsPage.module.scss";
 
 export const FavoritePostsPage = () => {
-  const { data } = useFindFavoritesPostsQuery({
+  const { data, loading } = useFindFavoritesPostsQuery({
     variables: {
       limit: 10,
     },
   });
+
+  if (loading) {
+    return <LoadingPage />;
+  }
 
   return (
     <div className={styles.posts}>
