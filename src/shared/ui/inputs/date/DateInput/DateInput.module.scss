@@ -1,11 +1,11 @@
-.date__input {
+/* stylelint-disable selector-class-pattern */
+.dateInput {
   background-image: url("src/shared/images/calendar_indicator.svg");
   background-repeat: no-repeat;
   background-position: right 12px center;
   background-size: 24px 24px;
   padding-right: 48px !important;
   font-family: inherit;
-  box-shadow: 5px 5px 20px rgba(#212121, 0.5);
   cursor: pointer;
 }
 
@@ -26,17 +26,6 @@
   margin: 0 auto;
 }
 
-.day:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--primary-color-light);
-}
-
-.day:hover:not(.day__outside, .day__disabled) {
-  background: var(--background-hover-color);
-  border-color: var(--border-color);
-}
-
-/* Выбранный день */
 .selected {
   color: var(--font-primary-contrast-color) !important;
   border-color: var(--control-primary-color) !important;
@@ -49,19 +38,15 @@
   background-color: var(--control-hover-color) !important;
 }
 
-/* Сегодня */
 .today {
-  color: var(--font-primary-contrast-color) !important;
-  border-radius: 50%;
+  color: var(--control-primary-color) !important;
   font-weight: 500;
-  background-color: var(--control-primary-color) !important;
 }
 
 .today:hover {
-  background-color: var(--control-hover-color) !important;
+  color: var(--control-hover-color) !important;
 }
 
-/* Дни из других месяцев */
 .day__outside {
   color: var(--font-tertiary-color) !important;
   cursor: default;
@@ -72,7 +57,6 @@
   border-color: transparent !important;
 }
 
-/* Отключенные дни */
 .day__disabled {
   color: var(--font-disabled-color) !important;
   cursor: not-allowed;
@@ -84,6 +68,40 @@
   border-color: transparent !important;
 }
 
-.tbody {
-  border: 5px solid indianred;
+.weeks {
+  box-shadow: 5px 5px 20px rgba(#212121, 0.5);
+  border-radius: 16px;
+}
+
+.custom__nav {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.custom__nav_button {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--font-primary-color) !important;
+  border-radius: 8px;
+  background: var(--font-primary-color) !important;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.custom__nav_button:hover {
+  border-color: var(--font-primary-color) !important;
+  background: var(--font-primary-color) !important;
+}
+
+.custom__nav_prev::before {
+  content: "‹";
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.custom__nav_next::before {
+  content: "›";
+  font-size: 18px;
+  font-weight: bold;
 }

@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { ProfileOptions } from "./options/ProfileOptions";
+import { Avatar } from "../../../../../../shared/ui/avatar/Avatar";
 import { useAuth } from "../../../../../../app/contexts/AuthContext/useAuth";
 import { DropdownButton } from "../../../../../../shared/ui/buttons/icons/dropdown/DropdownButton";
 
@@ -13,11 +14,7 @@ export const ProfileInfo = () => {
   return (
     <div className={styles.wrap__profile}>
       <div className={styles.profile__info}>
-        <img
-          src={user?.avatarUrl || "src/shared/icons/person.svg"}
-          alt="avatar"
-          className={styles.profile__avatar}
-        />
+        <Avatar avatarUrl={user?.avatarUrl} format="header" />
         <span>{`${user?.firstName || "unknown"} ${user?.lastName || "unknown"}`}</span>
         <DropdownButton
           onSwitchProps={() => setIsShowOptions(!isShowOptions)}

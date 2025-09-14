@@ -71,6 +71,11 @@
   text-overflow: ellipsis;
 }
 
+.description__read_more {
+  color: var(--link-accent-color);
+  cursor: pointer;
+}
+
 .post_data {
   @include flex-column;
 
