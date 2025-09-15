@@ -1,7 +1,7 @@
 import { Controller, type FieldValues } from "react-hook-form";
 
-import { Input } from "../Input/Input";
 import type { ControllerProps } from "../../ControllerProps";
+import { InputWrapper } from "../../inputWrapper/InputWrapper";
 
 export const EmailController = <T extends FieldValues>({
   name,
@@ -20,7 +20,7 @@ export const EmailController = <T extends FieldValues>({
       },
     }}
     render={({ field, fieldState: { error, isTouched } }) => (
-      <Input
+      <InputWrapper
         type="email"
         error={error}
         isTouched={isTouched}

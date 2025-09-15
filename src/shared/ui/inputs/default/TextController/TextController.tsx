@@ -1,7 +1,7 @@
 import { Controller, type FieldValues } from "react-hook-form";
 
-import { Input } from "../Input/Input";
 import type { ControllerProps } from "../../ControllerProps";
+import { InputWrapper } from "../../inputWrapper/InputWrapper";
 
 export const TextController = <T extends FieldValues>({
   name,
@@ -16,7 +16,7 @@ export const TextController = <T extends FieldValues>({
       required: "Firstname is required",
     }}
     render={({ field, fieldState: { error, isTouched } }) => (
-      <Input
+      <InputWrapper
         error={error}
         isTouched={isTouched}
         description={description}

@@ -1,7 +1,7 @@
 import { Controller, type FieldValues } from "react-hook-form";
 
-import { Input } from "../Input/Input";
 import type { ControllerProps } from "../../ControllerProps";
+import { InputWrapper } from "../../inputWrapper/InputWrapper";
 
 export const PhoneNumberController = <T extends FieldValues>({
   name,
@@ -23,7 +23,7 @@ export const PhoneNumberController = <T extends FieldValues>({
       },
     }}
     render={({ field, fieldState: { error, isTouched } }) => (
-      <Input
+      <InputWrapper
         {...field}
         type="tel"
         error={error}
