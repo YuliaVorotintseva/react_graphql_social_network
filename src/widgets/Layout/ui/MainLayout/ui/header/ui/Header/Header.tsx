@@ -17,6 +17,7 @@ const headerLinks = {
   [ROUTES.POSTS]: "Главная",
   [ROUTES.MY_POSTS]: "Мои посты",
   [ROUTES.FAVORITES]: "Избранное",
+  [ROUTES.POSTS_CREATE]: "Создание поста",
 };
 
 export const Header = () => {

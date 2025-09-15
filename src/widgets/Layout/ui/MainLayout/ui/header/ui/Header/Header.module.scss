@@ -23,6 +23,11 @@
   display: none;
 }
 
+.logo__mobile h1 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
 .header__menu_desktop {
   @include flex-wrap;
 
@@ -49,7 +54,7 @@
 
   &:hover,
   &:active {
-    color: var(--font-primary-color);
+    color: var(--font-accent-color);
     font-weight: 600;
   }
 }

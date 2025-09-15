@@ -23,12 +23,20 @@ $bg-second-color: var(--background-primary-color);
   border-radius: 8px;
 }
 
-.skeleton__p {
+.skeleton__text {
   @include skeleton;
 
   height: 14px;
   width: 100%;
   border-radius: 20px;
+}
+
+.small {
+  width: 8.75vw;
+}
+
+.large {
+  width: 100%;
 }
 
 .skeleton__btn {

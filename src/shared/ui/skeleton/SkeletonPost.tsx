@@ -10,17 +10,17 @@ export const SkeletonPost = () => (
     <div className={styles.post__header}>
       <SkeletonAvatar />
       <div className={styles.header__info}>
-        <SkeletonText />
-        <SkeletonText />
+        <SkeletonText width="small" />
+        <SkeletonText width="small" />
       </div>
     </div>
     <div className={styles.post__content}>
-      <SkeletonText />
+      <SkeletonText width="large" />
       <SkeletonPostImg />
       <div className={styles.content}>
-        <SkeletonText />
-        <SkeletonText />
-        <SkeletonText />
+        <SkeletonText width="large" />
+        <SkeletonText width="large" />
+        <SkeletonText width="large" />
       </div>
     </div>
     <div className={styles.post__footer}>
