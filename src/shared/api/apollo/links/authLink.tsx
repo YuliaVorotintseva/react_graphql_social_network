@@ -1,8 +1,9 @@
 import { setContext } from "@apollo/client/link/context";
+import { LocalStorageService } from "../../../services/LocalStorageService";
 
 export const authLink = setContext((_, { headers }) => {
-  const user = localStorage.getItem("user");
-  const token = localStorage.getItem("token");
+  const user = LocalStorageService.getUser();
+  const token = LocalStorageService.getToken();
 
   return {
     headers: {
