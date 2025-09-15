@@ -16,6 +16,7 @@ import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "./ProfilePage.module.scss";
 import { AvatarOptiosModal } from "./AvatarOptionsModal/AvatarOptionsModal";
+import { Alert } from "../../../../shared/ui/alerts/Alert";
 
 export const ProfilePage = () => {
   const { user } = useAuth();
@@ -23,6 +24,7 @@ export const ProfilePage = () => {
   const [updatedError, setUpdatedError] = useState<string | null>(null);
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
   const [isShowOptions, setIsShowOptions] = useState(false);
+  const [isOpenAlert, setIsOpenAlert] = useState(false);
   const [hasTouchedFields, setHasTouchedFields] = useState(false);
   const [updatedAvatarUrl, setUpdatedAvatarUrl] = useState<
     string | null | undefined
@@ -83,6 +85,7 @@ export const ProfilePage = () => {
       };
       setUpdatedError(null);
       await update(updatedUser);
+      setIsOpenAlert(true);
     } catch (error) {
       console.log(error);
       setUpdatedError("Не удалось обновить данные");
@@ -126,6 +129,13 @@ export const ProfilePage = () => {
           />
         </FormProvider>
       </div>
+      {isOpenAlert && (
+        <Alert
+          text="Изменения успешно сохранены."
+          isSuccess={true}
+          onClick={() => setIsOpenAlert(false)}
+        />
+      )}
     </>
   );
 };

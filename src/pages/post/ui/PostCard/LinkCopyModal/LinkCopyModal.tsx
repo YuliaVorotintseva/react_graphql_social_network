@@ -1,5 +1,6 @@
-import { type FC } from "react";
+import { useState, type FC } from "react";
 
+import { Alert } from "../../../../../shared/ui/alerts/Alert";
 import { Button } from "../../../../../shared/ui/buttons/primary/Button";
 import { CloseIcon } from "../../../../../shared/assets/icons/CloseIcon";
 import { IconButton } from "../../../../../shared/ui/buttons/icons/icon/IconButton";
@@ -12,13 +13,20 @@ type LinkCopyModalProps = {
 };
 
 export const LinkCopyModal: FC<LinkCopyModalProps> = ({ link, onClose }) => {
+  const [isOpenAlert, setIsOpenAlert] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const handleAlertOnClick = () => setIsOpenAlert(false);
+
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(link);
-      alert("Ссылка успешно скопирована.");
+      setIsSuccess(true);
     } catch (error) {
       console.log(error);
-      alert("Не удалось скопировать ссылку.");
+      setIsSuccess(false);
+    } finally {
+      setIsOpenAlert(true);
     }
   };
 
@@ -44,6 +52,20 @@ export const LinkCopyModal: FC<LinkCopyModalProps> = ({ link, onClose }) => {
           />
         </div>
       </div>
+      {isOpenAlert && isSuccess && (
+        <Alert
+          text="Ссылка успешно скопирована."
+          isSuccess={true}
+          onClick={handleAlertOnClick}
+        />
+      )}
+      {isOpenAlert && !isSuccess && (
+        <Alert
+          text="Не удалось скопировать ссылку."
+          isSuccess={false}
+          onClick={handleAlertOnClick}
+        />
+      )}
     </div>
   );
 };

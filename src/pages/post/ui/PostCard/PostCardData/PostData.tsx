@@ -16,6 +16,7 @@ import type {
 } from "../../../../../shared/types/api-types";
 
 import styles from "../PostCard.module.scss";
+import { Alert } from "../../../../../shared/ui/alerts/Alert";
 
 type PostDataProps = {
   post: PostModel;
@@ -31,6 +32,8 @@ export const PostData: FC<PostDataProps> = ({
   const [isOpenAttentionDeleteModal, setIsOpenAttentionDeleteModal] =
     useState(false);
   const [isOpenCopyLinkModal, setIsOpenCopyLinkModal] = useState(false);
+  const [isOpenAlert, setIsOpenAlert] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
   const deletePost = useDeletePost();
   const unlikePost = useUnlikePost();
   const likePost = useLikePost();
@@ -53,9 +56,13 @@ export const PostData: FC<PostDataProps> = ({
   const handleOnClickDelete = async () => {
     try {
       await deletePost({ id: post.id });
-      setIsOpenAttentionDeleteModal(false);
+      setIsSuccess(true);
     } catch (error) {
       console.log(error);
+      setIsSuccess(false);
+    } finally {
+      setIsOpenAttentionDeleteModal(false);
+      setIsOpenAlert(true);
     }
   };
 
@@ -74,6 +81,8 @@ export const PostData: FC<PostDataProps> = ({
       state,
     });
   };
+
+  const handleAlertOnClick = () => setIsOpenAlert(false);
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr);
@@ -133,6 +142,20 @@ export const PostData: FC<PostDataProps> = ({
         <DeleteAttentionModal
           onClose={() => setIsOpenAttentionDeleteModal(false)}
           onDelete={handleOnClickDelete}
+        />
+      )}
+      {isOpenAlert && isSuccess && (
+        <Alert
+          text="Пост был удален."
+          isSuccess={true}
+          onClick={handleAlertOnClick}
+        />
+      )}
+      {isOpenAlert && !isSuccess && (
+        <Alert
+          text="Не удалось удалить пост."
+          isSuccess={false}
+          onClick={handleAlertOnClick}
         />
       )}
     </div>

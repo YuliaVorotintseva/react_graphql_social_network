@@ -11,6 +11,7 @@ import { useCreatePost } from "../../modal/useCreatePost";
 import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "./PostCreator.module.scss";
+import { Alert } from "../../../../shared/ui/alerts/Alert";
 
 export type PostCreatorProps = {
   defaultValues: PostCreatorFormData;
@@ -21,6 +22,7 @@ export type PostCreatorProps = {
 export const PostCreator: FC = () => {
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
   const [hasTouchedFields, setHasTouchedFields] = useState(false);
+  const [isOpenAlert, setIsOpenAlert] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { uploadFile, progress } = useFileUpload();
   const createPost = useCreatePost();
@@ -44,6 +46,8 @@ export const PostCreator: FC = () => {
     setHasTouchedFields(Object.keys(touchedFields).length > 0);
   }, [touchedFields]);
 
+  const handleNavigate = () => navigate(ROUTES.MY_POSTS, { replace: true });
+
   const onSubmit = async (input: PostCreatorFormData) => {
     try {
       setError(null);
@@ -53,6 +57,8 @@ export const PostCreator: FC = () => {
       };
       await createPost(createdPost);
       reset(state.defaultValues);
+      handleNavigate();
+      setIsOpenAlert(true);
     } catch (error) {
       console.log(error);
       setError("Не удалось создать пост");
@@ -74,12 +80,11 @@ export const PostCreator: FC = () => {
     setIsOpenAttentionModal(false);
   };
 
+  const handleAlertOnClick = () => setIsOpenAlert(false);
+
   return (
     <>
-      <LinkToAnyPage
-        content="Мои посты"
-        onClick={() => navigate(ROUTES.MY_POSTS, { replace: true })}
-      />
+      <LinkToAnyPage content="Мои посты" onClick={handleNavigate} />
       <div className={styles.post__creator}>
         <FormProvider {...methods}>
           <PostCreateForm
@@ -96,6 +101,13 @@ export const PostCreator: FC = () => {
         </FormProvider>
         {error && <span className="error">{error}</span>}
       </div>
+      {isOpenAlert && (
+        <Alert
+          text="Пост был успешно создан."
+          isSuccess={true}
+          onClick={handleAlertOnClick}
+        />
+      )}
     </>
   );
 };
