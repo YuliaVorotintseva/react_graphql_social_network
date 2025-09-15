@@ -13,10 +13,10 @@ import { EditProfileForm } from "../../../../features/user/ui/EditProfileForm/Ed
 import { LinkToAnyPage } from "../../../../shared/ui/links/LinkToAnyPage/LinkToAnyPage";
 import { Avatar } from "../../../../shared/ui/avatar/Avatar";
 import { ROUTES } from "../../../../shared/config/routes";
-
-import styles from "./ProfilePage.module.scss";
 import { AvatarOptiosModal } from "./AvatarOptionsModal/AvatarOptionsModal";
 import { Alert } from "../../../../shared/ui/alerts/Alert";
+
+import styles from "./ProfilePage.module.scss";
 
 export const ProfilePage = () => {
   const { user } = useAuth();

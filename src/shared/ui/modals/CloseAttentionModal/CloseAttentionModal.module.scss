@@ -43,5 +43,18 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 23.8vw;
+  gap: 16px;
+}
+
+@media screen and (width<=380px) {
+  .modal {
+    width: 100%;
+    margin: 0;
+    margin-top: calc(100vh - 180px);
+    border-radius: 16px 16px 0 0;
+  }
+
+  .modal__content {
+    width: 100%;
+  }
 }
