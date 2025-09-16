@@ -60,7 +60,7 @@ $secondary-bg: var(--control-alter-color);
 }
 
 .primary__btn,
-.secondary_btn {
+.secondary__btn {
   @include button-base;
 }
 
@@ -68,7 +68,7 @@ $secondary-bg: var(--control-alter-color);
   @include primary-button;
 }
 
-.secondary_btn {
+.secondary__btn {
   @include secondary-button;
 }
 
