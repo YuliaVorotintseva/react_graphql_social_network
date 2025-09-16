@@ -20,7 +20,7 @@ export const LogUpForm = () => {
   const [firstStepData, setFirstStepData] =
     useState<RegistrationFirstStepData | null>(null);
   const [currentStep, setCurrentStep] = useState<1 | 2>(1);
-  const logup = useLogup();
+  const { logup, loading } = useLogup();
 
   useEffect(() => {
     if (isLoggedUp) {
@@ -50,7 +50,7 @@ export const LogUpForm = () => {
       setLogupError(null);
       await logup(userData);
       setIsLoggedUp(true);
-    } catch (error) {
+    } catch (error: unknown) {
       console.log(error);
       setLogupError("Не удалось произвести регистрацию");
       setIsLoggedUp(false);
@@ -63,7 +63,7 @@ export const LogUpForm = () => {
       {currentStep === 1 ? (
         <LogUpFirstStepForm onContinue={onContinue} />
       ) : (
-        <LogUpSecondStepForm onSubmit={onSubmit} />
+        <LogUpSecondStepForm onSubmit={onSubmit} isLoading={loading} />
       )}
       {logupError && <span className="error">{logupError}</span>}
     </div>

@@ -1,4 +1,4 @@
-import { useAuth } from "../../../app/contexts/AuthContext/useAuth";
+import { useAuth } from "../../../shared/libs/AuthContext/useAuth";
 import { LocalStorageService } from "../../../shared/services/LocalStorageService";
 import {
   useLogUpUserMutation,
@@ -8,10 +8,10 @@ import {
 import type { RegistrationData } from "../../../shared/types/types";
 
 export const useLogup = () => {
-  const [logUpUserMutation] = useLogUpUserMutation();
+  const [logUpUserMutation, { loading, error }] = useLogUpUserMutation();
   const { setUser } = useAuth();
 
-  return async (registrationData: RegistrationData) => {
+  const logup = async (registrationData: RegistrationData) => {
     try {
       const input: SignUpRequest = {
         email: registrationData.email,
@@ -42,8 +42,14 @@ export const useLogup = () => {
         LocalStorageService.setUser(newUser);
         LocalStorageService.setToken(token);
       }
-    } catch (error) {
+    } catch (error: unknown) {
       console.log(error);
     }
+  };
+
+  return {
+    logup,
+    loading,
+    error,
   };
 };

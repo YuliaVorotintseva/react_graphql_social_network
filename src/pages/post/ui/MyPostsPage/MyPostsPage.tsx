@@ -1,14 +1,14 @@
 import { useNavigate } from "react-router-dom";
 
 import { useFindMyPostsQuery } from "../../../../shared/types/api-types";
-import { useAuth } from "../../../../app/contexts/AuthContext/useAuth";
+import { useAuth } from "../../../../shared/libs/AuthContext/useAuth";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { PostCard } from "../PostCard/PostCard";
 import { Avatar } from "../../../../shared/ui/avatar/Avatar";
 import { EmptyMyPostsPage } from "./EmptyPage/EmptyMyPostsPage";
 import { ROUTES } from "../../../../shared/config/routes";
 import { AppendButton } from "../../../../shared/ui/buttons/icons/append/AppendButton";
-import { LoadingPage } from "../LoadingPage/LoadingPage";
+import { LoadingPage } from "../../../../widgets/Layout/ui/MainLayout/ui/LoadingPage/LoadingPage";
 
 import styles from "./MyPostsPage.module.scss";
 
@@ -16,7 +16,6 @@ export const MyPostsPage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
 
-  const text = "Lorem ipsum dolor sit amet consectetur adipisicing elit.";
   const { data, loading } = useFindMyPostsQuery({
     variables: {
       limit: 10,
@@ -46,7 +45,7 @@ export const MyPostsPage = () => {
         <div className={styles.create__post}>
           <div className={styles.avatar}>
             <Avatar avatarUrl={user?.avatarUrl} format="header" />
-            <p>{text}</p>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
           </div>
           <div className={styles.create__btn_desktop}>
             <Button

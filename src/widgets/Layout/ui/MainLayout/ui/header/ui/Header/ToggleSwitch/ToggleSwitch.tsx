@@ -1,4 +1,4 @@
-import { useTheme } from "../../../../../../../../../app/contexts/ThemeContext/useTheme";
+import { useTheme } from "../../../../../../../../../shared/libs/ThemeContext/useTheme";
 
 import styles from "./ToggleSwitch.module.scss";
 

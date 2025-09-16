@@ -48,7 +48,7 @@ export const PostData: FC<PostDataProps> = ({
       } else {
         await likePost(input);
       }
-    } catch (error) {
+    } catch (error: unknown) {
       console.log(error);
     }
   };
@@ -57,7 +57,7 @@ export const PostData: FC<PostDataProps> = ({
     try {
       await deletePost({ id: post.id });
       setIsSuccess(true);
-    } catch (error) {
+    } catch (error: unknown) {
       console.log(error);
       setIsSuccess(false);
     } finally {

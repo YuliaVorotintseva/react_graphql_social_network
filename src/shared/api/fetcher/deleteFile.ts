@@ -13,7 +13,7 @@ export const deleteFile = async (
         headers: getHeaders(),
       },
     );
-  } catch (error) {
+  } catch (error: unknown) {
     console.error("Error deleting file:", error);
   }
 };

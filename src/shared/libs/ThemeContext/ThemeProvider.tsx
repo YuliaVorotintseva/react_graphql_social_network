@@ -1,22 +1,19 @@
-import { useEffect, useState, type FC, type ReactNode } from "react";
+import { useState, type FC, type ReactNode } from "react";
 
 import { ThemeContext } from "./ThemeContext";
-import { LocalStorageService } from "../../../shared/services/LocalStorageService";
+import type { Theme } from "../../types/types";
+import { LocalStorageService } from "../../services/LocalStorageService";
 
 type ThemeProviderProps = {
   children: ReactNode;
 };
 
 export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-
-  useEffect(() => {
-    const storedTheme = LocalStorageService.getTheme() as "light" | "dark";
-    if (storedTheme) {
-      setTheme(storedTheme);
-      document.documentElement.setAttribute("data-theme", storedTheme);
-    }
-  }, []);
+  const [theme, setTheme] = useState<Theme>(() => {
+    const storedTheme = LocalStorageService.getTheme() as Theme;
+    document.documentElement.setAttribute("data-theme", storedTheme);
+    return storedTheme || "light";
+  });
 
   const switchTheme = () => {
     const newTheme = theme === "light" ? "dark" : "light";

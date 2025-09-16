@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { ProfileOptions } from "./options/ProfileOptions";
 import { Avatar } from "../../../../../../shared/ui/avatar/Avatar";
-import { useAuth } from "../../../../../../app/contexts/AuthContext/useAuth";
+import { useAuth } from "../../../../../../shared/libs/AuthContext/useAuth";
 import { DropdownButton } from "../../../../../../shared/ui/buttons/icons/dropdown/DropdownButton";
 
 import styles from "./ProfileInfo.module.scss";

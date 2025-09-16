@@ -22,7 +22,7 @@ export const EmailController = <T extends FieldValues>({
     render={({ field, fieldState: { error, isTouched } }) => (
       <InputWrapper
         type="email"
-        error={error}
+        error={error?.message}
         isTouched={isTouched}
         description={description}
         placeholder={placeholder}

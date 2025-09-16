@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC } from "react";
+import type { FC } from "react";
 
 import { getIcon } from "../../util/getIcon";
 import type { InputProps } from "../../InputProps";
@@ -12,26 +12,18 @@ export const Input: FC<InputProps> = ({
   description,
   placeholder,
   ...field
-}) => {
-  const [isValid, setIsValid] = useState(true);
-
-  useEffect(() => {
-    setIsValid(!!error?.message);
-  }, [error]);
-
-  return (
-    <label className={styles.label}>
-      {description}
-      <div className={styles.wrap__input}>
-        <input
-          {...field}
-          type={type}
-          className={styles.input}
-          placeholder={placeholder}
-        />
-        <div className={styles.input__img}>{isTouched && getIcon(isValid)}</div>
-      </div>
-      <span className={styles.error__msg}>{isValid && error?.message}</span>
-    </label>
-  );
-};
+}) => (
+  <label className={styles.label}>
+    {description}
+    <div className={styles.wrap__input}>
+      <input
+        {...field}
+        type={type}
+        className={styles.input}
+        placeholder={placeholder}
+      />
+      <div className={styles.input__img}>{isTouched && getIcon(!!error)}</div>
+    </div>
+    <span className={styles.error__msg}>{error}</span>
+  </label>
+);

@@ -1,4 +1,4 @@
-import { useAuth } from "../../../app/contexts/AuthContext/useAuth";
+import { useAuth } from "../../../shared/libs/AuthContext/useAuth";
 import { LocalStorageService } from "../../../shared/services/LocalStorageService";
 import {
   useLogInUserMutation,
@@ -7,17 +7,17 @@ import {
 } from "../../../shared/types/api-types";
 
 export const useLogin = () => {
-  const [logInUserMutation] = useLogInUserMutation();
+  const [logInUserMutation, { loading, error }] = useLogInUserMutation();
   const { setUser } = useAuth();
 
-  return async (input: SignInRequest) => {
+  const login = async (input: SignInRequest) => {
     try {
       const { data } = await logInUserMutation({
         variables: { input },
       });
 
       if (!data || !data.userSignIn) {
-        throw new Error("Login failed: no data received");
+        throw new Error("Login failed: no user data received");
       }
       const { user, token } = data.userSignIn;
 
@@ -28,8 +28,14 @@ export const useLogin = () => {
       setUser(user as UserModel);
       LocalStorageService.setUser(user as UserModel);
       LocalStorageService.setToken(token);
-    } catch (error) {
+    } catch (error: unknown) {
       console.log(error);
     }
+  };
+
+  return {
+    login,
+    loading,
+    error,
   };
 };

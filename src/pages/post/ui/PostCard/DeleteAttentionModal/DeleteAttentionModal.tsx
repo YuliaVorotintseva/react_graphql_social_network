@@ -30,7 +30,7 @@ export const DeleteAttentionModal: FC<DeleteAttentionModalProps> = ({
             type="button"
             content="Отменить"
             onClick={onClose}
-            isPrimary={false}
+            variant="secondary"
           />
           <Button type="button" content="Удалить" onClick={onDelete} />
         </div>

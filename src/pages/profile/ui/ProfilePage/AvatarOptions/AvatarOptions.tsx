@@ -1,6 +1,6 @@
 import { useRef, type ChangeEvent, type FC } from "react";
 
-import { useAuth } from "../../../../../app/contexts/AuthContext/useAuth";
+import { useAuth } from "../../../../../shared/libs/AuthContext/useAuth";
 import { deleteFile } from "../../../../../shared/api/fetcher/deleteFile";
 import { useFileUpload } from "../../../../../shared/api/fetcher/useFileUpload";
 

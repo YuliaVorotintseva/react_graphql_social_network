@@ -1,6 +1,6 @@
 import { useFindFavoritesPostsQuery } from "../../../../shared/types/api-types";
 import { EmptyFavoritePostsPage } from "./EmptyPage/EmptyFavoritePostsPage";
-import { LoadingPage } from "../LoadingPage/LoadingPage";
+import { LoadingPage } from "../../../../widgets/Layout/ui/MainLayout/ui/LoadingPage/LoadingPage";
 import { PostCard } from "../PostCard/PostCard";
 
 import styles from "./FavoritePostsPage.module.scss";

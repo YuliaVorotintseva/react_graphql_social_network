@@ -21,6 +21,7 @@ type EditProfileFormProps = {
   isOpenAttentionModal: boolean;
   updatedError: string | null;
   hasTouchedFields: boolean;
+  isLoading: boolean;
 };
 
 export const EditProfileForm: FC<EditProfileFormProps> = ({
@@ -31,6 +32,7 @@ export const EditProfileForm: FC<EditProfileFormProps> = ({
   onResetForm,
   onSaveChanges,
   onOpenModal,
+  isLoading,
 }) => {
   const { control, handleSubmit } = useFormContext<ProfileEditorFormData>();
 
@@ -104,11 +106,15 @@ export const EditProfileForm: FC<EditProfileFormProps> = ({
         <Button
           type="button"
           content="Отменить"
-          isPrimary={false}
+          variant="secondary"
           disabled={!hasTouchedFields}
           onClick={onOpenModal}
         />
-        <Button content="Сохранить" disabled={!hasTouchedFields} />
+        <Button
+          content="Сохранить"
+          isLoading={isLoading}
+          disabled={!hasTouchedFields}
+        />
       </div>
       {isOpenAttentionModal && (
         <CloseAttentionModal onReset={onResetForm} onSave={onSaveChanges} />

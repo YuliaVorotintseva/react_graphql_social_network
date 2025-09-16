@@ -1,42 +1,40 @@
-import type { FC } from "react";
+import { useState, type FC } from "react";
 
 import styles from "./Tabs.module.scss";
 
-export type TabsProps = {
-  firstContent: string;
-  secondContent: string;
-  firstOnClick: (setIs: boolean) => void;
-  secondOnClick: (setIs: boolean) => void;
-  activeTab: 0 | 1;
+type TabItem = {
+  content: string;
 };
 
-export const Tabs: FC<TabsProps> = ({
-  firstContent,
-  secondContent,
-  firstOnClick,
-  secondOnClick,
-  activeTab,
-}) => (
-  <div className={styles.tabs__btns}>
-    <button
-      className={
-        activeTab === 0
-          ? `${styles.tabs__btn_first} ${styles.active}`
-          : styles.tabs__btn_first
-      }
-      onClick={() => firstOnClick(true)}
-    >
-      {firstContent}
-    </button>
-    <button
-      className={
-        activeTab === 1
-          ? `${styles.tabs__btn_second} ${styles.active}`
-          : styles.tabs__btn_second
-      }
-      onClick={() => secondOnClick(false)}
-    >
-      {secondContent}
-    </button>
-  </div>
-);
+export type TabsProps = {
+  index: number;
+  tabs: TabItem[];
+  onChange: (index: number) => void;
+};
+
+export const Tabs: FC<TabsProps> = ({ index, tabs, onChange }) => {
+  const [tabIndex, setTabIndex] = useState(index);
+
+  const onClick = (index: number) => {
+    setTabIndex(index);
+    onChange(index);
+  };
+
+  return (
+    <div className={styles.tabs__btns}>
+      {tabs.map((tab, index) => (
+        <button
+          key={index}
+          className={
+            index === tabIndex
+              ? `${styles.tabs__btn} ${styles.active}`
+              : styles.tabs__btn
+          }
+          onClick={() => onClick(index)}
+        >
+          {tab.content}
+        </button>
+      ))}
+    </div>
+  );
+};

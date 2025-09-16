@@ -20,6 +20,8 @@ export interface AuthContextProps {
   setUser: (user: UserModel | null) => void;
 }
 
+export type Theme = "light" | "dark";
+
 export interface ThemeContextProps {
   theme: "light" | "dark";
   switchTheme: () => void;

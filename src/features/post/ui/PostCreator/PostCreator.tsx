@@ -2,16 +2,18 @@ import { useState, useEffect, type FC } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 
+import {
+  useCreatePostMutation,
+  type CreatePostRequest,
+} from "../../../../shared/types/api-types";
 import { LinkToAnyPage } from "../../../../shared/ui/links/LinkToAnyPage/LinkToAnyPage";
 import { useFileUpload } from "../../../../shared/api/fetcher/useFileUpload";
-import type { CreatePostRequest } from "../../../../shared/types/api-types";
 import { PostCreateForm } from "./PostCreateForm/PostCreateForm";
 import type { PostCreatorFormData } from "./PostCreatorFormData";
-import { useCreatePost } from "../../modal/useCreatePost";
+import { Alert } from "../../../../shared/ui/alerts/Alert";
 import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "./PostCreator.module.scss";
-import { Alert } from "../../../../shared/ui/alerts/Alert";
 
 export type PostCreatorProps = {
   defaultValues: PostCreatorFormData;
@@ -24,8 +26,8 @@ export const PostCreator: FC = () => {
   const [hasTouchedFields, setHasTouchedFields] = useState(false);
   const [isOpenAlert, setIsOpenAlert] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [createPostMutation] = useCreatePostMutation();
   const { uploadFile, progress } = useFileUpload();
-  const createPost = useCreatePost();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -48,18 +50,23 @@ export const PostCreator: FC = () => {
 
   const handleNavigate = () => navigate(ROUTES.MY_POSTS, { replace: true });
 
-  const onSubmit = async (input: PostCreatorFormData) => {
+  const onSubmit = async (formData: PostCreatorFormData) => {
     try {
       setError(null);
-      const createdPost: CreatePostRequest = {
-        ...input,
+      const input: CreatePostRequest = {
+        ...formData,
         mediaUrl,
       };
-      await createPost(createdPost);
+      const { data } = await createPostMutation({ variables: { input } });
+
+      if (!data) {
+        throw new Error("Creation failed: no data received");
+      }
+
       reset(state.defaultValues);
       handleNavigate();
       setIsOpenAlert(true);
-    } catch (error) {
+    } catch (error: unknown) {
       console.log(error);
       setError("Не удалось создать пост");
     }

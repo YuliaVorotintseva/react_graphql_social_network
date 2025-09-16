@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { DropdownButton } from "../../../../shared/ui/buttons/icons/dropdown/DropdownButton";
 import { PostsOptions } from "./postsOptions/PostsOptions";
-import { LoadingPage } from "../LoadingPage/LoadingPage";
+import { LoadingPage } from "../../../../widgets/Layout/ui/MainLayout/ui/LoadingPage/LoadingPage";
 import { PostCard } from "../PostCard/PostCard";
 import {
   PostFilterType,
@@ -22,34 +22,14 @@ export const MainPostsPage = () => {
     },
   });
 
-  const sortPostsByDate = () => {
-    if (data && data.posts.data) {
-      return [...data.posts.data].sort((a, b) => {
-        const dateA = new Date(a.createdAt).getTime();
-        const dateB = new Date(b.createdAt).getTime();
-        return dateB - dateA;
-      });
-    }
-    return [];
-  };
-
-  const sortPostsByLikes = () => {
-    if (data && data.posts.data) {
-      return [...data.posts.data].sort((a, b) => b.likesCount - a.likesCount);
-    }
-    return [];
-  };
-
   const handleOnClickNewPosts = () => {
     setIsShowBest(false);
     setIsShowOptions(false);
-    sortPostsByDate();
   };
 
   const handleOnClickBestPosts = async () => {
     setIsShowBest(true);
     setIsShowOptions(false);
-    sortPostsByLikes();
   };
 
   if (loading) {

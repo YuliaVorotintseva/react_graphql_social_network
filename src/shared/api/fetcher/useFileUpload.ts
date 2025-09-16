@@ -13,7 +13,7 @@ export const useFileUpload = () => {
     try {
       const clearUrl = await getClearUrl(type, file, setProgress);
       return clearUrl;
-    } catch (error) {
+    } catch (error: unknown) {
       console.log("Failed to upload file: ", error);
     } finally {
       setIsUploading(false);

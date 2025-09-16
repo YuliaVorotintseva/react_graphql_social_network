@@ -57,7 +57,7 @@ export const PostCreateForm: FC<PostCreateFormProps> = ({
       <div className={styles.post__btns}>
         <Button
           type="button"
-          isPrimary={false}
+          variant="secondary"
           content="Отменить"
           disabled={!hasTouchedFields}
           onClick={onOpenModal}

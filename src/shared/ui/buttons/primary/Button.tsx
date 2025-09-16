@@ -2,15 +2,18 @@ import type { FC, ComponentProps } from "react";
 
 import styles from "./Button.module.scss";
 
+export type Variant = "primary" | "secondary";
+
 export interface ButtonProps extends ComponentProps<"button"> {
-  isPrimary?: boolean;
   content: string;
+  isLoading?: boolean;
+  variant?: Variant;
   classBtnWidth?: "small" | "large";
 }
 
 export const Button: FC<ButtonProps> = ({
   type = "submit",
-  isPrimary = true,
+  variant = "primary",
   content,
   classBtnWidth = "small",
   disabled = false,
@@ -18,7 +21,7 @@ export const Button: FC<ButtonProps> = ({
 }) => (
   <button
     type={type}
-    className={`${isPrimary ? styles.primary__btn : styles.secondary_btn} ${styles[classBtnWidth]}`}
+    className={styles[`${variant}__btn`] + " " + styles[classBtnWidth]}
     disabled={disabled}
     onClick={onClick}
   >

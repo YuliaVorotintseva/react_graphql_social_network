@@ -2,13 +2,13 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 import { Logo } from "../../../../../../../../shared/ui/logo/Logo";
+import { Avatar } from "../../../../../../../../shared/ui/avatar/Avatar";
 import { ProfileInfo } from "../../../profile/ProfileInfo";
 import { ToggleSwitch } from "./ToggleSwitch/ToggleSwitch";
 import { MenuButton } from "../../../../../../../../shared/ui/buttons/menu/MenuButton";
 import { ROUTES } from "../../../../../../../../shared/config/routes";
-import { useAuth } from "../../../../../../../../app/contexts/AuthContext/useAuth";
-import { Avatar } from "../../../../../../../../shared/ui/avatar/Avatar";
-import { useTheme } from "../../../../../../../../app/contexts/ThemeContext/useTheme";
+import { useAuth } from "../../../../../../../../shared/libs/AuthContext/useAuth";
+import { useTheme } from "../../../../../../../../shared/libs/ThemeContext/useTheme";
 
 import styles from "./Header.module.scss";
 

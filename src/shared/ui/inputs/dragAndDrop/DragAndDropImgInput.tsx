@@ -6,9 +6,12 @@ import {
   type FC,
 } from "react";
 
-import styles from "./DragAndDropImgInput.module.scss";
 import { ProgressBar } from "../progressBar/ProgressBar";
 import { DefaultImgIcon } from "../../../assets/icons/DefaultImgIcon";
+
+import styles from "./DragAndDropImgInput.module.scss";
+
+const MAX_FILE_SIZE = 5 * 1024 ** 2;
 
 export type DropAndUploadImgInputProps = {
   onUpload: (file: File) => void;
@@ -23,7 +26,6 @@ export const DragAndDropImgInput: FC<DropAndUploadImgInputProps> = ({
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const acceptedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
-  const maxFileSize = 5 * 1024 ** 2;
 
   const validate = (file: File) => {
     if (!acceptedTypes.includes(file.type)) {
@@ -33,7 +35,7 @@ export const DragAndDropImgInput: FC<DropAndUploadImgInputProps> = ({
       return false;
     }
 
-    if (file.size > maxFileSize) {
+    if (file.size > MAX_FILE_SIZE) {
       setError(
         `Размер файла превышает максимально допустимое значение (5МВ)\nразмер ващего файла: ${file.size / 1024 ** 2}MB`,
       );

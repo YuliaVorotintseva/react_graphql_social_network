@@ -26,7 +26,7 @@ export const PhoneNumberController = <T extends FieldValues>({
       <InputWrapper
         {...field}
         type="tel"
-        error={error}
+        error={error?.message}
         isTouched={isTouched}
         description={description}
         placeholder={placeholder}

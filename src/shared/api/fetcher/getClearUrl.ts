@@ -15,8 +15,8 @@ const getSignedUrl = async (
       },
     );
     return response.data;
-  } catch (error) {
-    console.error("Error getting signed URL:", error);
+  } catch (error: unknown) {
+    console.error("Error getting signed URL: ", error);
   }
 };
 
@@ -37,8 +37,8 @@ const uploadFileToS3 = async (
         }
       },
     });
-  } catch (error) {
-    console.error("Failed uploading file to S3:", error);
+  } catch (error: unknown) {
+    console.error("Failed uploading file to S3: ", error);
   }
 };
 
@@ -61,7 +61,7 @@ export const getClearUrl = async (
 
     await uploadFileToS3(signedUrl, file, onProgress);
     return signedUrl.split("?")[0];
-  } catch (error) {
-    console.error("Error uploading file to S3:", error);
+  } catch (error: unknown) {
+    console.error("Error uploading file to S3: ", error);
   }
 };

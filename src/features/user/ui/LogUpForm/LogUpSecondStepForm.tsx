@@ -15,10 +15,12 @@ export type LogupSecondStepFormData = {
 
 export type LogUpSecondStepFormProps = {
   onSubmit: (data: RegistrationSecondStepFormData) => void;
+  isLoading: boolean;
 };
 
 export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
   onSubmit,
+  isLoading,
 }) => {
   const { control, handleSubmit } = useForm<LogupSecondStepFormData>({
     defaultValues: {
@@ -54,7 +56,11 @@ export const LogUpSecondStepForm: FC<LogUpSecondStepFormProps> = ({
           placeholder="Write your middlename here"
         />
       </div>
-      <Button content="Создать аккаунт" classBtnWidth="large" />
+      <Button
+        content="Создать аккаунт"
+        classBtnWidth="large"
+        isLoading={isLoading}
+      />
     </form>
   );
 };

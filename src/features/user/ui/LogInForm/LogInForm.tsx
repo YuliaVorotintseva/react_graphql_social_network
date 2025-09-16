@@ -19,7 +19,7 @@ export type LoginFormData = {
 export const LogInForm = () => {
   const [loginError, setLoginError] = useState<string | null>(null);
   const navigate = useNavigate();
-  const login = useLogin();
+  const { login, loading } = useLogin();
   const { control, handleSubmit } = useForm<LoginFormData>({
     defaultValues: {
       email: "",
@@ -33,7 +33,7 @@ export const LogInForm = () => {
       setLoginError(null);
       await login(input);
       navigate(ROUTES.POSTS, { replace: true });
-    } catch (error) {
+    } catch (error: unknown) {
       console.log(error);
       setLoginError("Неправильный логин или пароль");
     }
@@ -58,7 +58,7 @@ export const LogInForm = () => {
           />
           {loginError && <span className="error">{loginError}</span>}
         </div>
-        <Button content="Войти" classBtnWidth="large" />
+        <Button content="Войти" classBtnWidth="large" isLoading={loading} />
       </form>
     </div>
   );

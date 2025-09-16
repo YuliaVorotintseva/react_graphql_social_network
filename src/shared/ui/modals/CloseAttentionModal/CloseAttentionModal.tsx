@@ -21,7 +21,7 @@ export const CloseAttentionModal: React.FC<CloseAttentionModalProps> = ({
         <Button
           type="button"
           content="Не сохранять"
-          isPrimary={false}
+          variant="secondary"
           onClick={onReset}
         />
         <Button type="button" content="Сохранить" onClick={onSave} />

@@ -22,7 +22,7 @@ export const LinkCopyModal: FC<LinkCopyModalProps> = ({ link, onClose }) => {
     try {
       await navigator.clipboard.writeText(link);
       setIsSuccess(true);
-    } catch (error) {
+    } catch (error: unknown) {
       console.log(error);
       setIsSuccess(false);
     } finally {

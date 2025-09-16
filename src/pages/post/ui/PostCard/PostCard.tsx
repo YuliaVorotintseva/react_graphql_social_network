@@ -12,7 +12,8 @@ type PostCardProps = {
 export const PostCard: FC<PostCardProps> = ({ post }) => {
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
 
-  const handleOnClick = () => setIsDescriptionExpanded(!isDescriptionExpanded);
+  const handleOnClick = () =>
+    setIsDescriptionExpanded((prevState) => !prevState);
 
   const data = (
     <PostData

@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 
 import { logout } from "../../../api/logout";
 import { ROUTES } from "../../../../../../../shared/config/routes";
-import { useAuth } from "../../../../../../../app/contexts/AuthContext/useAuth";
+import { useAuth } from "../../../../../../../shared/libs/AuthContext/useAuth";
 
 import styles from "./ProfileOptions.module.scss";
 
