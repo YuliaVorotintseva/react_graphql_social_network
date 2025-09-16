@@ -7,7 +7,7 @@ import { ROUTES } from "../../shared/config/routes";
 
 export const PublicRoutes = () => (
   <Routes>
-    <Route element={<AuthLayout />}>
+    <Route path={ROUTES.HOME} element={<AuthLayout />}>
       <Route path={ROUTES.LOGIN} element={<LogInForm />} />
       <Route path={ROUTES.LOGUP} element={<LogUpForm />} />
     </Route>
