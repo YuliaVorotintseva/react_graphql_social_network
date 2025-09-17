@@ -1,5 +1,7 @@
 import type { FC, ComponentProps } from "react";
 
+import svgLoading from "../../../images/loading.svg";
+
 import styles from "./Button.module.scss";
 
 export type Variant = "primary" | "secondary";
@@ -15,6 +17,7 @@ export const Button: FC<ButtonProps> = ({
   type = "submit",
   variant = "primary",
   content,
+  isLoading,
   classBtnWidth = "small",
   disabled = false,
   onClick = () => {},
@@ -25,6 +28,6 @@ export const Button: FC<ButtonProps> = ({
     disabled={disabled}
     onClick={onClick}
   >
-    {content}
+    {isLoading ? svgLoading : content}
   </button>
 );

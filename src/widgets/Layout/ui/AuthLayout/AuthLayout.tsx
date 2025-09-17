@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 
 import { Tabs } from "../../../../shared/ui/tabs/Tabs/Tabs";
@@ -5,7 +6,6 @@ import { Logo } from "../../../../shared/ui/logo/Logo";
 import { ROUTES } from "../../../../shared/config/routes";
 
 import styles from "./AuthLayout.module.scss";
-import { useEffect, useState } from "react";
 
 export const AuthLayout = () => {
   const [isLogin, setIsLogin] = useState(true);
