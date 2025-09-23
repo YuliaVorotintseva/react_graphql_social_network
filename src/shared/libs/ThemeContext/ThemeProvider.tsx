@@ -11,8 +11,9 @@ type ThemeProviderProps = {
 export const ThemeProvider: FC<ThemeProviderProps> = ({ children }) => {
   const [theme, setTheme] = useState<Theme>(() => {
     const storedTheme = LocalStorageService.getTheme() as Theme;
-    document.documentElement.setAttribute("data-theme", storedTheme);
-    return storedTheme || "light";
+    const currentTheme = storedTheme || "light";
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    return currentTheme;
   });
 
   const switchTheme = () => {

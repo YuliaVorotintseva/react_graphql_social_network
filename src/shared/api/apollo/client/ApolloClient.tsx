@@ -18,7 +18,9 @@ const cache = new InMemoryCache();
 export const client = new ApolloClient({
   cache: cache,
   link: from([authLink, errorLink, httpLink]),
-  name: "social_network_react_task3",
+  clientAwareness: {
+    name: "social_network_react_task3",
+  },
   queryDeduplication: false,
   defaultOptions: {
     watchQuery: {

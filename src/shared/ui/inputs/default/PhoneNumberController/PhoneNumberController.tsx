@@ -27,7 +27,7 @@ export const PhoneNumberController = <T extends FieldValues>({
         {...field}
         type="tel"
         error={error?.message}
-        isTouched={isTouched}
+        istouched={isTouched ? "true" : "false"}
         description={description}
         placeholder={placeholder}
       />

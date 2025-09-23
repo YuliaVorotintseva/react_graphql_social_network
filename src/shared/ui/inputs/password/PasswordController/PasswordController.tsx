@@ -39,7 +39,7 @@ export const PasswordController = <T extends FieldValues>({
     render={({ field, fieldState: { error, isTouched } }) => (
       <PasswordInput
         error={error?.message}
-        isTouched={isTouched}
+        istouched={isTouched ? "true" : "false"}
         description={description}
         placeholder={placeholder}
         {...field}

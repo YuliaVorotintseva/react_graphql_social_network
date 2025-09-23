@@ -15,7 +15,7 @@ export const PasswordInput: FC<InputProps> = ({
   const [isValid, setIsValid] = useState(true);
 
   useEffect(() => {
-    setIsValid(!!error?.message);
+    setIsValid(!!error);
   }, [error]);
 
   return (
@@ -34,7 +34,7 @@ export const PasswordInput: FC<InputProps> = ({
           onClick={() => setShowPassword(!showPassword)}
         />
       </div>
-      <span className={styles.error__msg}>{isValid && error?.message}</span>
+      <span className={styles.error__msg}>{isValid && error}</span>
     </label>
   );
 };

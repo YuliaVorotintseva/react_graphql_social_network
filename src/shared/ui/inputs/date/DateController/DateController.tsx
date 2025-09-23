@@ -17,7 +17,7 @@ export const DateController = <T extends FieldValues>({
         {...field}
         value={field.value}
         error={error?.message}
-        isTouched={isTouched}
+        istouched={isTouched ? "true" : "false"}
         placeholder={placeholder}
         description={description}
       />

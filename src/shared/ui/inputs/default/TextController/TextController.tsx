@@ -18,7 +18,7 @@ export const TextController = <T extends FieldValues>({
     render={({ field, fieldState: { error, isTouched } }) => (
       <InputWrapper
         error={error?.message}
-        isTouched={isTouched}
+        istouched={isTouched ? "true" : "false"}
         description={description}
         placeholder={placeholder}
         {...field}
