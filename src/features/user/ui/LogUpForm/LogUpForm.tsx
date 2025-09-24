@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { LogUpFirstStepForm } from "./LogUpFirstStepForm";
@@ -15,18 +15,11 @@ import styles from "../styles/AuthForm.module.scss";
 
 export const LogUpForm = () => {
   const navigate = useNavigate();
-  const [isLoggedUp, setIsLoggedUp] = useState(false);
   const [logupError, setLogupError] = useState<string | null>(null);
   const [firstStepData, setFirstStepData] =
     useState<RegistrationFirstStepData | null>(null);
   const [currentStep, setCurrentStep] = useState<1 | 2>(1);
   const { logup, loading } = useLogup();
-
-  useEffect(() => {
-    if (isLoggedUp) {
-      navigate(ROUTES.PROFILE, { replace: true });
-    }
-  }, [isLoggedUp, navigate]);
 
   const onContinue = (data: RegistrationFirstStepData) => {
     setFirstStepData(data);
@@ -49,11 +42,10 @@ export const LogUpForm = () => {
       };
       setLogupError(null);
       await logup(userData);
-      setIsLoggedUp(true);
+      navigate(ROUTES.PROFILE, { replace: true });
     } catch (error: unknown) {
       console.log(error);
       setLogupError("Не удалось произвести регистрацию");
-      setIsLoggedUp(false);
     }
   };
 

@@ -67,7 +67,10 @@ export const DateInput: FC<InputProps> = ({
           <DayPicker
             mode="single"
             selected={selectedDate}
-            onSelect={setSelectedDate}
+            onSelect={(value) => {
+              setSelectedDate(value);
+              field.onChange(value as any); // eslint-disable-line @typescript-eslint/no-explicit-any
+            }}
             captionLayout="dropdown-years"
             navLayout="around"
             showOutsideDays={true}

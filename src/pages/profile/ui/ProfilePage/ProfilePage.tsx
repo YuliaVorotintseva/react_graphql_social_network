@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FormProvider, useForm } from "react-hook-form";
+import { format } from "date-fns";
 
 import { AvatarOptions } from "./AvatarOptions/AvatarOptions";
 import { GenderType } from "../../../../shared/types/api-types";
@@ -26,12 +27,25 @@ export const ProfilePage = () => {
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
   const [isShowOptions, setIsShowOptions] = useState(false);
   const [isOpenAlert, setIsOpenAlert] = useState(false);
+
   const [updatedAvatarUrl, setUpdatedAvatarUrl] = useState<
     string | null | undefined
   >(user?.avatarUrl);
   const { update, loading } = useUpdate();
 
   const defaultValues: ProfileEditorFormData = {
+    avatarUrl: defaultAvarar,
+    firstName: "",
+    lastName: "",
+    middleName: "",
+    phone: "",
+    gender: GenderType.Female,
+    email: "",
+    birthDate: "",
+    country: "",
+  };
+
+  const values: ProfileEditorFormData = {
     avatarUrl: user?.avatarUrl || defaultAvarar,
     firstName: user?.firstName || "",
     lastName: user?.lastName || "",
@@ -45,6 +59,7 @@ export const ProfilePage = () => {
 
   const methods = useForm<ProfileEditorFormData>({
     defaultValues,
+    values,
     mode: "onChange",
   });
   const {
@@ -66,8 +81,12 @@ export const ProfilePage = () => {
 
   const onSubmit = async (input: ProfileEditorFormData) => {
     try {
+      const formattedDate = input.birthDate
+        ? format(input.birthDate, "yyyy-MM-dd")
+        : "";
       const updatedUser: EditProfileRequest = {
         ...input,
+        birthDate: formattedDate,
         email: input.email ? input.email : "",
         avatarUrl: updatedAvatarUrl,
       };

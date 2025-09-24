@@ -1,7 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
 import { useFindMyPostsQuery } from "../../../../shared/types/api-types";
-import { useAuth } from "../../../../shared/libs/AuthContext/useAuth";
 import { Button } from "../../../../shared/ui/buttons/primary/Button";
 import { PostCard } from "../PostCard/PostCard";
 import { Avatar } from "../../../../shared/ui/avatar/Avatar";
@@ -11,12 +10,13 @@ import { AppendButton } from "../../../../shared/ui/buttons/icons/append/AppendB
 import { LoadingPage } from "../../../../widgets/Layout/ui/MainLayout/ui/LoadingPage/LoadingPage";
 
 import styles from "./MyPostsPage.module.scss";
+import { LocalStorageService } from "../../../../shared/services/LocalStorageService";
 
 export const MyPostsPage = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const user = JSON.parse(LocalStorageService.getUser() || "");
 
-  const { data, loading } = useFindMyPostsQuery({
+  const { data, loading, refetch } = useFindMyPostsQuery({
     variables: {
       limit: 10,
     },
@@ -62,7 +62,7 @@ export const MyPostsPage = () => {
       <div className={styles.posts}>
         {data?.myPosts.data && data.myPosts.data.length > 0 ? (
           data.myPosts.data.map((post) => (
-            <PostCard key={post.id} post={post} />
+            <PostCard key={post.id} post={post} refetch={refetch} />
           ))
         ) : (
           <EmptyMyPostsPage />

@@ -15,7 +15,7 @@ export const MainPostsPage = () => {
   const [isShowBest, setIsShowBest] = useState(false);
   const [isShowOptions, setIsShowOptions] = useState(false);
 
-  const { data, loading } = useFindAllPostsQuery({
+  const { data, loading, refetch } = useFindAllPostsQuery({
     variables: {
       limit: 10,
       type: isShowBest ? PostFilterType.Top : PostFilterType.New,
@@ -53,7 +53,9 @@ export const MainPostsPage = () => {
       <div className={styles.posts}>
         {data &&
           data.posts.data &&
-          data.posts.data.map((post) => <PostCard key={post.id} post={post} />)}
+          data.posts.data.map((post) => (
+            <PostCard key={post.id} post={post} refetch={refetch} />
+          ))}
       </div>
     </div>
   );

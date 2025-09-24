@@ -6,7 +6,7 @@ import { PostCard } from "../PostCard/PostCard";
 import styles from "./FavoritePostsPage.module.scss";
 
 export const FavoritePostsPage = () => {
-  const { data, loading } = useFindFavoritesPostsQuery({
+  const { data, loading, refetch } = useFindFavoritesPostsQuery({
     variables: {
       limit: 10,
     },
@@ -20,7 +20,7 @@ export const FavoritePostsPage = () => {
     <div className={styles.posts}>
       {data?.favouritePosts.data && data.favouritePosts.data.length > 0 ? (
         data.favouritePosts.data.map((post) => (
-          <PostCard key={post.id} post={post} />
+          <PostCard key={post.id} post={post} refetch={refetch} />
         ))
       ) : (
         <EmptyFavoritePostsPage />

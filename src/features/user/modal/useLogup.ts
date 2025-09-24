@@ -38,9 +38,9 @@ export const useLogup = () => {
           updatedAt: Number.parseInt(Date.now().toString()).toString(),
         };
 
-        setUser(null);
         LocalStorageService.setUser(newUser);
         LocalStorageService.setToken(token);
+        setUser(newUser);
       }
     } catch (error: unknown) {
       console.log(error);

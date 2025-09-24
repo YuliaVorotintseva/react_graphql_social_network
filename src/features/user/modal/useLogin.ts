@@ -25,9 +25,9 @@ export const useLogin = () => {
         throw new Error("Login failed: no token received");
       }
 
-      setUser(user as UserModel);
       LocalStorageService.setUser(user as UserModel);
       LocalStorageService.setToken(token);
+      setUser(user as UserModel);
     } catch (error: unknown) {
       console.log(error);
     }

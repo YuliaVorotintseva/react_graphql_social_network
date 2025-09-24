@@ -17,7 +17,7 @@ export const AuthLayout = () => {
     } else {
       navigate(ROUTES.LOGUP);
     }
-  }, [isLogin]);
+  }, [isLogin, navigate]);
 
   return (
     <div className={styles.auth}>

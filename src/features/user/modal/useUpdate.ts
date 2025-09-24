@@ -21,8 +21,8 @@ export const useUpdate = () => {
       }
       const { user } = data.userEditProfile;
 
-      setUser(user as UserModel);
       LocalStorageService.setUser(user as UserModel);
+      setUser(user as UserModel);
     } catch (error: unknown) {
       console.log(error);
     }

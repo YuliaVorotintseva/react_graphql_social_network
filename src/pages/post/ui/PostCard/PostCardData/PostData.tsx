@@ -22,12 +22,14 @@ type PostDataProps = {
   post: PostModel;
   isDescriptionExpanded: boolean;
   onClick: () => void;
+  refetch: () => void;
 };
 
 export const PostData: FC<PostDataProps> = ({
   post,
   isDescriptionExpanded,
   onClick,
+  refetch,
 }) => {
   const [isOpenAttentionDeleteModal, setIsOpenAttentionDeleteModal] =
     useState(false);
@@ -57,6 +59,7 @@ export const PostData: FC<PostDataProps> = ({
     try {
       await deletePost({ id: post.id });
       setIsSuccess(true);
+      refetch();
     } catch (error: unknown) {
       console.log(error);
       setIsSuccess(false);

@@ -7,9 +7,10 @@ import styles from "./PostCard.module.scss";
 
 type PostCardProps = {
   post: PostModel;
+  refetch: () => void;
 };
 
-export const PostCard: FC<PostCardProps> = ({ post }) => {
+export const PostCard: FC<PostCardProps> = ({ post, refetch }) => {
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
 
   const handleOnClick = () =>
@@ -19,6 +20,7 @@ export const PostCard: FC<PostCardProps> = ({ post }) => {
     <PostData
       post={post}
       onClick={handleOnClick}
+      refetch={refetch}
       isDescriptionExpanded={isDescriptionExpanded}
     />
   );
