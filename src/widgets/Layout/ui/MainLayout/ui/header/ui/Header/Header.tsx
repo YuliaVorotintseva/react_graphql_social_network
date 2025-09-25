@@ -7,8 +7,8 @@ import { ProfileInfo } from "../../../profile/ProfileInfo";
 import { ToggleSwitch } from "./ToggleSwitch/ToggleSwitch";
 import { MenuButton } from "../../../../../../../../shared/ui/buttons/menu/MenuButton";
 import { ROUTES } from "../../../../../../../../shared/config/routes";
-import { useAuth } from "../../../../../../../../shared/libs/AuthContext/useAuth";
 import { useTheme } from "../../../../../../../../shared/libs/ThemeContext/useTheme";
+import { LocalStorageService } from "../../../../../../../../shared/services/LocalStorageService";
 
 import styles from "./Header.module.scss";
 
@@ -21,10 +21,11 @@ const headerLinks = {
 };
 
 export const Header = () => {
-  const location = useLocation();
   const [isOpenMenu, setIsOpenMenu] = useState(false);
-  const { user } = useAuth();
+  const location = useLocation();
   const { theme } = useTheme();
+
+  const user = LocalStorageService.getUser();
   const currentLink = location.pathname;
 
   const getClassName = (item: string) =>

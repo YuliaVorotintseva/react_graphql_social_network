@@ -1,4 +1,3 @@
-import { useAuth } from "../../../shared/libs/AuthContext/useAuth";
 import { LocalStorageService } from "../../../shared/services/LocalStorageService";
 import {
   useLogInUserMutation,
@@ -8,7 +7,6 @@ import {
 
 export const useLogin = () => {
   const [logInUserMutation, { loading, error }] = useLogInUserMutation();
-  const { setUser } = useAuth();
 
   const login = async (input: SignInRequest) => {
     try {
@@ -27,7 +25,6 @@ export const useLogin = () => {
 
       LocalStorageService.setUser(user as UserModel);
       LocalStorageService.setToken(token);
-      setUser(user as UserModel);
     } catch (error: unknown) {
       console.log(error);
     }

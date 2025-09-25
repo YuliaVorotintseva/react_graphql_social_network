@@ -1,6 +1,6 @@
 import { useRef, type ChangeEvent, type FC } from "react";
 
-import { useAuth } from "../../../../../shared/libs/AuthContext/useAuth";
+import { LocalStorageService } from "../../../../../shared/services/LocalStorageService";
 import { deleteFile } from "../../../../../shared/api/fetcher/deleteFile";
 import { useFileUpload } from "../../../../../shared/api/fetcher/useFileUpload";
 
@@ -11,8 +11,8 @@ type AvatarOptionsProps = {
 };
 
 export const AvatarOptions: FC<AvatarOptionsProps> = ({ setAvatarUrl }) => {
-  const { user } = useAuth();
   const { uploadFile } = useFileUpload();
+  const user = LocalStorageService.getUser();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleDeleteAvatar = async () => {

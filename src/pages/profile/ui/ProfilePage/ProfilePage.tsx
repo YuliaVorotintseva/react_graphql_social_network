@@ -7,7 +7,6 @@ import { AvatarOptions } from "./AvatarOptions/AvatarOptions";
 import { GenderType } from "../../../../shared/types/api-types";
 import type { ProfileEditorFormData } from "./ProfileEditorFormData";
 import { useUpdate } from "../../../../features/user/modal/useUpdate";
-import { useAuth } from "../../../../shared/libs/AuthContext/useAuth";
 import { EditButton } from "../../../../shared/ui/buttons/edit/EditButton";
 import type { EditProfileRequest } from "../../../../shared/types/api-types";
 import { EditProfileForm } from "../../../../features/user/ui/EditProfileForm/EditProfileForm";
@@ -19,15 +18,16 @@ import { Alert } from "../../../../shared/ui/alerts/Alert";
 import defaultAvarar from "../../../../shared/images/default_avatar.svg";
 
 import styles from "./ProfilePage.module.scss";
+import { LocalStorageService } from "../../../../shared/services/LocalStorageService";
 
 export const ProfilePage = () => {
-  const { user } = useAuth();
   const navigate = useNavigate();
   const [updatedError, setUpdatedError] = useState<string | null>(null);
   const [isOpenAttentionModal, setIsOpenAttentionModal] = useState(false);
   const [isShowOptions, setIsShowOptions] = useState(false);
   const [isOpenAlert, setIsOpenAlert] = useState(false);
 
+  const user = LocalStorageService.getUser();
   const [updatedAvatarUrl, setUpdatedAvatarUrl] = useState<
     string | null | undefined
   >(user?.avatarUrl);

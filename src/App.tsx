@@ -1,6 +1,5 @@
 import { ApolloProvider } from "@apollo/client";
 
-import { AuthProvider } from "./shared/libs/AuthContext/AuthProvider";
 import { ThemeProvider } from "./shared/libs/ThemeContext/ThemeProvider";
 import { Router } from "./app/router/Router";
 import { client } from "./shared/api/apollo/client/ApolloClient";
@@ -12,11 +11,9 @@ const App = () => {
   const { serverError } = useServerError();
 
   return (
-    <AuthProvider>
-      <ThemeProvider>
-        {serverError ? <ServerErrorPage /> : <Router />}
-      </ThemeProvider>
-    </AuthProvider>
+    <ThemeProvider>
+      {serverError ? <ServerErrorPage /> : <Router />}
+    </ThemeProvider>
   );
 };
 

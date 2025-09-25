@@ -9,7 +9,7 @@ export const authLink = setContext((_, { headers }) => {
     headers: {
       ...headers,
       authorization: token ? `Bearer ${token}` : "",
-      "user-id": user ? JSON.parse(user).id : "",
+      "user-id": user ? user.id : "",
     },
   };
 });

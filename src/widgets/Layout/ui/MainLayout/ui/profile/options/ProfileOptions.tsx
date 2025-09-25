@@ -2,20 +2,17 @@ import { useNavigate } from "react-router-dom";
 
 import { logout } from "../../../api/logout";
 import { ROUTES } from "../../../../../../../shared/config/routes";
-import { useAuth } from "../../../../../../../shared/libs/AuthContext/useAuth";
 
 import styles from "./ProfileOptions.module.scss";
 
 export const ProfileOptions = () => {
   const navigate = useNavigate();
-  const { setUser } = useAuth();
 
   const handleOnClickToProfile = () =>
     navigate(ROUTES.PROFILE, { replace: true });
 
   const handleOnClickLogout = () => {
     logout();
-    setUser(null);
     navigate(ROUTES.LOGIN, { replace: true });
   };
 

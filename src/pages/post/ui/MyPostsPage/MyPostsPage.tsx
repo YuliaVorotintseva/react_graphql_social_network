@@ -14,7 +14,7 @@ import { LocalStorageService } from "../../../../shared/services/LocalStorageSer
 
 export const MyPostsPage = () => {
   const navigate = useNavigate();
-  const user = JSON.parse(LocalStorageService.getUser() || "");
+  const user = LocalStorageService.getUser();
 
   const { data, loading, refetch } = useFindMyPostsQuery({
     variables: {

@@ -1,7 +1,10 @@
 import type { UserModel } from "../types/api-types";
 
 export const LocalStorageService = {
-  getUser: () => localStorage.getItem("user"),
+  getUser: () => {
+    const storedUser = localStorage.getItem("user");
+    return storedUser ? JSON.parse(storedUser) : null;
+  },
   setUser: (user: UserModel) =>
     localStorage.setItem("user", JSON.stringify(user)),
   removeUser: () => localStorage.removeItem("user"),
