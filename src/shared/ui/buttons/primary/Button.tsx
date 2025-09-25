@@ -28,6 +28,6 @@ export const Button: FC<ButtonProps> = ({
     disabled={disabled}
     onClick={onClick}
   >
-    {isLoading ? svgLoading : content}
+    {isLoading ? <img src={svgLoading} alt="loading" /> : content}
   </button>
 );
