@@ -1,0 +1,14 @@
+fragment UserFragment on UserModel {
+  id
+  avatarUrl
+  firstName
+  lastName
+  middleName
+  phone
+  gender
+  email
+  birthDate
+  country
+  createdAt
+  updatedAt
+}

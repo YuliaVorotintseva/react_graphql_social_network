@@ -1,0 +1,7 @@
+mutation UpdateUser($input: EditProfileRequest!) {
+  userEditProfile(input: $input) {
+    user {
+      ...UserFragment
+    }
+  }
+}

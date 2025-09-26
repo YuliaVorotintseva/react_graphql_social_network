@@ -1,0 +1,38 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 51.6vw;
+  margin: 24px auto;
+  font-family: var(--font-family-main);
+}
+
+.select__posts {
+  position: relative;
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media screen and (width<=380px) {
+  .wrap {
+    margin: 24px 4.5vw;
+    width: 90.3vw;
+  }
+
+  .posts {
+    gap: 8px;
+  }
+
+  .select__posts {
+    width: 100%;
+    height: 46px;
+    border-radius: 8px;
+    text-align: center;
+    align-content: center;
+    background-color: var(--background-primary-color);
+  }
+}

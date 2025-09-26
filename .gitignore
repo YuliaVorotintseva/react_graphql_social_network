@@ -4,6 +4,8 @@ logs
 yarn-debug.log*
 yarn-error.log*
 
+**/api-types.ts
+**/__generated__
 node_modules
 dist
 dist-ssr
@@ -12,3 +14,4 @@ dist-ssr
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+.idea/*

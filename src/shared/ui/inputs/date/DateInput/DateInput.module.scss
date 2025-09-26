@@ -1,0 +1,153 @@
+/* stylelint-disable selector-class-pattern */
+.dateInput {
+  background-image: url("src/shared/images/calendar_indicator.svg");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 24px 24px;
+  padding-right: 48px !important;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.root {
+  display: flex;
+  flex-direction: row;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+  padding: 16px;
+  min-width: 252px;
+  max-width: 320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.week {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.day {
+  width: 36px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--font-primary-color);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 400;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.selected {
+  background-color: var(--control-primary-color);
+  color: white;
+  border-color: var(--control-primary-color);
+  border-radius: 50%;
+  font-weight: 500;
+}
+
+.selected:hover {
+  background-color: var(--control-hover-color);
+}
+
+.today {
+  color: var(--font-primary-color);
+  font-weight: 500;
+}
+
+.today:hover {
+  color: var(--font-primary-color);
+}
+
+.outside {
+  color: var(--font-tertiary-color);
+  opacity: 0.6;
+}
+
+.outside:hover {
+  background: transparent;
+  border-color: transparent;
+}
+
+.disabled {
+  color: var(--font-tertiary-color);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.disabled:hover {
+  background: transparent;
+  border-color: transparent;
+}
+
+.nav {
+  margin-bottom: 12px;
+}
+
+.nav_button {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--font-primary-color);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.nav_button:hover {
+  color: var(--font-primary-color);
+}
+
+.nav_prev::before {
+  content: "‹";
+}
+
+.nav_next::before {
+  content: "›";
+}
+
+.caption {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--font-primary-color);
+  margin: 0 auto;
+  margin-bottom: 12px;
+}
+
+.caption_label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--font-primary-color);
+}
+
+.rdp-head {
+  display: flex !important;
+  justify-content: space-between !important;
+  margin-bottom: 8px !important;
+  font-size: 12px !important;
+  color: var(--font-tertiary-color) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+}
+
+.rdp-head > div {
+  width: 36px !important;
+  text-align: center !important;
+}

@@ -13,13 +13,30 @@
     "lint:fix": "yarn run lint:eslint:fix && yarn run lint:prettier:fix",
     "lint:eslint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "lint:prettier:fix": "prettier --write .",
-    "prepare": "husky"
+    "lint:stylelint:fix": "stylelint \"src/**/*.{css,scss}\" --fix",
+    "prepare": "husky",
+    "generate": "graphql-codegen",
+    "typecheck": "tsc --noEmit"
   },
   "lint-staged": {
-    "**/*": "prettier --write --ignore-unknown"
+    "*.{ts,tsx,js,jsx,json}": [
+      "yarn lint:prettier:fix",
+      "yarn lint:fix"
+    ],
+    "*.{css,scss}": [
+      "yarn lint:stylelint:fix"
+    ]
+  },
+  "graphql": {
+    "schema": "https://internship-social-media.purrweb.net/graphql",
+    "documents": "**/*.{graphql,gql,js,ts,jsx,tsx}"
   },
   "dependencies": {
+    "@apollo/client": "^3.13.9",
+    "axios": "^1.11.0",
+    "graphql": "^16.11.0",
     "react": "^19.1.1",
+    "react-day-picker": "^9.9.0",
     "react-dom": "^19.1.1",
     "react-hook-form": "^7.62.0",
     "react-router-dom": "^7.8.1",
@@ -27,6 +44,12 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
+    "@graphql-codegen/cli": "^5.0.7",
+    "@graphql-codegen/client-preset": "^4.8.3",
+    "@graphql-codegen/near-operation-file-preset": "^3.1.0",
+    "@graphql-codegen/typescript": "^4.1.6",
+    "@graphql-codegen/typescript-operations": "^4.6.1",
+    "@graphql-codegen/typescript-react-apollo": "^4.3.3",
     "@types/react": "^19.1.10",
     "@types/react-dom": "^19.1.7",
     "@vitejs/plugin-react": "^5.0.0",
@@ -37,6 +60,12 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.1.5",
     "prettier": "3.6.2",
+    "stylelint": "^16.23.1",
+    "stylelint-config-prettier-scss": "^1.0.0",
+    "stylelint-config-recess-order": "^7.2.0",
+    "stylelint-config-standard": "^39.0.0",
+    "stylelint-config-standard-scss": "^15.0.1",
+    "stylelint-scss": "^6.12.1",
     "typescript": "~5.8.3",
     "typescript-eslint": "^8.39.1",
     "vite": "^7.1.2"

@@ -1,0 +1,22 @@
+.auth {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 2.5vw;
+  width: 29vw;
+  border-radius: 16px;
+  font-family: var(--font-family-main);
+  background-color: var(--background-primary-color);
+  margin: 187px auto;
+}
+
+@media screen and (width <=1080px) {
+  .auth {
+    width: 100%;
+    height: 100vh;
+    padding: 64px 4.5vw 24px;
+    margin: 0;
+    justify-content: start;
+  }
+}

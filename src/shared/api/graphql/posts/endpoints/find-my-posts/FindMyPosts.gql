@@ -1,0 +1,13 @@
+query FindMyPosts($afterCursor: String, $limit: Int) {
+  myPosts(input: { afterCursor: $afterCursor, limit: $limit }) {
+    __typename
+    data {
+      ...PostFragment
+    }
+    pageInfo {
+      afterCursor
+      count
+      perPage
+    }
+  }
+}

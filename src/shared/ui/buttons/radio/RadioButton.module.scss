@@ -1,0 +1,47 @@
+$bg: var(--background-secondary-color);
+$hover-border-color: var(--border-hover-color);
+$focus-border-color: var(--border-accent-color);
+$disabled-color: var(--control-disabled-color);
+
+.label__radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.radio__btn {
+  appearance: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  background-color: $bg;
+  cursor: pointer;
+
+  &:disabled {
+    border-color: $disabled-color;
+    color: $disabled-color;
+    cursor: not-allowed;
+  }
+}
+
+.radio__btn:hover {
+  border: 1px solid $hover-border-color;
+}
+
+.radio__btn:focus {
+  border: 1px solid $focus-border-color;
+  box-shadow: 0 0 0 3px rgba($focus-border-color, 0.2);
+}
+
+.radio__btn:checked {
+  border: 6px solid $focus-border-color;
+}
+
+.radio__btn:checked:hover {
+  border-color: $hover-border-color;
+}
+
+.radio__btn:checked:focus {
+  border-color: $focus-border-color;
+  box-shadow: 0 0 0 3px rgba($focus-border-color, 0.2);
+}

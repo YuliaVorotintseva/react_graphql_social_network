@@ -1,0 +1,75 @@
+@mixin flex-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logup {
+  @include flex-wrap;
+
+  justify-content: center;
+  margin-top: 24px;
+  height: 100%;
+}
+
+.logup__info {
+  font-size: var(--font-size-xl);
+  color: var(--font-secondary-contrast-color);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.login {
+  margin-top: 32px;
+  height: 100%;
+}
+
+.form {
+  @include flex-wrap;
+
+  justify-content: space-between;
+  height: 100%;
+  gap: 40px;
+}
+
+.form__wrap {
+  @include flex-wrap;
+
+  gap: 24px;
+}
+
+.form__label {
+  @include flex-wrap;
+
+  align-items: start;
+  gap: 6px;
+  width: 100%;
+}
+
+.info {
+  font-family: var(--font-family-main);
+  margin-bottom: 0;
+}
+
+.form__error_msg {
+  color: var(--system-error-color);
+  font-size: var(--font-size-sm);
+}
+
+@media screen and (width<=380px) {
+  .form {
+    gap: 0;
+  }
+
+  .form__wrap {
+    gap: 20px;
+  }
+
+  .logup {
+    margin-top: 32px;
+  }
+
+  .logup__info {
+    margin-bottom: 24px;
+  }
+}

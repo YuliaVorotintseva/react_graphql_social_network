@@ -1,0 +1,39 @@
+.tabs__btns {
+  width: 100%;
+}
+
+.tabs__btn_first {
+  border-radius: 6px 0 0 6px;
+}
+
+.tabs__btn_second {
+  border-radius: 0 6px 6px 0;
+}
+
+.tabs__btn {
+  background-color: inherit;
+  color: var(--font-secondary-contrast-color);
+  border: 1px solid var(--border-accent-color);
+  font-size: var(--font-size-base);
+  border-radius: 6px;
+  font-weight: 500;
+  margin-top: 32px;
+  padding: 5px;
+  width: 50%;
+  cursor: pointer;
+
+  &:hover,
+  &:active {
+    background-color: var(--control-primary-color);
+    color: var(--font-primary-contrast-color);
+  }
+
+  @media screen and (width<=1080px) {
+    padding: 13px;
+  }
+}
+
+.active {
+  background-color: var(--control-primary-color);
+  color: var(--font-primary-contrast-color);
+}

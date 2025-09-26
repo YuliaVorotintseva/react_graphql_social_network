@@ -1,0 +1,34 @@
+$hover-color: var(--control-hover-color);
+$primary-color: var(--control-primary-color);
+$bg-color: var(--control-alter-color);
+$disabled-color: var(--control-disabled-color);
+
+.flat__btn {
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0 4px;
+  background-color: transparent;
+  color: $primary-color;
+  font-family: var(--font-family-main);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.flat__btn:hover {
+  color: $hover-color;
+  border-color: $hover-color;
+}
+
+.flat__btn:focus {
+  color: $primary-color;
+  border-color: $primary-color;
+  background-color: $bg-color;
+  box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+}
+
+.flat__btn:disabled {
+  color: $disabled-color;
+  cursor: not-allowed;
+}

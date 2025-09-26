@@ -1,0 +1,58 @@
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  font-family: var(--font-family-main);
+}
+
+.error__page {
+  @include flex-column;
+
+  gap: 32px;
+  margin: 162px auto;
+}
+
+.error__img {
+  width: 37.4vw;
+  height: 465px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("src/shared/images/error_500_desktop.svg");
+}
+
+.error__info {
+  @include flex-column;
+
+  gap: 16px;
+  width: 29.4vw;
+}
+
+.error__info h2 {
+  font-size: var(--font-size-xl);
+  color: var(--font-accent-color);
+  font-weight: 700;
+}
+
+.error__info p {
+  font-size: var(--font-size-base);
+  color: var(--font-third-color);
+  font-weight: 400;
+}
+
+@media screen and (width<=380px) {
+  .error__page {
+    gap: 40px;
+  }
+
+  .error__info {
+    width: 90.3vw;
+  }
+
+  .error__img {
+    width: 63.7vw;
+    height: 209px;
+    background-image: url("src/shared/images/error_500_mobile.svg");
+  }
+}

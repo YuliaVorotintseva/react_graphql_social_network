@@ -1,0 +1,27 @@
+.wrap__options {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  width: 14.5vw;
+  top: 60px;
+  right: 0;
+  background-color: var(--background-primary-color);
+  border-radius: 8px;
+}
+
+.options__btn {
+  border: none;
+  background-color: inherit;
+  color: var(--font-primary-color);
+  text-align: start;
+  padding: 12px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.options__btn:hover {
+  background-color: var(--background-contrast-color);
+  color: var(--system-overlay-color);
+}

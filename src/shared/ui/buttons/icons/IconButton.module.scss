@@ -1,0 +1,26 @@
+$primary-color: var(--icon-secondary-color);
+$hover-color: var(--icon-hover-color);
+$focus-color: var(--icon-focus-color);
+$incorrect-color: var(--system-error-color);
+
+.icon__btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  stroke: $primary-color;
+  background-color: transparent;
+  transition: stroke 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.icon__btn:hover {
+  stroke: $hover-color;
+}
+
+.icon__btn:focus {
+  stroke: $focus-color;
+}
+
+.incorrect {
+  stroke: $incorrect-color;
+}

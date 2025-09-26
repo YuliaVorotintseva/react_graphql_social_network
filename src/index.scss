@@ -1,0 +1,99 @@
+@import "./shared/assets/styles/LightTheme";
+@import "./shared/assets/styles/DarkTheme";
+
+:root {
+  --system-success-color: #20c997;
+  --system-focus-color: #ee683e;
+  --system-overlay-color: #212121;
+  --font-dark-contrast-color: #686868;
+  --font-accent-color: #ee683e;
+  --link-accent-color: #ee683e;
+  --font-family-main: gilroy, arial, helvetica, sans-serif;
+  --font-family-logo: "playfair display", helvetica, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 2.5rem;
+  --font-size-6xl: 3rem;
+  --font-size-7xl: 4rem;
+  --font-size-8xl: 6rem;
+  --font-size-10xl: 8rem;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src:
+    url("./shared/assets/fonts/PlayfairDisplay/PlayfairDisplay-Bold.woff2")
+      format("woff2"),
+    url("./shared/assets/fonts/PlayfairDisplay/PlayfairDisplay-Bold.ttf")
+      format("truetype");
+  font-display: swap;
+  font-weight: 700;
+  font-style: bold;
+}
+
+@font-face {
+  font-family: Gilroy;
+  src:
+    url("./shared/assets/fonts/Gilroy/Gilroy-Bold.woff2") format("woff2"),
+    url("./shared/assets/fonts/Gilroy/Gilroy-Bold.ttf") format("ttf");
+  font-display: swap;
+  font-weight: 700;
+  font-style: bold;
+}
+
+@font-face {
+  font-family: Gilroy;
+  src:
+    url("./shared/assets/fonts/Gilroy/Gilroy-Semibold.woff2") format("woff2"),
+    url("./shared/assets/fonts/Gilroy/Gilroy-Semibold.ttf") format("ttf");
+  font-display: swap;
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: Gilroy;
+  src:
+    url("./shared/assets/fonts/Gilroy/Gilroy-Medium.woff2") format("woff2"),
+    url("./shared/assets/fonts/Gilroy/Gilroy-Medium.ttf") format("ttf");
+  font-display: swap;
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: Gilroy;
+  src:
+    url("./shared/assets/fonts/Gilroy/Gilroy-Regular.woff2") format("woff2"),
+    url("./shared/assets/fonts/Gilroy/Gilroy-Regular.ttf") format("ttf");
+  font-display: swap;
+  font-weight: 400;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background-secondary-color);
+  color: var(--font-primary-color);
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+}
+
+.error {
+  font-size: var(--font-size-sm);
+  color: var(--system-error-color);
+  font-family: var(--font-family-main);
+  font-weight: 400;
+}

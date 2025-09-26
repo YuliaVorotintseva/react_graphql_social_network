@@ -1,0 +1,8 @@
+mutation LogInUser($input: SignInRequest!) {
+  userSignIn(input: $input) {
+    user {
+      ...UserFragment
+    }
+    token
+  }
+}
